@@ -27,6 +27,7 @@ Un jeu Keismey Studio. Conception et direction : Keismey. Développé avec l'aid
 
 ## Appli Android
 
+- `outils/portraits/fabriquer.py` fabrique ce que les clients portent sur eux (`img/porte_*.webp`), posé par-dessus leur portrait.
 - `outils/appli.js` fabrique la version appli (sans hub, sans service worker, sans mesure d'audience), `android-app/` contient le reste.
 - Actions › « Appli Android » : l'AAB signé pour Google Play si les secrets `KEYSTORE_BASE64` et `KEYSTORE_PASSWORD` existent, sinon un APK de test. Chaque pull request donne aussi un APK de test.
 - Actions › « Créer la clé Android » : à lancer une seule fois, après avoir créé le secret `KEYSTORE_PASSWORD`.

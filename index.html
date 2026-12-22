@@ -136,8 +136,9 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 
 /* Briefing */
 .gustave{display:flex;gap:12px;align-items:flex-start}
-.portrait{overflow:hidden;background:#3a2718;border:2px solid var(--laiton2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--txt2);flex:none;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.portrait{position:relative;overflow:hidden;background:#3a2718;border:2px solid var(--laiton2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--txt2);flex:none;box-shadow:0 3px 8px rgba(0,0,0,.45)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait img.surlui,.slot.full img.surlui{position:absolute;inset:0;pointer-events:none}
 .bubble{position:relative;color:var(--encre);background:var(--grain),linear-gradient(180deg,#f8ecd2,#ead6ad);border:1px solid #b99659;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.38;min-height:60px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .gustave .bubble{flex:1}
 .gustave .bubble::before{content:'';position:absolute;left:-8px;top:20px;width:14px;height:14px;background:#f5e7c9;border-left:1px solid #b99659;border-bottom:1px solid #b99659;transform:rotate(45deg)}
@@ -684,6 +685,17 @@ const NAMES = {
   mercenaire: ['Kessa', 'Garance', 'Drogo', 'Varek', 'Sigrun', 'Bastien Croc-Noir', 'Malka', 'Ulric'],
 };
 
+// Un nom, un visage. Plusieurs noms peuvent partager un portrait, mais makeClient évite de les réunir dans une même file.
+// Pour un nouveau portrait : ajouter img/<nom>.webp, le mettre ici, puis dans ASSETS de sw.js.
+const VISAGES = {
+  Aldric: 'guerrier_a', Brannoc: 'garde_a', Hildegarde: 'guerrier_b', Gormund: 'guerrier_c', Ysaline: 'garde_b', Torvald: 'mercenaire_d', Brunehilde: 'mercenaire_b', Oswin: 'garde_c',
+  Mirelle: 'voleur_b', Fennick: 'voleur_a', Sylas: 'voleur_c', Lirette: 'voleur_d', Corbin: 'garde_a', Nyx: 'voleur_b', Tibalt: 'voleur_a', Faustine: 'garde_b',
+  Ombeline: 'mage_b', 'Théodric': 'mage_a', Sibylle: 'mage_d', Alaric: 'mage_a', Eldrin: 'garde_c', 'Mélisande': 'mage_b', Quillon: 'mage_c', Morwenna: 'mage_d',
+  Lisette: 'barde_d', Florian: 'barde_a', Jonquille: 'barde_b', Ambroise: 'barde_c', Calixte: 'barde_a', Rosalinde: 'barde_d', Fabien: 'voleur_a', Perrine: 'barde_b',
+  'Bertrand de Vaux': 'noble_a', 'Aliénor de Brisac': 'noble_b', 'Gauthier de Montfaucon': 'noble_c', 'Clémence d’Aubrac': 'noble_b', 'Hugues de Lerme': 'noble_a', 'Isaure de Sorel': 'mage_b', 'Enguerrand de Valcourt': 'noble_c', 'Amaury de Rocheblanche': 'barde_a',
+  Kessa: 'mercenaire_b', Garance: 'voleur_d', Drogo: 'mercenaire_c', Varek: 'mercenaire_a', Sigrun: 'guerrier_b', 'Bastien Croc-Noir': 'guerrier_a', Malka: 'mercenaire_e', Ulric: 'mercenaire_d',
+};
+
 // Première file, écrite à la main (onglet Textes du GDD)
 const TUTO_QUEUE = [
   { nom: 'Mirelle', arch: 'voleur', s: { FOR: 2, AGI: 6, ESP: 3, END: 3 }, bourse: 6, traits: [] },
@@ -1081,7 +1093,10 @@ function makeClient(rng, arch, used = new Set(), mods = {}) {
   const a = ARCH[arch];
   const base = {};
   for (const s of STATS) base[s] = a.s[s] + rng.int(-1, 1) + (mods.deco || 0);
-  const pool = NAMES[arch === 'garde' ? 'mercenaire' : arch].filter(n => !used.has(n));
+  const libres = NAMES[arch === 'garde' ? 'mercenaire' : arch].filter(n => !used.has(n));
+  const vus = new Set([...used].filter(n => !(mods.absents && mods.absents.has(n))).map(n => VISAGES[n]));
+  const neufs = libres.filter(n => !vus.has(VISAGES[n])); // d'abord un visage qu'on n'a pas encore vu ce soir
+  const pool = neufs.length ? neufs : libres;
   const nom = pool.length ? rng.pick(pool) : rng.pick(NAMES[arch === 'garde' ? 'mercenaire' : arch]);
   used.add(nom);
   const c = blankClient({ nom, arch, shownArch: arch === 'garde' ? 'mercenaire' : arch, base, bourse: rng.int(a.b[0], a.b[1]) + (mods.bourse || 0) });
@@ -1288,8 +1303,10 @@ function genQueue(rng, meta, night) {
     if (nv >= P.veteran.max || !rng.chance(P.veteran.chance)) continue;
     planned.push({ c: makeVeteran(rng, v, mods), hab: false }); nv++;
   }
-  for (let i = 0; i < (cal.gardes || 0); i++) planned.push({ c: makeClient(rng, 'garde', new Set(), mods), hab: false });
-  const used = new Set(planned.map(p => p.c.nom).concat((meta.veterans || []).map(v => v.nom)));
+  for (let i = 0; i < (cal.gardes || 0); i++) planned.push({ c: makeClient(rng, 'garde', new Set(planned.map(p => p.c.nom)), mods), hab: false });
+  const la = new Set(planned.map(p => p.c.nom));
+  mods.absents = new Set((meta.veterans || []).map(v => v.nom).filter(x => !la.has(x))); // nom réservé, mais visage libre ce soir
+  const used = new Set([...la, ...mods.absents]);
   let random = [];
   for (let tryN = 0; tryN < P.feasibilityTries; tryN++) {
     const u = new Set(used);
@@ -1734,22 +1751,20 @@ const IMG = {
     trophees: im('amelio_trophees'), barre: im('amelio_barre'), tonneaux: im('amelio_tonneaux'), rhum: im('boisson_rhum'), vin: im('boisson_vin'), hydromel: im('boisson_hydromel'), elixir: im('boisson_elixir') },
   incidents: { vol: im('incident_vol'), bagarre: im('incident_bagarre') },
 };
-// Les portraits suivent le prénom : une Sibylle n'a pas le visage d'un nain barbu.
-const PORTRAITS_F = new Set(['guerrier_b', 'voleur_b', 'mage_b', 'barde_b', 'noble_b', 'garde_b', 'mercenaire_b', 'voleur_d', 'mage_d', 'barde_d', 'mercenaire_e']);
-const PRENOMS_F = new Set(['Hildegarde', 'Ysaline', 'Brunehilde', 'Mirelle', 'Lirette', 'Nyx', 'Faustine', 'Ombeline', 'Sibylle', 'Mélisande', 'Morwenna',
-  'Lisette', 'Jonquille', 'Rosalinde', 'Perrine', 'Aliénor', 'Clémence', 'Isaure', 'Kessa', 'Garance', 'Sigrun', 'Malka']);
-/** Portrait d'un client : les habitués ont le leur ; les autres tirent une variante selon leur prénom, pour garder le même visage d'un soir à l'autre. */
+/** Portrait d'un client : les habitués ont le leur ; les autres ont le visage de leur nom (VISAGES), le même d'un soir à l'autre. */
 function portraitOf(c) {
   if (c.habitue === 'borin') return im(c.traits.includes('ivre') ? 'borin_ivre' : 'borin_heros');
   if (c.habitue === 'isolde') return im('isolde');
   if (c.habitue === 'pip') return im('pip');
-  const all = IMG.portraits[c.arch]; if (!all) return null;
-  const f = PRENOMS_F.has(prenom(c));
-  const v = all.filter(x => PORTRAITS_F.has(x) === f);
-  let h = 0; for (const ch of c.nom) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const pool = v.length ? v : all;
-  return im(pool[h % pool.length]);
+  return VISAGES[c.nom] ? im(VISAGES[c.nom]) : null;
 }
+/** Ce qui se voit sur le client, posé par-dessus son portrait (img/porte_*.webp), du fond vers l'avant. Les fautes cachées n'y sont jamais : la fouille sert à ça. */
+const PORTE = ['boue', 'capuche', 'ivre', 'magie', 'arme', 'bete'];
+function porteSur(c) {
+  return PORTE.filter(t => (t === 'ivre' && c.ivre) || shownTraits(c).includes(t))
+    .filter(t => !(c.habitue === 'borin' && t === 'ivre' && c.traits.includes('ivre')) && !(c.habitue === 'isolde' && t === 'capuche')); // déjà peints sur leur portrait
+}
+const porteHTML = c => porteSur(c).map(t => `<img class="surlui" src="${im('porte_' + t)}" alt="">`).join('');
 /** Fond peint de l'écran, sous un voile pour la lisibilité. */
 const VOILES = {
   titre: 'linear-gradient(180deg,rgba(10,6,4,.05) 0,rgba(10,6,4,.12) 38%,rgba(10,6,4,.78) 72%,rgba(10,6,4,.92) 100%)',
@@ -1807,9 +1822,9 @@ function wireScroll(root = scr) {
   });
 }
 const thrLbl = q => Object.entries(q.thr).map(([s, v]) => `${statLbl(s)}&nbsp;${v}`).join(', ');
-const pic = c => { const src = portraitOf(c); return src ? `<img src="${src}" alt="">` : initial(c); };
+const pic = c => { const src = portraitOf(c); return src ? `<img src="${src}" alt="">${porteHTML(c)}` : initial(c); };
 const gus = (style = '') => `<div class="portrait" style="${style}"><img src="${IMG.gustave}" alt="Gustave"></div>`;
-const slotPic = c => { const src = portraitOf(c); return src ? `<img src="${src}" alt="${esc(c.nom)}">` : esc(c.nom.slice(0, 3)); };
+const slotPic = c => { const src = portraitOf(c); return src ? `<img src="${src}" alt="${esc(c.nom)}">${porteHTML(c)}` : esc(c.nom.slice(0, 3)); };
 const statLbl = s => IMG.stats[s] ? `<img class="ci" src="${IMG.stats[s]}" alt="">${SN(s)}` : SN(s);
 
 function hud() {
@@ -2107,8 +2122,8 @@ function confirmBox(text, yes, fn) {
 /* ---------- Notes de mise à jour (la plus récente en premier) ---------- */
 const PN = [
   { v: '1.1.0', d: ['23 décembre 2026', '23 December 2026'],
-    fr: ['Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
-    en: ['An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
+    fr: ['Ce qui est interdit se voit sur le client : épée, capuche, boue, bête, bâton de mage ou chope de trop. Ce qui est caché reste à fouiller.', 'Chaque client garde son propre visage, et on ne croise presque plus deux fois le même dans la file.', 'Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
+    en: ['What’s banned now shows on the guest: sword, hood, mud, beast, mage’s staff or one drink too many. What’s hidden still needs a search.', 'Each guest keeps their own face, and you’ll hardly ever see the same one twice in a line.', 'An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
   { v: '1.0.5', d: ['29 octobre 2026', '29 October 2026'],
     fr: ['Options : bouton « Retour au hub », et le même ordre que dans les autres jeux du studio.'],
     en: ['Options: a “Back to the hub” button, in the same order as the studio’s other games.'] },
@@ -2923,6 +2938,9 @@ function runTests() {
   t('Quêtes du soir faisables', n5.quests.every(q => questFeasible(qq, q, n5.consignes)));
   const m6 = newMeta(5); m6.soiree = 1; const n6 = newNight(m6, makeRng(5));
   t('Soirée 1 : Q01 à Q03 imposées', n6.quests.map(q => q.id).join() === 'Q01,Q02,Q03');
+  t('Un visage pour chaque nom', Object.values(NAMES).flat().every(n => VISAGES[n]));
+  t('Soirée 1 : 8 visages différents', new Set(TUTO_QUEUE.map(q => VISAGES[q.nom])).size === 8);
+  t('Portrait : l’épée se voit, la bourse vide reste à trouver', porteSur(blankClient({ traits: ['arme', 'bourseVide'] })).join() === 'arme');
   t('Soirée 1 : file écrite à la main (8 clients)', genQueue(makeRng(5), m6, n6).length === 8);
   // Bilan
   const m7 = newMeta(11), rng7 = makeRng(11), n7 = newNight(m7, rng7);
@@ -3129,7 +3147,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pd2681f7c02';
+const BUILD_ID = 'p912bfa40f2';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
