@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
   pull_request:
-    paths: ["index.html", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
+    paths: ["index.html", "boutique.js", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
 
 permissions:
   contents: read
@@ -50,7 +50,8 @@ jobs:
         working-directory: app
         run: |
           npm init -y > /dev/null
-          npm install --no-audit --no-fund @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/app@^8 @capawesome/capacitor-app-update@^8
+          npm install --no-audit --no-fund @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/app@^8 @capawesome/capacitor-app-update@^8 \
+            @capacitor-community/admob@^8 @capgo/native-purchases@^8
           cp ../android-app/capacitor.config.json .
           npx cap add android
           npx cap sync android
@@ -66,6 +67,11 @@ jobs:
           grep -q 'android.hardware.screen.portrait' android/app/src/main/AndroidManifest.xml
           # Plein écran (barres système cachées, réapparition temporaire par glissement)
           cp ../android-app/MainActivity.java android/app/src/main/java/com/keismey/pascesoir/
+          # AdMob : identifiant de l'appli (android-app/ids.json, sinon celui de démonstration de Google) et identifiant publicitaire
+          ADMOB=$(node -p "require('../android-app/ids.json').admob_app || 'ca-app-pub-3940256099942544~3347511713'")
+          sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB\" />\n    </application>#" android/app/src/main/AndroidManifest.xml
+          grep -q "$ADMOB" android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="com.google.android.gms.permission.AD_ID" />\n    <application#' android/app/src/main/AndroidManifest.xml
           pip install --quiet pillow
           python ../android-app/icones.py
 

@@ -129,6 +129,9 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;line-height:1;padding:5px 9px;border-radius:12px;white-space:nowrap;border:1px solid var(--laiton3);background:rgba(0,0,0,.25);color:var(--parchemin)}
 .chip img.ci,.pills img.ci{width:16px;height:16px}
 .chip.bad,.wax{background:radial-gradient(circle at 35% 30%,#c24b40,#8e2820 70%);border-color:#4f1511;color:#fbe9d0;box-shadow:inset 0 1px 0 rgba(255,200,180,.25)}
+.pub{display:inline-block;background:#2a1a10;color:#ffd58a;font:700 11px/1 var(--texte,serif);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px;vertical-align:2px}
+.dbl{text-align:center;margin:4px 0 8px}.sursis{font-size:14px;font-style:italic;color:var(--txt2);margin-top:6px;max-width:300px}
+.pack ul{margin:10px 0;padding-left:20px;line-height:1.35}.pack li{margin:5px 0}.pack p,.pack .etat{text-align:center;font-style:italic;margin:6px 0;color:var(--encre2)}.pack .btn{width:100%;margin-top:8px}.pvue{height:120px;border-radius:8px;margin-top:8px;background-size:cover;background-position:50% 12%;border:2px solid #7a5420}
 .chip.good{background:var(--sauge2);border-color:#2a3f20;color:#eaf1dc}
 .chip.amb{background:linear-gradient(180deg,#f0c062,#cf8f32);border-color:#8a5a1a;color:#2b1b12}
 .parch .chip:not(.bad):not(.good):not(.amb){border-color:#9c7c4a;background:rgba(120,80,30,.08);color:var(--encre)}
@@ -502,6 +505,7 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 <body>
 <div id="app"><div id="screen"></div></div>
 <script src="ks-studio.js"></script>
+<script src="boutique.js"></script>
 <script src="ks-back.js"></script>
 <script>
 'use strict';
@@ -732,6 +736,7 @@ const TEXTES = {
     fete: ['La Fête des moissons revient ! La file déborde jusqu’au puits.', 'Les bourses sont pleines ce soir. Fais-les chanter.'],
     inspection: ['La garde inspecte encore. Cinq règles, et ils comptent tout.', 'Une erreur ce soir en vaut deux. Ouvre l’œil.'],
   },
+  sursis: ['Bon. Une dernière chance. Une.', 'Je respire. Au travail.', 'Tu restes. Mais je te regarde.'],
   passation: ['Tu as mis de côté de quoi racheter ce trou ? Alors il est à toi.', 'Prends soin du Sanglier. Il n’a qu’un œil, mais il voit tout.'],
   attente: 'Tu as de quoi me racheter ? On en parle après l’Inspection.',
   patron: {
@@ -871,6 +876,7 @@ const TEXTES_EN = {
     fete: ['The Harvest Fair is back! The line goes all the way to the well.', 'Purses are full tonight. Make them jingle.'],
     inspection: ['The guard is inspecting again. Five rules, and they count everything.', 'One mistake tonight counts as two. Keep your eyes open.'],
   },
+  sursis: ['Fine. One last chance. One.', 'I’m breathing. Back to work.', 'You stay. But I’m watching you.'],
   passation: ['You’ve saved enough to buy this dump? Then it’s yours.', 'Take care of the Boar. It only has one eye, but it sees everything.'],
   attente: 'You can afford to buy me out? We’ll talk after the Inspection.',
   patron: {
@@ -1719,9 +1725,14 @@ function resumeNight(s) {
   G.base = s.base; G.meta = s.meta; G.metaSnapshot = s.avant; G.n = s.n; G.rng = makeRng(s.graine, s.etat); uid = Math.max(uid, s.uid);
   G.ui = Object.assign({ bubble: 0 }, s.ui);
   const n = G.n;
-  if (!n.patron && n.confiance <= 0) { screenRenvoye(); return; }
+  if (!n.patron && n.confiance <= 0) { screenRenvoye(s.cur); return; }
+  continuerNuit(s.cur);
+}
+/** Reprend la soirée à la phase « cur » (porte ou salle), ou au bilan si la taverne est déjà fermée. */
+function continuerNuit(cur) {
+  const n = G.n;
   if (n.close) { screenBilan(); return; }
-  if (s.cur === 'salle') { screenSalle(); return; }
+  if (cur === 'salle') { screenSalle(); return; }
   if (n.patience <= 0 || n.salle.length >= G.meta.places || n.idx >= n.queue.length) { endDoor(); return; }
   screenPorte();
 }
@@ -1779,7 +1790,7 @@ function setBg(name, voile) {
   scr.style.backgroundImage = name ? `${VOILES[voile] || VOILES.haut}, url(${im(name)})` : '';
   scr.style.backgroundPosition = voile === 'salle' ? 'center bottom' : 'center';
 }
-function salleBg() { return 'bg_salle_' + Math.min(3, decoLevel(G.meta)); }
+function salleBg() { return BOUTIQUE.decor() ? 'bg_salle_patron' : 'bg_salle_' + Math.min(3, decoLevel(G.meta)); }
 /** Transition douce quand on change vraiment d'écran (pas à chaque rafraîchissement). */
 function swapIn(name) {
   if (G.cur === name) return;
@@ -1796,7 +1807,7 @@ function achatsPossibles(m, cat) { return UPGRADES.filter(u => (!cat || u.cat ==
 const WHY_EN = { parti: 'gone', 'verrouillée': 'locked', indisponible: 'unavailable', '3 verres': 'already 3 drinks', bourse: 'not enough coin', 'blessé': 'injured', 'déjà là': 'already there', 'équipe complète': 'team is full' };
 /** Raison d'un refus (boisson, quête) dans la langue du joueur. */
 const whyTxt = w => EN ? (WHY_EN[w] || w) : w === 'bourse' ? 'bourse insuffisante' : w;
-function nextNight() { G.meta.soiree++; G.ui.retry = 0; startNight(); }
+function nextNight() { BOUTIQUE.entreSoirees(G.n.soiree, () => { G.meta.soiree++; G.ui.retry = 0; startNight(); }); }
 const ICON = {
   coin: '<img class="ico" src="img/jauge_caisse.webp" alt="">',
   star: '<img class="ico" src="img/jauge_reputation.webp" alt="">',
@@ -1849,7 +1860,7 @@ function showOptions() {
     ${vol('o-mus', T('Musique', 'Music'), VOL.m)}${vol('o-sfx', T('Bruitages', 'Sound effects'), VOL.s)}${row('o-vib', T('Vibrations', 'Vibration'), OPTS.vib)}
     ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><button class="btn" id="o-lang" style="padding:6px 12px">${EN ? 'Français' : 'English'}</button></div>` : ''}
     ${b('o-save', T('Sauvegarde (exporter / importer)', 'Save (export / import)'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}
-    ${b('o-bug', T('Signaler un bug', 'Report a bug'))}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
+    ${BOUTIQUE.options(b)}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
     <div style="display:flex;gap:10px;margin-top:16px">${titre ? '' : `<button class="btn" id="o-titre" style="flex:1">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok" style="flex:1">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
     <div class="over">v${PN[0].v} · Keismey Studio</div></div>`;
   app.appendChild(o); G.ui.paused = true;
@@ -1866,6 +1877,7 @@ function showOptions() {
   $('#o-bug', o).onclick = () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); };
   if (!APPLI) $('#o-sup', o).onclick = () => { if (window.KS) KS.support(); };
   if (!APPLI) $('#o-hub', o).onclick = () => { save(); if (window.KSBack) KSBack.toHub(); };
+  BOUTIQUE.brancherOptions(o);
   $('#o-ok', o).onclick = close;
   const ti = $('#o-titre', o); if (ti) ti.onclick = () => { close(); $$('.ov,.coach').forEach(x => x.remove()); saveNight(); screenTitle(); };
 }
@@ -2612,7 +2624,7 @@ function playIncident(inc, done) {
     later(() => { o.remove(); G.ui.paused = false; screenSalle(); done && done(); if (G.n.confiance <= 0) screenRenvoye(); }, 2400);
   } else {
     banner(inc.texte); done && done();
-    if (G.n.confiance <= 0) later(screenRenvoye, 800);
+    if (G.n.confiance <= 0) later(() => screenRenvoye(), 800);
   }
 }
 function showFiche(c) {
@@ -2678,7 +2690,9 @@ function screenBilan() {
     t += 2;
   }
   if (b.vol) row(T('Vols', 'Thefts'), `−${b.vol} ${OR}`, 'ko-c');
+  const doubler = b.tips > 0 && BOUTIQUE.possible(b.soiree);
   if (b.tips) row(b.frais ? T('Pourboires', 'Tips') : T('Pourboires, dans ta poche', 'Tips, in your pocket'), `+${b.tips} ${OR}`, 'ok-c');
+  if (doubler) blocks.push(`<div class="fade-in dbl" id="dbl" style="animation-delay:${(t - 0.1).toFixed(2)}s">${BOUTIQUE.pack() ? '' : `<button class="btn small" id="b-dbl">${BOUTIQUE.etiquette(T(`Doubler les pourboires : +${b.tips} or`, `Double the tips: +${b.tips} gold`))}</button>`}</div>`);
   if (b.frais) { row(T('Frais du soir', 'Running costs'), `−${b.frais.total} ${OR}`, 'ko-c'); blocks.push(`<div class="fdet fade-in" style="animation-delay:${(t - 0.2).toFixed(2)}s">${T(`loyer ${b.frais.loyer}, gages ${b.frais.gages}, taxe ${b.frais.taxe}`, `rent ${b.frais.loyer}, wages ${b.frais.gages}, tax ${b.frais.taxe}`)}</div>`); }
   if (b.barde) row(T('Un barde a chanté', 'A bard sang'), `+${b.barde} ★`);
   if (b.trophees) row(T('Les trophées impressionnent', 'The trophies impress'), `+${b.trophees} ★`);
@@ -2690,22 +2704,43 @@ function screenBilan() {
       ${b.humeur.record ? `<div class="arc" style="margin-top:8px">${T('Record de la taverne pour une soirée !', 'Best night ever for the tavern!')}</div>` : ''}
       ${b.humeur.fermee ? `<div class="arc" style="margin-top:8px;background:linear-gradient(180deg,#c24b40,#8e2820);color:#fbe9d0;border-color:#4f1511">${esc(TEXTES.patron.bourg.fermee)}</div>` : ''}</div>`); t += 0.4;
   } else blocks.push(`<div class="fade-in" style="animation-delay:${t.toFixed(2)}s"><div class="row"><span>${T('Réputation', 'Reputation')}</span><i class="lead"></i><b class="v">${b.repAvant} → ${b.repApres} ★</b></div>
-    <div class="ebar"><div style="font-size:14px;color:var(--encre2);margin-bottom:4px">${T('Ton épargne', 'Your savings')}${T(' : ', ': ')}<b style="color:var(--encre)">${G.meta.epargne} / ${P.rachat} ${OR}</b>, +${b.sav + b.tips} ${T('ce soir', 'tonight')}${b.bestStreak >= 3 ? T(`. Meilleure série : ${b.bestStreak}`, `. Best streak: ${b.bestStreak}`) : ''}</div>
+    <div class="ebar"><div style="font-size:14px;color:var(--encre2);margin-bottom:4px">${T('Ton épargne', 'Your savings')}${T(' : ', ': ')}<b style="color:var(--encre)">${G.meta.epargne} / ${P.rachat} ${OR}</b>, +<span id="cesoir">${b.sav + b.tips}</span> ${T('ce soir', 'tonight')}${b.bestStreak >= 3 ? T(`. Meilleure série : ${b.bestStreak}`, `. Best streak: ${b.bestStreak}`) : ''}</div>
     <div class="bar"><i style="width:${Math.min(100, G.meta.epargne / P.rachat * 100)}%"></i></div></div></div>`);
   t += 0.4;
   const gust = b.humeur ? `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px"><div class="portrait" style="width:52px;height:52px"><img src="${im('bourgmestre')}" alt="${T('Le bourgmestre', 'The mayor')}"></div><div class="bubble">${esc(b.humeur.fermee ? TEXTES.patron.bourg.fermee : rnd(TEXTES.patron.bourg[G.n.incidentsCount === 0 ? 'belle' : G.n.incidentsCount >= 3 ? 'mauvaise' : 'correcte']))}</div></div>`
     : `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px">${gus('width:52px;height:52px')}<div class="bubble">${esc(b.rachat ? TEXTES.passation[0] : b.attente ? TEXTES.attente : b.moitie ? TEXTES.bilan.moitie : rnd(TEXTES.bilan[b.cat]))}</div></div>`;
+  const pied = () => b.rachat ? `<button class="btn primary" id="next">${T('Parler à Gustave', 'Talk to Gustave')}</button>`
+    : achatsPossibles(G.meta) ? `<button class="btn small" id="skip">${T('Soirée suivante', 'Next night')}</button><button class="btn primary" id="next">${T('Atelier', 'Workshop')}, ${achatsPossibles(G.meta)} ${T('achat', 'purchase')}${achatsPossibles(G.meta) > 1 ? 's' : ''}</button>`
+    : `<button class="btn small" id="next">${T('Atelier', 'Workshop')}</button><button class="btn primary" id="skip">${T('Soirée suivante', 'Next night')}</button>`;
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Bilan de la soirée', 'Results, night')} ${b.soiree}</h1></div>
     ${sbox(`<div class="ledger parch">${blocks.join('')}</div>${gust}`, 'bil')}
-    <div class="foot">${b.rachat ? `<button class="btn primary" id="next">${T('Parler à Gustave', 'Talk to Gustave')}</button>`
-      : achatsPossibles(G.meta) ? `<button class="btn small" id="skip">${T('Soirée suivante', 'Next night')}</button><button class="btn primary" id="next">${T('Atelier', 'Workshop')}, ${achatsPossibles(G.meta)} ${T('achat', 'purchase')}${achatsPossibles(G.meta) > 1 ? 's' : ''}</button>`
-      : `<button class="btn small" id="next">${T('Atelier', 'Workshop')}</button><button class="btn primary" id="skip">${T('Soirée suivante', 'Next night')}</button>`}</div></div>`;
+    <div class="foot">${pied()}</div></div>`;
   wireScroll();
   sounds.forEach(([at, name]) => later(() => sfx(name), at * 1000));
   $('#bil').addEventListener('pointerdown', () => { $('#bil').classList.add('skip'); clearTimers(); setTimeout(() => wireScroll(), 50); }, { once: true });
-  $('#next').onclick = () => { if (b.rachat) screenPassation(); else screenAtelier(); };
-  const sk = $('#skip'); if (sk) sk.onclick = nextNight;
+  const brancher = () => {
+    $('#next').onclick = () => { if (b.rachat) screenPassation(); else screenAtelier(); };
+    const sk = $('#skip'); if (sk) sk.onclick = nextNight;
+  };
+  brancher();
+  /** Pourboires doublés : l'or va au même endroit que les pourboires, et l'écran suit (épargne, bouton du rachat). */
+  const verser = () => {
+    const plus = b.tips * (BOUTIQUE.R.pourboires - 1), m = G.meta;
+    m[m.fini ? 'caisse' : 'epargne'] += plus; saveNext();
+    b.rachat = canRachat(m, b.soiree);
+    $('#dbl').innerHTML = `<b class="ok-c">${T(`Pourboires doublés : +${plus} or`, `Tips doubled: +${plus} gold`)}</b>`;
+    const e = $('.ebar', scr);
+    if (e) { $('#cesoir', e).textContent = b.sav + b.tips + plus; $('b', e).textContent = `${m.epargne} / ${P.rachat} ${OR}`; $('.bar i', e).style.width = Math.min(100, m.epargne / P.rachat * 100) + '%'; }
+    const h = document.createElement('div'); h.innerHTML = hud(); scr.firstElementChild.replaceWith(h.firstElementChild);
+    $('.foot', scr).innerHTML = pied(); brancher();
+  };
+  if (doubler && BOUTIQUE.pack()) verser();
+  else if (doubler) $('#b-dbl').onclick = async () => {
+    const m = G.meta, r = await BOUTIQUE.recompense();
+    if (G.meta !== m || G.cur !== 'bilan' || !$('#b-dbl')) return;
+    if (r === 'ok') { sfx('achat'); verser(); } else banner(BOUTIQUE.raison(r));
+  };
 }
 function screenAtelier() {
   clearTimers(); musEntre();
@@ -2744,14 +2779,24 @@ function registreHTML(m) {
       <div class="t"><b>${esc(v.nom)}</b><span>${ARCH[v.arch].nom}, <span class="stars">${'★'.repeat(Math.min(v.exploits, P.veteran.cap))}</span> ${v.exploits} ${T('exploit', 'feat')}${v.exploits > 1 ? 's' : ''}</span>
       <div class="vs">${STATS.map(st => `<span>${SN(st)} <b>${v.base[st]}</b></span>`).join('')}</div></div></div>`; }).join('')}</div>`;
 }
-function screenRenvoye() {
+/** « de » : la phase où Gustave s'est fâché, pour y revenir s'il redonne une chance. */
+function screenRenvoye(de = G.cur) {
   clearTimers(); clearNight(); playMusic('renvoye'); sfx('jauge');
   $$('.ov,.coach').forEach(e => e.remove());
   setBg('bg_renvoye', 'renvoi'); swapIn('renvoi');
+  const sursis = BOUTIQUE.possible(G.n.soiree) && !G.n.sursis;
   scr.innerHTML = `<div class="titre" style="justify-content:flex-end;padding-bottom:50px">
     <div class="renvoi">${T('Renvoyé', 'Fired')}</div>
     <div class="gustave" style="text-align:left;max-width:340px">${gus('width:64px;height:64px')}<div class="bubble">${esc(rnd(TEXTES.renvoye))}</div></div>
-    <button class="btn primary" id="again" style="margin-top:18px">${T('Recommencer la soirée', 'Replay the night')}</button></div>`;
+    ${sursis ? `<button class="btn primary" id="garde" style="margin-top:18px">${BOUTIQUE.etiquette(T('Garder ma place', 'Keep my job'))}</button><div class="sursis">${T('Gustave se calme et la soirée continue. Une seule fois par soirée.', 'Gustave calms down and the night goes on. Once per night.')}</div>` : ''}
+    <button class="btn ${sursis ? '' : 'primary'}" id="again" style="margin-top:${sursis ? 10 : 18}px">${T('Recommencer la soirée', 'Replay the night')}</button></div>`;
+  if (sursis) $('#garde').onclick = async () => {
+    const n = G.n, r = await BOUTIQUE.recompense();
+    if (G.n !== n || G.cur !== 'renvoi') return;
+    if (r !== 'ok') { banner(BOUTIQUE.raison(r)); return; }
+    n.sursis = true; n.confiance = BOUTIQUE.R.sursis; sfx('patron_ok');
+    continuerNuit(de); toast(rnd(TEXTES.sursis));
+  };
   $('#again').onclick = () => {
     G.meta = clone(G.metaSnapshot);
     const keep = G.n; G.ui.retry = (G.ui.retry || 0) + 1;
@@ -2800,7 +2845,7 @@ function screenCredits() {
   scr.innerHTML = `<div class="titre credits"><h1 class="fade-in">Pas ce soir</h1>
     ${C.map((l, i) => `<div class="cr fade-in ${i === 0 ? 'studio' : i === C.length - 1 ? 'merci' : ''}" style="animation-delay:${(0.5 + i * 0.5).toFixed(1)}s">${esc(l)}</div>`).join('')}
     <button class="btn primary fade-in" id="totitle" style="animation-delay:${(0.8 + C.length * 0.5).toFixed(1)}s;margin-top:24px">${T('Retour au titre', 'Back to title')}</button></div>`;
-  $('#totitle').onclick = screenTitle;
+  $('#totitle').onclick = () => BOUTIQUE.proposer(screenTitle);
 }
 /* ------------------------------- DEBUG -------------------------------- */
 function setupDebug() {
@@ -3129,7 +3174,7 @@ function afficherMaj() {
 /* ------------------------------ DÉMARRAGE ----------------------------- */
 window.PCS = { startPatron, patronFile, fraisDuSoir, STORY, STORY_END, knownRules, chapterBefore, makeVeteran, recordVeteran, availableDrinks, nightPlan, chooseConsigne, chooseBonus, canRachat, buyUpgrade, sayLine, serieTip, startService, UPGRADES, P, DRINKS, QUESTS, makeRng, newMeta, newNight, genQueue, decide, serve, assign, registerAction, closeIncidents, computeBilan, chance, eligible, stat, teamOf, questOf, visibleFaults, mercsInSalle, canServe, G };
 if (params.has('test') && !ONLINE) runTests();
-else { if (DEBUG) setupDebug(); studioSplash(); screenTitle(); verifierMaj(); }
+else { if (DEBUG) setupDebug(); studioSplash(); screenTitle(); verifierMaj(); BOUTIQUE.lancer(); const s = load(); if (s) BOUTIQUE.preparer(s.soiree); }
 
 // Logo Keismey Studio au lancement, avant l'écran titre (toucher pour passer), comme les autres jeux du studio
 function studioSplash() {
@@ -3147,7 +3192,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p912bfa40f2';
+const BUILD_ID = 'p1b2df6516e';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
