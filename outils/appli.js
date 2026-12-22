@@ -20,7 +20,7 @@ function remplacer(t, a, b, f) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const d of ['audio', 'fonts', 'icons', 'img']) fs.cpSync(path.join(RACINE, d), path.join(OUT, d), { recursive: true });
+for (const d of ['audio', 'lang', 'fonts', 'icons', 'img']) fs.cpSync(path.join(RACINE, d), path.join(OUT, d), { recursive: true });
 fs.rmSync(path.join(OUT, 'img/cover.webp'), { force: true }); // couverture du hub, inutile dans l'appli
 
 // identifiants Google (pubs, achat) : android-app/ids.json

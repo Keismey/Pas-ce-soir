@@ -132,6 +132,7 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 .pub{display:inline-block;background:#2a1a10;color:#ffd58a;font:700 11px/1 var(--texte,serif);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px;vertical-align:2px}
 .dbl{text-align:center;margin:4px 0 8px}.sursis{font-size:14px;font-style:italic;color:var(--txt2);margin-top:6px;max-width:300px}
 .pack ul{margin:10px 0;padding-left:20px;line-height:1.35}.pack li{margin:5px 0}.pack p,.pack .etat{text-align:center;font-style:italic;margin:6px 0;color:var(--encre2)}.pack .btn{width:100%;margin-top:8px}.pvue{height:120px;border-radius:8px;margin-top:8px;background-size:cover;background-position:50% 12%;border:2px solid #7a5420}
+select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 14px;text-align:center}select.btn option{background:#fff;color:#222;font-family:sans-serif}
 .chip.good{background:var(--sauge2);border-color:#2a3f20;color:#eaf1dc}
 .chip.amb{background:linear-gradient(180deg,#f0c062,#cf8f32);border-color:#8a5a1a;color:#2b1b12}
 .parch .chip:not(.bad):not(.good):not(.amb){border-color:#9c7c4a;background:rgba(120,80,30,.08);color:var(--encre)}
@@ -178,7 +179,8 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 .card .none{font-size:14.5px;font-style:italic;color:var(--encre2)}
 .card .line{font-size:16px;font-style:italic;line-height:1.3;text-align:center;color:var(--encre);margin-top:auto;padding:0 6px}
 .card .line::before{content:'«\00a0'} .card .line::after{content:'\00a0»'}
-:lang(en) .card .line::before{content:'“'} :lang(en) .card .line::after{content:'”'}
+:lang(en) .card .line::before,:lang(pt) .card .line::before{content:'“'} :lang(en) .card .line::after,:lang(pt) .card .line::after{content:'”'}
+:lang(de) .card .line::before{content:'„'} :lang(de) .card .line::after{content:'“'} :lang(es) .card .line::before{content:'«'} :lang(es) .card .line::after{content:'»'}
 .card .line.note2::before,.card .line.note2::after{content:''}
 .stamp{position:absolute;top:30px;padding:6px 12px;border:4px double;border-radius:6px;font-family:var(--display);font-size:32px;line-height:1;opacity:0;transform:rotate(-14deg);pointer-events:none;mix-blend-mode:multiply}
 .stamp.in{left:16px;color:#3f6b2c;border-color:#3f6b2c}
@@ -504,30 +506,52 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 </head>
 <body>
 <div id="app"><div id="screen"></div></div>
+<script>
+'use strict';
+/* Langue : ?lang=es (liens du hub), sinon le dernier choix, sinon celle du téléphone ou du navigateur, sinon l'anglais.
+   Le français et l'anglais sont dans cette page ; les autres langues sont des dictionnaires « anglais → traduction » (lang/*.js), chargés seulement si besoin. */
+const LANGUES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', pt: 'Português' };
+const LANG = (() => {
+  const q = new URLSearchParams(location.search);
+  if (q.has('test')) return 'fr';
+  let l = q.get('lang');
+  try { if (LANGUES[l]) localStorage.setItem('pas-ce-soir-lang', l); else l = localStorage.getItem('pas-ce-soir-lang'); } catch (e) { /* stockage indisponible */ }
+  if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
+  return l;
+})();
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js"><\/script>');
+</script>
 <script src="ks-studio.js"></script>
 <script src="boutique.js"></script>
 <script src="ks-back.js"></script>
 <script>
 'use strict';
-/* Langue : ?lang=en ou ?lang=fr (liens du hub), sinon le dernier choix, sinon celle du navigateur. */
-const LANG = (() => {
-  const q = new URLSearchParams(location.search);
-  if (q.has('test')) return 'fr';
-  let l = q.get('lang');
-  try { if (l === 'fr' || l === 'en') localStorage.setItem('pas-ce-soir-lang', l); else l = localStorage.getItem('pas-ce-soir-lang'); } catch (e) { /* stockage indisponible */ }
-  if (l !== 'fr' && l !== 'en') l = /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
-  return l;
-})();
-const EN = LANG === 'en';
+const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
+/** Traduit un texte anglais dans la langue du joueur : d'abord mot pour mot, puis par modèle (« Night {0} » vaut pour « Night 12 »). Sans traduction, l'anglais reste. */
+const DICO = window.PCS_DICO || null, MANQUE = new Set();
+const MODELES = !DICO ? [] : Object.keys(DICO).filter(k => /\{\d\}/.test(k)).sort((a, b) => b.length - a.length)
+  .map(k => [new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '([\\s\\S]+?)') + '$'), DICO[k]]);
+function tr(en) {
+  if (!DICO || !en) return en;
+  if (Object.prototype.hasOwnProperty.call(DICO, en)) return DICO[en];
+  for (const [re, t] of MODELES) { const m = re.exec(en); if (m) return t.replace(/\{(\d)\}/g, (_, i) => m[+i + 1]); }
+  MANQUE.add(en); return en;
+}
+/** Traduit tous les textes d'une structure de données, sur place (les cibles du tutoriel, « at », n'en sont pas). */
+function trTout(o) {
+  if (!DICO) return o;
+  for (const k in o) if (k !== 'at') { if (typeof o[k] === 'string') o[k] = tr(o[k]); else if (o[k] && typeof o[k] === 'object') trTout(o[k]); }
+  return o;
+}
 document.documentElement.lang = LANG;
-/** Texte selon la langue : T('français', 'english'). */
-const T = (fr, en) => EN ? en : fr;
+/** Texte selon la langue : T(français, anglais) ; les autres langues partent de l'anglais (tr). */
+const T = (fr, en) => EN ? tr(en) : fr;
 const OR = T('or', 'gold');
 /** Somme en abrégé pour les cases étroites : « 3 or », « 3g ». */
-const ORC = v => EN ? v + 'g' : v + ' or';
+const ORC = v => v + (LANG === 'en' ? 'g' : ' ' + OR);
 const STAT_EN = { FOR: 'STR', AGI: 'AGI', ESP: 'INT', END: 'END' };
 /** Nom affiché d'une stat (les clés internes restent FOR, AGI, ESP, END). */
-const SN = s => EN ? STAT_EN[s] : s;
+const SN = s => EN ? tr(STAT_EN[s]) : s;
 /* =====================================================================
    PAS CE SOIR — prototype, jalon 1 (formes grises)
    Toutes les valeurs ⚙ sont ici. La logique (section LOGIQUE) est faite
@@ -990,7 +1014,7 @@ const TEXTES_EN = {
     isoldeFouille: 'A ducal seal. She puts a finger to her lips.',
   },
 };
-if (EN) Object.assign(TEXTES, TEXTES_EN);
+if (EN) Object.assign(TEXTES, trTout(TEXTES_EN));
 
 /* ------------------------------ ENGLISH -------------------------------- */
 // Version anglaise : mêmes clés, mêmes règles ; seuls les mots changent.
@@ -1044,6 +1068,13 @@ if (EN) {
     Q11: ['The wyvern has moved out. The priest rings the bells.', 'The wyvern kept the bell tower. And one of {team}’s boots.'],
     Q12: ['{team} came back. People will talk about it for years.', 'Nobody came back. Except {team}, running.'],
   });
+  trTout(RECITS);
+  for (const a of Object.values(ARCH)) a.nom = tr(a.nom);
+  for (const x of Object.values(TRAITS)) x.label = tr(x.label);
+  for (const c of Object.values(CONSIGNES)) { c.txt = tr(c.txt); c.court = tr(c.court); }
+  for (const d of DRINKS) { d.nom = tr(d.nom); d.court = tr(d.court); }
+  for (const q of QUESTS) { q.nom = tr(q.nom); q.ligne = tr(q.ligne); }
+  for (const u of UPGRADES) { u.nom = tr(u.nom); u.effet = tr(u.effet); }
 }
 
 /* ------------------------------ HASARD -------------------------------- */
@@ -1198,7 +1229,7 @@ function buyUpgrade(meta, id) {
   const u = UPGRADES.find(x => x.id === id);
   if (!u) return { ok: false, why: T('inconnu', 'unknown') };
   if (meta.owned.includes(id)) return { ok: false, why: T('déjà acheté', 'already bought') };
-  if (u.req && !meta.owned.includes(u.req)) return { ok: false, why: T('d\u2019abord : ', 'first: ') + UPGRADES.find(x => x.id === u.req).nom };
+  if (u.req && !meta.owned.includes(u.req)) return { ok: false, why: T(`d\u2019abord : ${UPGRADES.find(x => x.id === u.req).nom}`, `first: ${UPGRADES.find(x => x.id === u.req).nom}`) };
   if (meta.caisse < u.cout) return { ok: false, why: T('caisse insuffisante', 'not enough gold in the till') };
   meta.caisse -= u.cout; meta.owned.push(id);
   if (id === 'bancs') meta.places = 8;
@@ -1390,7 +1421,7 @@ function traitFrequence(t) {
   const archs = Object.keys(ARCH).filter(k => ARCH[k].w > 0), tot = archs.reduce((a, k) => a + ARCH[k].w, 0);
   return archs.reduce((a, k) => a + ARCH[k].w * (TRAITS[t].p[k] || 0), 0) / tot;
 }
-const RISQUE = EN ? { bagarre: ['Brawl', '2 drinks lost'], vol: ['Theft', 'takings'], salie: ['Muddy floor', '−5 ★'], renverse: ['Knocked over', '1 drink lost'], explosion: ['Explosion', '1 drink lost'] }
+const RISQUE = EN ? trTout({ bagarre: ['Brawl', '2 drinks lost'], vol: ['Theft', 'takings'], salie: ['Muddy floor', '−5 ★'], renverse: ['Knocked over', '1 drink lost'], explosion: ['Explosion', '1 drink lost'] })
   : { bagarre: ['Bagarre', '2 boissons perdues'], vol: ['Vol', 'recettes'], salie: ['Salle salie', '−5 ★'], renverse: ['Tout renversé', '1 boisson perdue'], explosion: ['Explosion', '1 boisson perdue'] };
 /** Ce qu'on risque en levant une règle : incident, fréquence des fautifs, faute cachée ou non. */
 function risqueRegle(k) {
@@ -1740,10 +1771,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveN
 addEventListener('pagehide', saveNight);
 function clearTimers() { scr.classList.remove('salle'); G.timers.forEach(t => clearTimeout(t)); G.timers = []; if (G.tick) { clearInterval(G.tick); G.tick = null; } }
 function later(fn, ms) { const t = setTimeout(fn, ms); G.timers.push(t); return t; }
-const nbsp = s => EN ? s : String(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const nbsp = s => EN ? String(s) : String(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const esc = s => nbsp(String(s)).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const initial = c => ARCH[c.shownArch].nom[0];
-const prenom = c => c.nom.replace(/^(Dame|Lady) /, '').split(' ')[0];
+const prenom = c => c.nom.replace(/^(Dame|Lady|Dama) /, '').split(' ')[0];
 const im = n => `img/${n}.webp`;
 const IMG = {
   gustave: im('gustave'), bg: im('bg_salle_0'),
@@ -1806,7 +1837,7 @@ const epargneHTML = m => `<div class="epbar"><img src="${im('ico_cle')}" alt="">
 function achatsPossibles(m, cat) { return UPGRADES.filter(u => (!cat || u.cat === cat) && !m.owned.includes(u.id) && (!u.req || m.owned.includes(u.req)) && m.caisse >= u.cout).length; }
 const WHY_EN = { parti: 'gone', 'verrouillée': 'locked', indisponible: 'unavailable', '3 verres': 'already 3 drinks', bourse: 'not enough coin', 'blessé': 'injured', 'déjà là': 'already there', 'équipe complète': 'team is full' };
 /** Raison d'un refus (boisson, quête) dans la langue du joueur. */
-const whyTxt = w => EN ? (WHY_EN[w] || w) : w === 'bourse' ? 'bourse insuffisante' : w;
+const whyTxt = w => EN ? tr(WHY_EN[w] || w) : w === 'bourse' ? 'bourse insuffisante' : w;
 function nextNight() { BOUTIQUE.entreSoirees(G.n.soiree, () => { G.meta.soiree++; G.ui.retry = 0; startNight(); }); }
 const ICON = {
   coin: '<img class="ico" src="img/jauge_caisse.webp" alt="">',
@@ -1856,9 +1887,9 @@ function showOptions() {
   const row = (id, label, on) => `<div class="row"><span>${label}</span><button class="tg ${on ? 'on' : ''}" id="${id}" aria-pressed="${on}" aria-label="${label}"></button></div>`;
   const vol = (id, label, v) => `<div class="row"><span>${label}</span><input type="range" id="${id}" min="0" max="100" step="5" value="${Math.round(v * 100)}" aria-label="${label}"></div>`;
   const b = (id, label) => `<button class="btn" id="${id}" style="width:100%;margin-top:8px">${label}</button>`;
-  o.innerHTML = `<div class="box parch fade-in opts"><div class="nm" style="margin-bottom:6px">Options</div>
+  o.innerHTML = `<div class="box parch fade-in opts"><div class="nm" style="margin-bottom:6px">${T('Options', 'Options')}</div>
     ${vol('o-mus', T('Musique', 'Music'), VOL.m)}${vol('o-sfx', T('Bruitages', 'Sound effects'), VOL.s)}${row('o-vib', T('Vibrations', 'Vibration'), OPTS.vib)}
-    ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><button class="btn" id="o-lang" style="padding:6px 12px">${EN ? 'Français' : 'English'}</button></div>` : ''}
+    ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><select class="btn" id="o-lang" aria-label="${T('Langue', 'Language')}">${Object.entries(LANGUES).map(([k, n]) => `<option value="${k}" lang="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
     ${b('o-save', T('Sauvegarde (exporter / importer)', 'Save (export / import)'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}
     ${BOUTIQUE.options(b)}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
     <div style="display:flex;gap:10px;margin-top:16px">${titre ? '' : `<button class="btn" id="o-titre" style="flex:1">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok" style="flex:1">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
@@ -1871,9 +1902,9 @@ function showOptions() {
   $('#o-sfx', o).onchange = () => sfx('bouton');
   $('#o-vib', o).onclick = e => { OPTS.vib = !OPTS.vib; try { localStorage.setItem('pas-ce-soir-vib', OPTS.vib ? '1' : '0'); } catch (err) { /* stockage indisponible */ }
     e.currentTarget.classList.toggle('on', OPTS.vib); buzz(20); };
-  const lg = $('#o-lang', o); if (lg) lg.onclick = () => { const u = new URL(location.href); u.searchParams.set('lang', EN ? 'fr' : 'en'); location.replace(u.toString()); };
+  const lg = $('#o-lang', o); if (lg) lg.onchange = () => { const u = new URL(location.href); u.searchParams.set('lang', lg.value); location.replace(u.toString()); };
   $('#o-pn', o).onclick = () => pnShow();
-  $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY], lang: EN ? 'en' : 'fr', accent: '#c8a45a' }); };
+  $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); };
   $('#o-bug', o).onclick = () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); };
   if (!APPLI) $('#o-sup', o).onclick = () => { if (window.KS) KS.support(); };
   if (!APPLI) $('#o-hub', o).onclick = () => { save(); if (window.KSBack) KSBack.toHub(); };
@@ -2132,10 +2163,12 @@ function confirmBox(text, yes, fn) {
   $('#cyes', o).onclick = () => { o.remove(); fn(); };
 }
 /* ---------- Notes de mise à jour (la plus récente en premier) ---------- */
+/** Date d'une version, dans la langue du joueur. */
+const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
   { v: '1.1.0', d: ['23 décembre 2026', '23 December 2026'],
-    fr: ['Ce qui est interdit se voit sur le client : épée, capuche, boue, bête, bâton de mage ou chope de trop. Ce qui est caché reste à fouiller.', 'Chaque client garde son propre visage, et on ne croise presque plus deux fois le même dans la file.', 'Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
-    en: ['What’s banned now shows on the guest: sword, hood, mud, beast, mage’s staff or one drink too many. What’s hidden still needs a search.', 'Each guest keeps their own face, and you’ll hardly ever see the same one twice in a line.', 'An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
+    fr: ['Le jeu est aussi en espagnol, en allemand et en portugais du Brésil (Options, Langue).', 'Ce qui est interdit se voit sur le client : épée, capuche, boue, bête, bâton de mage ou chope de trop. Ce qui est caché reste à fouiller.', 'Chaque client garde son propre visage, et on ne croise presque plus deux fois le même dans la file.', 'Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
+    en: ['The game is now also in Spanish, German and Brazilian Portuguese (Options, Language).', 'What’s banned now shows on the guest: sword, hood, mud, beast, mage’s staff or one drink too many. What’s hidden still needs a search.', 'Each guest keeps their own face, and you’ll hardly ever see the same one twice in a line.', 'An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
   { v: '1.0.5', d: ['29 octobre 2026', '29 October 2026'],
     fr: ['Options : bouton « Retour au hub », et le même ordre que dans les autres jeux du studio.'],
     en: ['Options: a “Back to the hub” button, in the same order as the studio’s other games.'] },
@@ -2159,7 +2192,7 @@ const PN_KEY = 'pas-ce-soir-pn';
 function pnShow() {
   const o = document.createElement('div'); o.className = 'ov';
   o.innerHTML = `<div class="box parch fade-in"><h2 style="margin:0 0 10px;text-align:center">${T('Notes de mise à jour', 'Patch notes')}</h2>
-    ${PN.map((p, i) => `<details${i ? '' : ' open'} style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:bold">${T('Version', 'Version')} ${p.v} · ${T(p.d[0], p.d[1])}</summary><ul style="margin:6px 0 0;padding-left:20px">${(EN ? p.en : p.fr).map(l => `<li style="margin-bottom:4px">${esc(l)}</li>`).join('')}</ul></details>`).join('')}
+    ${PN.filter(p => !DICO || p.en.every(l => DICO[l])).map((p, i) => `<details${i ? '' : ' open'} style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:bold">${T('Version', 'Version')} ${p.v} · ${quand(p)}</summary><ul style="margin:6px 0 0;padding-left:20px">${(EN ? p.en.map(tr) : p.fr).map(l => `<li style="margin-bottom:4px">${esc(l)}</li>`).join('')}</ul></details>`).join('')}
     <button class="btn" id="pnok" style="width:100%;margin-top:6px">${T('Fermer', 'Close')}</button></div>`;
   app.appendChild(o);
   $('#pnok', o).onclick = () => o.remove();
@@ -2190,7 +2223,7 @@ function screenTitle() {
       <button class="btn primary big" id="${saved ? 'cont' : 'play'}"><span>${saved ? T('Continuer', 'Continue') : T('Jouer', 'Play')}</span><small>${esc(detail)}</small></button>
       ${fini ? `<button class="lnk" id="refin">${T('Revoir la fin', 'Watch the ending again')}</button>` : ''}
       ${saved ? `<button class="lnk" id="play">${T('Nouvelle partie', 'New game')}</button>` : ''}
-      <button class="lnk" id="topts">Options</button>
+      <button class="lnk" id="topts">${T('Options', 'Options')}</button>
     </div>
     <div class="studio">v${PN[0].v} · Keismey Studio</div>
   </div>`;
@@ -2228,7 +2261,7 @@ function briefLines(n) {
 }
 function questCardHTML(q) {
   return `<div class="note parch"><i class="pin"></i>${q.bonus ? '<span class="bonus">Bonus</span>' : ''}<h3>${esc(q.nom)}</h3>
-    <div class="meta"><b>${thrLbl(q)}</b><span>${q.n === 1 ? T('seul', 'solo') : T('équipe de ', 'team of ') + q.n} · ${q.com} ${OR} · +${q.rep} ★</span></div>
+    <div class="meta"><b>${thrLbl(q)}</b><span>${q.n === 1 ? T('seul', 'solo') : T(`équipe de ${q.n}`, `team of ${q.n}`)} · ${q.com} ${OR} · +${q.rep} ★</span></div>
     <p>${T(`«\u00a0${esc(q.ligne)}\u00a0»`, `“${esc(q.ligne)}”`)}</p></div>`;
 }
 function screenBriefingPatron() {
@@ -2244,9 +2277,9 @@ function screenBriefingPatron() {
       <div class="regles">${CONSIGNE_ORDER.map(c => { const on = n.consignes.includes(c), r = risqueRegle(c);
         return `<button class="rg ${on ? 'on' : ''}" data-rg="${c}" aria-pressed="${on}"><img src="${consigneIcon(c)}" alt=""><b>${esc(CONSIGNES[c].court)}</b>
           <span class="rk">${on ? T('Interdit', 'Banned') : `${esc(r.incident)}, ${esc(r.freq)}${r.cache ? T(', caché', ', hidden') : ''}`}</span></button>`; }).join('')}</div>
-      <div class="rgcount ${ok ? '' : 'ko'}">${EN ? `<b>${k}</b> rule${k > 1 ? 's' : ''} (${min === max ? max + ' required' : `${min} to ${max}`}), line of <b>${file}</b> customers` : `<b>${k}</b> règle${k > 1 ? 's' : ''} (${min === max ? max + ' exigées' : `de ${min} à ${max}`}), file de <b>${file}</b> clients`}</div>
+      <div class="rgcount ${ok ? '' : 'ko'}">${T(`<b>${k}</b> règle${k > 1 ? 's' : ''} (${min === max ? max + ' exigées' : `de ${min} à ${max}`}), file de <b>${file}</b> clients`, min === max ? `Rules: <b>${k}</b> (${max} required), line of <b>${file}</b> customers` : `Rules: <b>${k}</b> (${min} to ${max}), line of <b>${file}</b> customers`)}</div>
       <h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(questCardHTML).join('')}</div>`, 'brs')}
-    <div class="foot"><button class="btn primary" id="open" ${ok ? '' : 'disabled'}>${ok ? T('Ouvrir la porte', 'Open the door') : k < min ? T(`Encore ${min - k} règle${min - k > 1 ? 's' : ''}`, `${min - k} more rule${min - k > 1 ? 's' : ''}`) : T('Trop de règles', 'Too many rules')}</button></div></div>`;
+    <div class="foot"><button class="btn primary" id="open" ${ok ? '' : 'disabled'}>${ok ? T('Ouvrir la porte', 'Open the door') : k < min ? min - k > 1 ? T(`Encore ${min - k} règles`, `${min - k} more rules`) : T('Encore 1 règle', '1 more rule') : T('Trop de règles', 'Too many rules')}</button></div></div>`;
   $('#brs').scrollTop = prev; wireScroll();
   $$('[data-rg]').forEach(b => b.onclick = () => {
     const c = b.dataset.rg, i = n.consignes.indexOf(c);
@@ -2471,7 +2504,7 @@ function tileHTML(c, i) {
   const tags = [];
   if (q) tags.push(`<span class="tag q">${T('Quête', 'Quest')}</span>`);
   const etat = c.ivre ? T('ivre', 'drunk') : c.blesse ? T('blessé', 'injured') : c.explose ? T('sonné', 'dazed') : '';
-  if (c.envie) tags.push(`<span class="want">${esc(DRINKS.find(d => d.id === c.envie).court)} ?</span>`);
+  if (c.envie) tags.push(`<span class="want">${esc(DRINKS.find(d => d.id === c.envie).court)}${EN ? '' : ' '}?</span>`);
   const dots = '●'.repeat(c.verres) + '○'.repeat(P.maxVerres - c.verres);
   return `<div class="tile ${q ? 'onq' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
     <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat">${etat}</span>` : ''}
@@ -2710,7 +2743,7 @@ function screenBilan() {
   const gust = b.humeur ? `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px"><div class="portrait" style="width:52px;height:52px"><img src="${im('bourgmestre')}" alt="${T('Le bourgmestre', 'The mayor')}"></div><div class="bubble">${esc(b.humeur.fermee ? TEXTES.patron.bourg.fermee : rnd(TEXTES.patron.bourg[G.n.incidentsCount === 0 ? 'belle' : G.n.incidentsCount >= 3 ? 'mauvaise' : 'correcte']))}</div></div>`
     : `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px">${gus('width:52px;height:52px')}<div class="bubble">${esc(b.rachat ? TEXTES.passation[0] : b.attente ? TEXTES.attente : b.moitie ? TEXTES.bilan.moitie : rnd(TEXTES.bilan[b.cat]))}</div></div>`;
   const pied = () => b.rachat ? `<button class="btn primary" id="next">${T('Parler à Gustave', 'Talk to Gustave')}</button>`
-    : achatsPossibles(G.meta) ? `<button class="btn small" id="skip">${T('Soirée suivante', 'Next night')}</button><button class="btn primary" id="next">${T('Atelier', 'Workshop')}, ${achatsPossibles(G.meta)} ${T('achat', 'purchase')}${achatsPossibles(G.meta) > 1 ? 's' : ''}</button>`
+    : achatsPossibles(G.meta) ? `<button class="btn small" id="skip">${T('Soirée suivante', 'Next night')}</button><button class="btn primary" id="next">${achatsPossibles(G.meta) > 1 ? T(`Atelier, ${achatsPossibles(G.meta)} achats`, `Workshop, ${achatsPossibles(G.meta)} purchases`) : T('Atelier, 1 achat', 'Workshop, 1 purchase')}</button>`
     : `<button class="btn small" id="next">${T('Atelier', 'Workshop')}</button><button class="btn primary" id="skip">${T('Soirée suivante', 'Next night')}</button>`;
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Bilan de la soirée', 'Results, night')} ${b.soiree}</h1></div>
@@ -2758,7 +2791,7 @@ function screenAtelier() {
   };
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Atelier', 'Workshop')}</h1><span class="sub">${ICON.coin}${m.caisse} ${T('or en caisse', 'gold in the till')}</span></div>
-    <div class="seg" role="tablist">${cats.map(c => `<button role="tab" class="${c === tab ? 'on' : ''}" data-cat="${c}">${EN ? CAT_EN[c] : c}${c !== 'Registre' && achatsPossibles(m, c) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="seg" role="tablist">${cats.map(c => `<button role="tab" class="${c === tab ? 'on' : ''}" data-cat="${c}">${EN ? tr(CAT_EN[c]) : c}${c !== 'Registre' && achatsPossibles(m, c) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
     ${sbox(tab === 'Registre' ? registreHTML(m) : `<div class="ups">${UPGRADES.filter(u => u.cat === tab).map(item).join('')}</div>`, 'atl')}
     ${m.fini ? '' : epargneHTML(m)}
     <div class="foot"><button class="btn primary" id="next">${T('Soirée suivante', 'Next night')}</button></div></div>`;
@@ -2776,7 +2809,7 @@ function registreHTML(m) {
   if (!vs.length) return `<div class="empty-note">${T('Personne encore. Un aventurier qui réussit une quête entre au registre, et revient de temps en temps avec ce qu’il a gagné.', 'Nobody yet. An adventurer who succeeds at a quest goes into the register, and comes back now and then with what they gained.')}</div>`;
   return `<div class="ups">${vs.map(v => { const c = { nom: v.nom, arch: v.arch }; const src = portraitOf(c);
     return `<div class="vet parch"><div class="portrait">${src ? `<img src="${src}" alt="">` : esc(ARCH[v.arch === 'garde' ? 'mercenaire' : v.arch].nom[0])}</div>
-      <div class="t"><b>${esc(v.nom)}</b><span>${ARCH[v.arch].nom}, <span class="stars">${'★'.repeat(Math.min(v.exploits, P.veteran.cap))}</span> ${v.exploits} ${T('exploit', 'feat')}${v.exploits > 1 ? 's' : ''}</span>
+      <div class="t"><b>${esc(v.nom)}</b><span>${ARCH[v.arch].nom}, <span class="stars">${'★'.repeat(Math.min(v.exploits, P.veteran.cap))}</span> ${v.exploits > 1 ? T(`${v.exploits} exploits`, `${v.exploits} feats`) : T('1 exploit', '1 feat')}</span>
       <div class="vs">${STATS.map(st => `<span>${SN(st)} <b>${v.base[st]}</b></span>`).join('')}</div></div></div>`; }).join('')}</div>`;
 }
 /** « de » : la phase où Gustave s'est fâché, pour y revenir s'il redonne une chance. */
@@ -3192,7 +3225,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p1b2df6516e';
+const BUILD_ID = 'p833e72bb95';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {

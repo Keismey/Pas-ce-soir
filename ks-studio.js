@@ -2,7 +2,7 @@
 
    KS.support()                      ouvre la page de soutien (Ko-fi) dans un nouvel onglet
    KS.bug(jeu, lang)                 ouvre le formulaire du hub, type « Bug », titre prérempli avec le nom du jeu
-   KS.saveDialog({ jeu, keys, lang })
+   KS.saveDialog({ jeu, keys, lang, textes })  (textes : ceux d'une autre langue, mêmes clés que TX)
                                      fenêtre « Sauvegarde » : exporter (code à copier ou fichier) et importer.
                                      keys = clés localStorage de la partie ; la première est la sauvegarde principale.
    Au premier toucher, le jeu demande au navigateur de garder ses données (stockage persistant).
@@ -125,7 +125,7 @@
   }, true);
 
   function saveDialog(o) {
-    var L = TX[o.lang === 'en' ? 'en' : 'fr'], keys = o.keys;
+    var L = o.textes || TX[o.lang === 'en' ? 'en' : 'fr'], keys = o.keys;
     if (document.getElementById('ks-dlg')) return;
     if (!document.getElementById('ks-css')) { var st = document.createElement('style'); st.id = 'ks-css'; st.textContent = CSS; document.head.appendChild(st); }
     if (o.save) try { o.save(); } catch (e) {}

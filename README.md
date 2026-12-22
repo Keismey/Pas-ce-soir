@@ -27,6 +27,7 @@ Un jeu Keismey Studio. Conception et direction : Keismey. Développé avec l'aid
 
 ## Appli Android
 
+- `lang/` : espagnol, allemand et portugais du Brésil, en dictionnaires « texte anglais → traduction » ; `node outils/langues.js` liste ce qui manque après un changement de texte.
 - `boutique.js` : pubs et Pack Patron, dans l'appli seulement. Tous les réglages (rythme des pubs, bonus, prix affiché par défaut) sont en haut du fichier ; les identifiants AdMob et Play vont dans `android-app/ids.json`. Essai sans téléphone : `?debug=1` en local, pubs et achat simulés.
 - `outils/portraits/fabriquer.py` fabrique ce que les clients portent sur eux (`img/porte_*.webp`), posé par-dessus leur portrait.
 - `outils/appli.js` fabrique la version appli (sans hub, sans service worker, sans mesure d'audience), `android-app/` contient le reste.

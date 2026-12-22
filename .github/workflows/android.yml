@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
   pull_request:
-    paths: ["index.html", "boutique.js", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
+    paths: ["index.html", "boutique.js", "lang/**", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
 
 permissions:
   contents: read
