@@ -484,6 +484,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:50px;padding:6px 1
 .rcadre img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 5s ease-out both}
 .ov.renc{flex-direction:column;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 34%,#5a3512,#0b0604 72%);animation:fadein .35s both}
 .ov.renc p,.finh p{margin:4px 6px 0;font-size:19px;line-height:1.38;color:var(--parchemin)}
+.ajour .med{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 0 34px rgba(240,180,80,.55))} .ov.renc.ajour .btn+.btn{margin-top:0} .ov.renc.ajour p.ou{font-size:15px;opacity:.8}
 .ov.renc p.att{font-size:17px;font-style:italic;color:#ffd58a} .ov.renc .btn{margin-top:16px;min-width:250px}
 .memo{position:absolute;left:12px;right:12px;top:64px;z-index:44;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:2px solid #c78a34;pointer-events:none;animation:toast 3s forwards}
 .memo>img{width:62px;height:62px;border-radius:10px;border:2px solid #c78a34;object-fit:cover}
@@ -631,12 +632,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p3c3fc4d411"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p1a12998d04"><\/script>');
 </script>
-<script src="ks-studio.js?v=p3c3fc4d411"></script>
-<script src="js/boutique.js?v=p3c3fc4d411"></script>
-<script src="js/mesure.js?v=p3c3fc4d411"></script>
-<script src="ks-back.js?v=p3c3fc4d411"></script>
+<script src="ks-studio.js?v=p1a12998d04"></script>
+<script src="js/boutique.js?v=p1a12998d04"></script>
+<script src="js/mesure.js?v=p1a12998d04"></script>
+<script src="ks-back.js?v=p1a12998d04"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -2761,6 +2762,10 @@ function startNight(keepNight) {
   if (G.meta.fini && G.meta.patron && G.meta.patron.fermee && !keepNight) { screenFermee(); return; }
   if (!keepNight) preparerDuel(G.meta);
   clearNight();
+  // la soirée du jour vient de s'ouvrir : on l'annonce une fois, sauf à qui y a déjà joué
+  const annonce = !keepNight && !horsPartie() && jourOuvert(G.meta) && !G.meta.vuJour;
+  if (annonce) G.meta.vuJour = true;
+  const briefing = () => { screenBriefing(); if (annonce && !loadJour().date) annoncerJour(); };
   if (!keepNight) save(); // une partie quittée dès la première soirée se retrouve aussi
   try { G.base = localStorage.getItem(SAVE_KEY); } catch (e) { G.base = null; }
   G.rng = makeRng((G.meta.seed + G.meta.soiree * 7919 + (G.ui.retry || 0) * 104729) >>> 0);
@@ -2771,13 +2776,16 @@ function startNight(keepNight) {
   G.ui = { tutoDone: G.ui.retry ? { porte: true, arme: true, stats: true, confiance: true, file: true, salle: true, quete: true, fermer: true } : {}, tab: 'comptoir', bubble: 0, retry: G.ui.retry || 0 };
   if (!keepNight && G.n.plan?.tuto && !G.ui.retry) { ouvrir(); return; } // première soirée : droit à la porte, Gustave explique au fur et à mesure
   const d = duelDuSoir(G.meta);
-  if (d && !d.vu) { d.vu = true; save(); screenRecit('renard', TEXTES.renard[d.fois > 1 ? 'revanche' : 'intro'], () => IMG.renard, screenBriefing); return; }
-  screenBriefing();
+  if (d && !d.vu) { d.vu = true; save(); screenRecit('renard', TEXTES.renard[d.fois > 1 ? 'revanche' : 'intro'], () => IMG.renard, briefing); return; }
+  briefing();
 }
 /** Fait venir la file et passe à la porte. */
 function ouvrir() { G.n.queue = genQueue(G.rng, G.meta, G.n); G.n.idx = 0; screenPorte(); }
 const titreSoiree = n => horsPartie() ? T('Soirée du jour', 'Daily challenge') : `${T('Soirée', 'Night')} ${n.soiree}`;
 function briefLines(n) {
+  if (horsPartie() && !loadJour().date) return [
+    T('Ce soir, je te prête une salle de dix places et toutes les boissons. Tout le monde part avec la même taverne.', 'Tonight I’m lending you a room with ten seats and every drink. Everyone starts with the same tavern.'),
+    T('Ta partie à toi t’attend bien au chaud. Tu la reprendras où tu l’as laissée.', 'Your own game is safe and warm. You’ll pick it up right where you left it.')];
   if (!n.libre && n.plan && TEXTES.briefing[n.plan.chap]) return TEXTES.briefing[n.plan.chap];
   if (n.fete) return TEXTES.briefing.fete;
   if (n.inspection) return TEXTES.briefing.inspection;
@@ -3484,6 +3492,19 @@ function jourDetail() {
   const j = loadJour();
   return j.date === dateDuJour() ? T(`${j.score} points, ${nomMedaille(j.med)}`, `${j.score} points, ${nomMedaille(j.med)}`) : T(`Une seule chance, ${P.jour.or} or à gagner`, `One chance, ${P.jour.or} gold to win`);
 }
+/** Annonce du mode, à la première soirée qui suit son ouverture. */
+function annoncerJour() {
+  G.ui.paused = true; sfx('rencontre');
+  const o = document.createElement('div'); o.className = 'ov renc ajour';
+  o.innerHTML = `<img class="med" src="${im('medaille_or')}" alt=""><span class="sur">${T('Nouveau mode débloqué', 'New mode unlocked')}</span><b class="qui">${T('Soirée du jour', 'Daily challenge')}</b>
+    <p>${T('Chaque jour, une soirée à part, la même pour tous les joueurs. Fais le meilleur score et décroche une médaille.', 'Every day, a separate night, the same for all players. Get the best score and earn a medal.')}</p>
+    <p class="att">${T(`Dix places et toutes les boissons : tout le monde part à égalité. Ta partie t’attend pendant ce temps.`, `Ten seats and every drink: everyone starts equal. Your own game waits for you meanwhile.`)}</p>
+    <button class="btn primary" id="ajou">${T('Jouer maintenant', 'Play now')}</button><button class="btn" id="hfer">${T('Plus tard', 'Later')}</button>
+    <p class="ou">${T('Tu la retrouveras chaque jour sur l’écran titre.', 'You’ll find it every day on the title screen.')}</p>`;
+  app.appendChild(o);
+  $('#hfer', o).onclick = () => { o.remove(); G.ui.paused = false; };
+  $('#ajou', o).onclick = () => { o.remove(); startJour(); };
+}
 function startJour() {
   G.meta = metaJour(dateDuJour()); G.ui = { retry: 0 };
   startNight();
@@ -3854,6 +3875,7 @@ function runTests() {
   t('Histoire : refus et entrée sont notés, seule l’entrée fait avancer Borin', rk4.histoire && rk5.histoire && mk4.hist.borin.length === 2 && !mk4.hist.borin[0].ok && mk4.hist.borin[1].v === 1 && histoire(mk4, 'borin').fait === 1);
   const anc = newMeta(6); anc.arcs.borin = 2; anc.visits.borin = 3;
   t('Histoire : une ancienne partie retrouve ses visites', passages(anc, 'borin').length === 3 && passages(anc, 'borin').filter(x => x.ok).length === 2 && dejaVu(anc, 'borin') && !dejaVu(anc, 'pip'));
+  t('Soirée du jour : dix places et toutes les boissons', (m => m.places === 10 && DRINKS.every(d => !d.id || !UPGRADES.some(u => u.id === d.id) || m.owned.includes(d.id)))(metaJour('2026-12-24')));
   const mj4 = metaJour('2026-12-24');
   t('Histoire : jamais dans la soirée du jour', !enHistoire(mj4, { habitue: 'borin' }) && enHistoire(anc, { habitue: 'borin' }) && !enHistoire(anc, {}));
   t('Histoires : tous les textes sont là', HISTOIRES.every(w => { const H = TEXTES.histoires[w]; return H.intro && H.attend && H.oui && H.non && texteFin(w, 'oui') && (!SUIVIS.includes(w) || texteFin(w, 'non')); }));
@@ -4000,7 +4022,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p3c3fc4d411';
+const BUILD_ID = 'p1a12998d04';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
