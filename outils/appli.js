@@ -28,7 +28,7 @@ const { admob_recompense: recompense, admob_imposee: imposee, pack_patron: pack,
 const ids = { recompense, imposee, pack, compteurs };
 
 // page
-let page = lire('index.html');
+let page = lire('index.html').replace(/\.js\?v=\w+/g, '.js');
 page = page.replace(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n?/, '');
 if (/cloudflareinsights/.test(page)) throw new Error('index.html : mesure Cloudflare encore présente');
 page = page.replace(/<link rel="manifest"[^>]*>\n/, '').replace(/<meta (property|name)="(og|twitter):[^>]*>\n/g, '');
@@ -36,7 +36,8 @@ page = remplacer(page, '<script src="ks-studio.js"></script>',
   '<script>window.PCS_APPLI = true; window.PCS_IDS = ' + JSON.stringify(ids) + ';</script>\n<style>#ks-file{display:none}</style>\n<script src="ks-studio.js"></script>', 'index.html');
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 
-for (const f of ['boutique.js', 'mesure.js']) fs.copyFileSync(path.join(RACINE, f), path.join(OUT, f));
+fs.mkdirSync(path.join(OUT, 'js'));
+for (const f of ['js/boutique.js', 'js/mesure.js']) fs.copyFileSync(path.join(RACINE, f), path.join(OUT, f));
 
 // fichiers communs du studio
 fs.copyFileSync(path.join(RACINE, 'android-app/ks-back.js'), path.join(OUT, 'ks-back.js'));
