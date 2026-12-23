@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
 const RACINE = path.join(__dirname, '..');
-const sources = ['index.html', 'boutique.js'].map(f => fs.readFileSync(path.join(RACINE, f), 'utf8')).join('\n');
+const sources = ['index.html', 'js/boutique.js'].map(f => fs.readFileSync(path.join(RACINE, f), 'utf8')).join('\n');
 // textes de l'interface : deuxième argument de T('français', 'anglais')
 const CHAINE = "'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`";
 const appels = [...sources.matchAll(new RegExp(`\\bT\\((?:${CHAINE}), (${CHAINE})\\)`, 'g'))].map(m => m[1]);
