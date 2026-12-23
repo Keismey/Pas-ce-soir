@@ -10,7 +10,7 @@ Les libellés peuvent changer légèrement d'une version de la console à l'autr
 4. Range `upload.jks` hors de GitHub, en deux exemplaires.
 5. Ouvre `KEYSTORE_BASE64.txt`, copie tout, et crée un second secret nommé `KEYSTORE_BASE64` avec ce texte.
 
-## Étape 2 · AdMob
+## Étape 2 · AdMob (peut attendre la fin des 14 jours de test)
 
 1. https://apps.admob.com › **Applications** › **Ajouter une application** › **Android** › application pas encore publiée › nom **Pas ce soir**.
 2. **Blocs d'annonces** › **Ajouter un bloc d'annonces** › **Avec récompense**. Nom : `Bonus`.
@@ -29,7 +29,7 @@ Pendant les tests, ne clique jamais sur une vraie pub de ton appli. AdMob › **
 
 ## Étape 4 · Fabriquer la version (seulement quand tu as dit « go »)
 
-Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au jeu. Je fabrique d'abord la version **sans pub** (« sans-pub » dans le nom du fichier) : ni pub, ni Pack Patron. La version **avec pubs** se fabrique plus tard, à l'étape 6.
+Il faut l'étape 1 terminée. Je fabrique d'abord la version **sans pub** (« sans-pub » dans le nom du fichier) : ni pub, ni Pack Patron. La version **avec pubs** se fabrique plus tard, à l'étape 6.
 
 ## Étape 5 · Test fermé, sans pub
 
@@ -41,7 +41,7 @@ Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au je
 
 ## Étape 6 · Les pubs, puis la production
 
-1. Accès à la production accordé : je fabrique la version **avec pubs**. Envoie-la dans le **même test fermé**. Les testeurs encore inscrits la recevront aussi.
+1. Accès à la production accordé et étape 2 (AdMob) terminée : je fabrique la version **avec pubs**. Envoie-la dans le **même test fermé**. Les testeurs encore inscrits la recevront aussi.
 2. Installe la mise à jour et vérifie : une pub choisie, la pub entre deux soirées, l'achat, puis « Restaurer l'achat » après une réinstallation.
 3. Tout est bon : passe **cette version avec pubs** en **Production**. Jamais la version sans pub.
 4. Une fois le jeu en ligne : AdMob › l'application › associe-la à sa fiche Play Store. Le fichier `app-ads.txt` du studio est déjà en place.
