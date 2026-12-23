@@ -479,14 +479,15 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .arc.or .etl{display:flex;justify-content:center;margin-bottom:4px}
 .arc.or b{display:block;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15}
 .duel{flex:none;display:flex;gap:10px;align-items:center;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid #b5652a;background:linear-gradient(180deg,rgba(104,48,18,.92),rgba(48,22,10,.92))}
-.duel img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e08a3a;flex:none}
+.duel img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #e08a3a;flex:none}
 .duel .t{flex:1;min-width:0;font-size:14.5px;line-height:1.3;color:var(--parchemin)}
 .duel b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
 .duel em{display:block;color:#ffc48a}
 .arc.renard{background:linear-gradient(180deg,#e59a52,#b5602a);border-color:#6d3312}
 .btn.jour{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 14px}
 .btn.jour small{font-family:var(--body);font-size:13.5px;opacity:.85}
-.medaille{display:block;width:104px;height:104px;margin:2px auto 6px}
+.medaille{display:block;height:148px;margin:2px auto 8px;filter:drop-shadow(0 3px 4px rgba(40,20,8,.35))}
+.medaille.vide{filter:grayscale(1);opacity:.4}
 .jscore{text-align:center;font-family:var(--display);font-size:46px;line-height:1;color:var(--encre)}
 .jnom{text-align:center;font-size:16px;color:var(--encre2);margin-bottom:8px}
 .seg.six{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -3219,8 +3220,8 @@ function startJour() {
   G.meta = metaJour(dateDuJour()); G.ui = { retry: 0 };
   startNight();
 }
-const medailleSVG = k => { const [a, b, c] = [['#c9b48f', '#a48c62', '#6d5a3a'], ['#e0a06a', '#b06a34', '#6b3a17'], ['#f2f4f6', '#a9b2ba', '#5d666e'], ['#ffe08a', '#d99a2b', '#7c4d10']][k];
-  return `<svg class="medaille" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h16l10 30H44zM70 4H54L44 34h12z" fill="#a5342c" stroke="#5d1813" stroke-width="2"/><circle cx="50" cy="62" r="32" fill="${b}" stroke="${c}" stroke-width="3"/><circle cx="50" cy="62" r="25" fill="${a}" stroke="${c}" stroke-width="1.5"/><path d="M50 43l5.6 12 13.2 1.5-9.8 9 2.7 13L50 72l-11.7 6.5 2.7-13-9.8-9L44.4 55z" fill="${k ? b : 'none'}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/></svg>`; };
+/** La médaille gagnée ; sans médaille, celle de bronze en gris. */
+const medailleHTML = k => `<img class="medaille${k ? '' : ' vide'}" src="${im('medaille_' + ['bronze', 'bronze', 'argent', 'or'][k])}" alt="">`;
 function screenBilanJour(renvoye) {
   clearTimers(); playMusic('titre');
   $$('.ov,.coach').forEach(e => e.remove());
@@ -3234,7 +3235,7 @@ function screenBilanJour(renvoye) {
   setBg('bg_atelier', 'haut'); swapIn('bilanjour'); sfx(med ? 'rachat' : 'echec');
   scr.innerHTML = `<div class="stage" style="padding-top:18px">
     <div class="head"><h1>${T('Soirée du jour', 'Daily challenge')}</h1><span class="sub">${jourTexte(date)}</span></div>
-    ${sbox(`<div class="ledger parch">${medailleSVG(med)}<div class="jscore">${score}</div><div class="jnom">${esc(nomMedaille(med))}</div>
+    ${sbox(`<div class="ledger parch">${medailleHTML(med)}<div class="jscore">${score}</div><div class="jnom">${esc(nomMedaille(med))}</div>
       ${b ? ligne(T('Bénéfice et pourboires', 'Profit and tips'), `${b.net + b.tips}`) + ligne(T(`Contrats réussis : ${ok}`, `Contracts completed: ${ok}`), `+${ok * P.jour.contrat}`, 'ok-c') + ligne(T(`Incidents : ${n.incidentsCount}`, `Incidents: ${n.incidentsCount}`), `−${n.incidentsCount * P.jour.incident}`, 'ko-c') : `<div class="arc">${T('Gustave t’a renvoyé avant la fin.', 'Gustave fired you before the end.')}</div>`}
       ${prochain ? ligne(T('Prochaine médaille', 'Next medal'), T(`${prochain} points`, `${prochain} points`)) : ''}
       ${r.compte ? '' : `<div class="arc">${T(`Entraînement : ton score du jour reste ${j.score}.`, `Practice: your score of the day stays ${j.score}.`)}</div>`}
@@ -3721,7 +3722,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p97bbb8d655';
+const BUILD_ID = 'pafdcb09efe';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
