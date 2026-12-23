@@ -2,7 +2,7 @@
    Règles voulues : tout le jeu est gratuit ; les pubs récompensées sont toujours au choix du joueur ; une seule pub imposée
    au plus entre deux soirées, jamais à la porte ni en salle. Le Pack Patron supprime les pubs imposées et donne les bonus sans pub.
    Identifiants Google : android-app/ids.json (vides = pubs de démonstration de Google), ajoutés à l'appli par outils/appli.js.
-   Essai sans téléphone : ?debug=1, les pubs et l'achat sont simulés. */
+   Essai sans l'appli : ?pubs=1 (sur le site aussi) ou ?debug=1 en local, les pubs et l'achat sont simulés. */
 'use strict';
 const BOUTIQUE = (() => {
   /* ---------------- RÉGLAGES ⚙ ---------------- */
@@ -28,8 +28,10 @@ const BOUTIQUE = (() => {
   try { etat = Object.assign(etat, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) { /* stockage indisponible */ }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible */ } };
   const plugin = nom => { const C = window.Capacitor; return (APPLI && C && C.Plugins && C.Plugins[nom]) || null; };
-  const simule = () => !APPLI && DEBUG;
-  const active = () => APPLI || DEBUG;
+  // ?pubs=1 : sur le site, montre où tombent les pubs et le pack, sans vraie pub ni vrai paiement
+  const ESSAI = new URLSearchParams(location.search).get('pubs') === '1';
+  const simule = () => !APPLI && (DEBUG || ESSAI);
+  const active = () => APPLI || DEBUG || ESSAI;
   const pack = () => active() && etat.pack;
 
   /* ---------------- PUBS (AdMob) ---------------- */
