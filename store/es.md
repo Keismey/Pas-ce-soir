@@ -26,7 +26,9 @@ COMPRA LA TABERNA
 
 CLIENTES HABITUALES
 • Cuarenta y ocho clientes, con sus frases, sus talentos y sus malas costumbres.
-• Borin, Isolde y Pip tienen cada uno su historia. Depende de lo que decidas en la puerta.
+• Seis habituales tienen cada uno su historia, a lo largo de varias visitas. Depende de lo que decidas en la puerta.
+• Como dueño, defiende tu sitio frente a la taberna rival.
+• El reto del día: la misma cola para todos y una medalla que ganar.
 
 A TU RITMO
 • Una noche dura unos minutos, y una noche interrumpida sigue donde la dejaste.
@@ -37,7 +39,7 @@ A TU RITMO
 
 «Pas ce soir» significa «esta noche no» en francés. Un juego de Keismey Studio, un estudio independiente de una sola persona.
 
-## Notes de version (1.2.0)
+## Notes de version (1.4.0)
 ¡Primera versión en Google Play!
 • Decide quién entra en el Jabalí Tuerto
 • Sirve la sala y envía equipos a misiones

@@ -26,7 +26,9 @@ RACHÈTE LA TAVERNE
 
 DES HABITUÉS À SUIVRE
 • Quarante-huit clients, avec leurs répliques, leurs talents et leurs mauvaises habitudes.
-• Borin, Isolde et Pip ont chacun leur histoire. Elle dépend de ce que tu décides à la porte.
+• Six habitués ont chacun leur histoire, en plusieurs visites. Elle dépend de ce que tu décides à la porte.
+• Une fois patron, défends ta place face à la taverne d'en face.
+• La soirée du jour : la même file pour tout le monde, une médaille à décrocher.
 
 À TON RYTHME
 • Une soirée dure quelques minutes, et une soirée interrompue reprend où tu l'as laissée.
@@ -37,7 +39,7 @@ DES HABITUÉS À SUIVRE
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
 
-## Notes de version (1.2.0)
+## Notes de version (1.4.0)
 Première version sur Google Play !
 • Trie les aventuriers à la porte du Sanglier Borgne
 • Sers la salle, envoie des équipes en quête
