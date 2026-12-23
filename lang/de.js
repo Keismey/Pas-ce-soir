@@ -378,7 +378,6 @@ window.PCS_DICO = {
   "Night {0}, savings {1} / {2} gold": "Abend {0}, Erspartes {1} / {2} Gold",
   "Continue": "Weiterspielen",
   "Play": "Spielen",
-  "Watch the ending again": "Ende noch mal ansehen",
   "New game": "Neues Spiel",
   "Start over? Your current game will be erased.": "Von vorn beginnen? Dein aktuelles Spiel wird gelöscht.",
   "Start over": "Von vorn",
@@ -604,7 +603,6 @@ window.PCS_DICO = {
   "The Boar’s stars": "Die Sterne des Keilers",
   "Quiet night: one incident at most.": "Ruhiger Abend: höchstens ein Zwischenfall.",
   "Contracts left": "Fehlende Aufträge",
-  "Watch Gustave’s visit again": "Gustaves Besuch noch einmal ansehen",
   "Part 2": "Teil 2",
   "Part 1": "Teil 1",
   "New": "Neu",
@@ -619,6 +617,9 @@ window.PCS_DICO = {
   "An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.": "Ein freigeschalteter Auftrag bleibt es, auch wenn dein Ansehen sinkt, und das Brett zeigt öfter die, die du noch nicht erfüllt hast.",
   "Two great works, and the Boar no longer recognises itself in the mirror.": "Zwei große Bauten, und der Keiler erkennt sich im Spiegel nicht wieder.",
   "Nothing left to build. Gustave won’t believe his eyes.": "Nichts mehr zu bauen. Gustave wird seinen Augen nicht trauen.",
+  "Watch the ending": "Ende ansehen",
+  "Watch Gustave’s visit": "Gustave ansehen",
+  "A simpler title screen: “New game” is in Options, and scenes can be rewatched from the stars.": "Einfacherer Titelbildschirm: „Neues Spiel“ steht in den Optionen, und Szenen lassen sich über die Sterne noch einmal ansehen.",
 };
 // fenêtre de sauvegarde (ks-studio.js)
 window.PCS_SAUVEGARDE = {

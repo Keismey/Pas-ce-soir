@@ -378,7 +378,6 @@ window.PCS_DICO = {
   "Night {0}, savings {1} / {2} gold": "Noche {0}, ahorros {1} / {2} de oro",
   "Continue": "Continuar",
   "Play": "Jugar",
-  "Watch the ending again": "Volver a ver el final",
   "New game": "Nueva partida",
   "Start over? Your current game will be erased.": "¿Empezar de cero? Se borrará tu partida actual.",
   "Start over": "Empezar de cero",
@@ -604,7 +603,6 @@ window.PCS_DICO = {
   "The Boar’s stars": "Las estrellas del Jabalí",
   "Quiet night: one incident at most.": "Noche tranquila: un incidente como máximo.",
   "Contracts left": "Contratos pendientes",
-  "Watch Gustave’s visit again": "Ver otra vez la visita de Gustave",
   "Part 2": "2.ª parte",
   "Part 1": "1.ª parte",
   "New": "Nuevo",
@@ -619,6 +617,9 @@ window.PCS_DICO = {
   "An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.": "Un contrato desbloqueado lo sigue estando aunque baje tu reputación, y el tablón propone más a menudo los que aún no has cumplido.",
   "Two great works, and the Boar no longer recognises itself in the mirror.": "Dos grandes obras, y el Jabalí ya no se reconoce en el espejo.",
   "Nothing left to build. Gustave won’t believe his eyes.": "No queda nada por construir. Gustave no se lo va a creer.",
+  "Watch the ending": "Ver el final",
+  "Watch Gustave’s visit": "Ver a Gustave",
+  "A simpler title screen: “New game” is in Options, and scenes can be rewatched from the stars.": "Pantalla de inicio más sencilla: «Nueva partida» está en Opciones, y las escenas se vuelven a ver desde las estrellas.",
 };
 // fenêtre de sauvegarde (ks-studio.js)
 window.PCS_SAUVEGARDE = {

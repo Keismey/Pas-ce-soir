@@ -378,7 +378,6 @@ window.PCS_DICO = {
   "Night {0}, savings {1} / {2} gold": "Noite {0}, economias {1} / {2} de ouro",
   "Continue": "Continuar",
   "Play": "Jogar",
-  "Watch the ending again": "Rever o final",
   "New game": "Novo jogo",
   "Start over? Your current game will be erased.": "Começar do zero? Seu jogo atual será apagado.",
   "Start over": "Recomeçar",
@@ -604,7 +603,6 @@ window.PCS_DICO = {
   "The Boar’s stars": "As estrelas do Javali",
   "Quiet night: one incident at most.": "Noite tranquila: no máximo um incidente.",
   "Contracts left": "Contratos que faltam",
-  "Watch Gustave’s visit again": "Rever a visita de Gustave",
   "Part 2": "2ª parte",
   "Part 1": "1ª parte",
   "New": "Novo",
@@ -619,6 +617,9 @@ window.PCS_DICO = {
   "An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.": "Um contrato desbloqueado continua assim mesmo se a reputação cair, e o quadro mostra mais vezes os que você ainda não cumpriu.",
   "Two great works, and the Boar no longer recognises itself in the mirror.": "Duas grandes obras, e o Javali já não se reconhece no espelho.",
   "Nothing left to build. Gustave won’t believe his eyes.": "Não falta construir nada. Gustave não vai acreditar.",
+  "Watch the ending": "Rever o final",
+  "Watch Gustave’s visit": "Rever Gustave",
+  "A simpler title screen: “New game” is in Options, and scenes can be rewatched from the stars.": "Tela inicial mais simples: “Novo jogo” está nas Opções, e as cenas podem ser revistas pelas estrelas.",
 };
 // fenêtre de sauvegarde (ks-studio.js)
 window.PCS_SAUVEGARDE = {

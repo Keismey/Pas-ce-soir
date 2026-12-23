@@ -2061,7 +2061,7 @@ function showOptions() {
   o.innerHTML = `<div class="box parch fade-in opts"><div class="nm" style="margin-bottom:6px">${T('Options', 'Options')}</div>
     ${vol('o-mus', T('Musique', 'Music'), VOL.m)}${vol('o-sfx', T('Bruitages', 'Sound effects'), VOL.s)}${row('o-vib', T('Vibrations', 'Vibration'), OPTS.vib)}
     ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><select class="btn" id="o-lang" aria-label="${T('Langue', 'Language')}">${Object.entries(LANGUES).map(([k, n]) => `<option value="${k}" lang="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
-    ${b('o-save', T('Sauvegarde (exporter / importer)', 'Save (export / import)'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}
+    ${titre && load() ? b('o-new', T('Nouvelle partie', 'New game')) : ''}${b('o-save', T('Sauvegarde (exporter / importer)', 'Save (export / import)'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}
     ${BOUTIQUE.options(b)}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
     <div style="display:flex;gap:10px;margin-top:16px">${titre ? '' : `<button class="btn" id="o-titre" style="flex:1">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok" style="flex:1">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
     <div class="over">v${PN[0].v} · Keismey Studio</div></div>`;
@@ -2074,6 +2074,7 @@ function showOptions() {
   $('#o-vib', o).onclick = e => { OPTS.vib = !OPTS.vib; try { localStorage.setItem('pas-ce-soir-vib', OPTS.vib ? '1' : '0'); } catch (err) { /* stockage indisponible */ }
     e.currentTarget.classList.toggle('on', OPTS.vib); buzz(20); };
   const lg = $('#o-lang', o); if (lg) lg.onchange = () => { const u = new URL(location.href); u.searchParams.set('lang', lg.value); location.replace(u.toString()); };
+  const nv = $('#o-new', o); if (nv) nv.onclick = () => confirmBox(T('Tout recommencer ? Ta partie en cours sera effacée.', 'Start over? Your current game will be erased.'), T('Recommencer', 'Start over'), () => { close(); nouvellePartie(); });
   $('#o-pn', o).onclick = () => pnShow();
   $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); };
   $('#o-bug', o).onclick = () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); };
@@ -2333,7 +2334,8 @@ function bandeauEtoiles(m) {
   const reste = e ? e.crit(m).filter(([, a, b]) => a < b).map(([l, a, b]) => `${l} ${a} / ${b}`).join(', ') : T('Le Sanglier est une légende', 'The Boar is a legend');
   return `<button class="etb" id="etb" aria-label="${T(`Étoiles : ${k} sur 5`, `Stars: ${k} out of 5`)}">${etoilesHTML(k)}<span class="t">${e ? `<b>${esc(e.nom)}</b>` : ''}${esc(reste)}</span></button>`;
 }
-function montrerEtoiles(m, intro) {
+/** « titre » : ouvert depuis l'écran titre, on peut y revoir les scènes. */
+function montrerEtoiles(m, intro, titre) {
   const k = nbEtoiles(m), manque = QUESTS.filter(q => !faite(m, q.id));
   const o = document.createElement('div'); o.className = 'ov';
   o.innerHTML = `<div class="box parch fade-in"><h2 style="margin:0 0 8px;text-align:center">${T('Les étoiles du Sanglier', 'The Boar’s stars')}</h2>
@@ -2341,8 +2343,11 @@ function montrerEtoiles(m, intro) {
     ${ETOILES.map((e, i) => `<div class="etoile ${i > k ? 'loin' : ''}"><span class="etl">${etoileSVG(i < k)}</span><div class="t"><b>${esc(e.nom)}</b>
       ${i < k ? '' : e.crit(m).map(([l, a, b]) => `<div class="cr ${a >= b ? 'fait' : ''}"><span>${esc(l)}</span><span>${Math.min(a, b)} / ${b}</span></div>`).join('')}<span class="gain">${esc(e.gain)}</span></div></div>`).join('')}
     <div style="font-size:14px;color:var(--encre2);border-top:1px dotted rgba(90,60,30,.4);padding:8px 0 12px">${T('Soirée calme : un incident au plus.', 'Quiet night: one incident at most.')}${k === 4 && manque.length && manque.length <= 8 ? `<br>${T('Contrats à réussir', 'Contracts left')}${T(' : ', ': ')}${manque.map(q => esc(q.nom)).join(', ')}.` : ''}</div>
+    ${titre ? `<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn small" id="refin" style="flex:1">${T('Revoir la fin', 'Watch the ending')}</button>${nbEtoiles(m) >= 5 ? `<button class="btn small" id="releg" style="flex:1">${T('Revoir Gustave', 'Watch Gustave’s visit')}</button>` : ''}</div>` : ''}
     <button class="btn primary" id="pnok" style="width:100%">${T('Fermer', 'Close')}</button></div>`;
   app.appendChild(o);
+  const revoir = (id, fn) => { const x = $(id, o); if (x) x.onclick = () => { o.remove(); fn(); }; };
+  revoir('#refin', () => screenFinale(0)); revoir('#releg', () => screenLegende(screenTitle));
   $('#pnok', o).onclick = () => o.remove();
 }
 function confirmBox(text, yes, fn) {
@@ -2357,9 +2362,9 @@ function confirmBox(text, yes, fn) {
 /** Date d'une version, dans la langue du joueur. */
 const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
-  { v: '1.2.0', d: ['24 décembre 2026', '24 December 2026'],
-    fr: ['Une fois patron, cinq étoiles à gagner, jusqu’à une visite de Gustave.', 'Quatre grands travaux dans l’Atelier : la cave, les chambres, la scène des bardes et l’écurie. La salle change avec eux.', 'Douze nouveaux contrats, dont trois histoires qui se jouent en deux soirées.', 'Un contrat débloqué le reste, même si ta réputation redescend, et le tableau propose plus souvent ceux que tu n’as pas encore réussis.'],
-    en: ['Once you own the tavern: five stars to earn, all the way to a visit from Gustave.', 'Four great works in the Workshop: the cellar, the guest rooms, the bards’ stage and the stables. The tavern changes with them.', 'Twelve new contracts, including three stories played over two nights.', 'An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.'] },
+  { v: '1.2.0', d: ['23 décembre 2026', '23 December 2026'],
+    fr: ['Une fois patron, cinq étoiles à gagner, jusqu’à une visite de Gustave.', 'Quatre grands travaux dans l’Atelier : la cave, les chambres, la scène des bardes et l’écurie. La salle change avec eux.', 'Écran titre plus simple : « Nouvelle partie » est dans les Options, et les scènes se revoient depuis les étoiles.', 'Douze nouveaux contrats, dont trois histoires qui se jouent en deux soirées.', 'Un contrat débloqué le reste, même si ta réputation redescend, et le tableau propose plus souvent ceux que tu n’as pas encore réussis.'],
+    en: ['Once you own the tavern: five stars to earn, all the way to a visit from Gustave.', 'Four great works in the Workshop: the cellar, the guest rooms, the bards’ stage and the stables. The tavern changes with them.', 'A simpler title screen: “New game” is in Options, and scenes can be rewatched from the stars.', 'Twelve new contracts, including three stories played over two nights.', 'An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.'] },
   { v: '1.1.0', d: ['23 décembre 2026', '23 December 2026'],
     fr: ['Le jeu est aussi en espagnol, en allemand et en portugais du Brésil (Options, Langue).', 'Ce qui est interdit se voit sur le client : épée, capuche, boue, bête, bâton de mage ou chope de trop. Ce qui est caché reste à fouiller.', 'Chaque client garde son propre visage, et on ne croise presque plus deux fois le même dans la file.', 'Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
     en: ['The game is now also in Spanish, German and Brazilian Portuguese (Options, Language).', 'What’s banned now shows on the guest: sword, hood, mud, beast, mage’s staff or one drink too many. What’s hidden still needs a search.', 'Each guest keeps their own face, and you’ll hardly ever see the same one twice in a line.', 'An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
@@ -2398,6 +2403,7 @@ function pnAuto(hasSave) {
   if (seen === PN[0].v) return;
   if (hasSave) pnShow(); else try { localStorage.setItem(PN_KEY, PN[0].v); } catch (e) { /* stockage indisponible */ }
 }
+function nouvellePartie() { G.meta = newMeta((Math.random() * 2 ** 31) | 0); G.n = null; G.ui = {}; startNight(); }
 function screenTitle() {
   clearTimers();
   const saved = load(), fini = !!(saved && saved.fini);
@@ -2416,17 +2422,13 @@ function screenTitle() {
     <div class="grow"></div>
     <div class="menu">
       <button class="btn primary big" id="${saved ? 'cont' : 'play'}"><span>${saved ? T('Continuer', 'Continue') : T('Jouer', 'Play')}</span><small>${esc(detail)}</small></button>
-      ${fini ? `<button class="lnk" id="refin">${T('Revoir la fin', 'Watch the ending again')}</button>` : ''}
-      ${saved && nbEtoiles(saved) >= 5 ? `<button class="lnk" id="releg">${T('Revoir la visite de Gustave', 'Watch Gustave’s visit again')}</button>` : ''}
-      ${saved ? `<button class="lnk" id="play">${T('Nouvelle partie', 'New game')}</button>` : ''}
       <button class="lnk" id="topts">${T('Options', 'Options')}</button>
     </div>
     <div class="studio">v${PN[0].v} · Keismey Studio</div>
   </div>`;
   $('#topts').onclick = () => showOptions();
   pnAuto(!!saved);
-  const nouvelle = () => { G.meta = newMeta((Math.random() * 2 ** 31) | 0); G.n = null; G.ui = {}; startNight(); };
-  $('#play').onclick = () => saved ? confirmBox(T('Tout recommencer ? Ta partie en cours sera effacée.', 'Start over? Your current game will be erased.'), T('Recommencer', 'Start over'), nouvelle) : nouvelle();
+  if (!saved) $('#play').onclick = nouvellePartie;
   const c = $('#cont');
   if (c) c.onclick = () => {
     if (nuit) { resumeNight(nuit); return; }
@@ -2435,9 +2437,7 @@ function screenTitle() {
     if (nbEtoiles(saved) >= 5 && !saved.legendeVue) { screenLegende(() => startNight()); return; } // jeu fermé avant la scène
     if (canRachat(saved, saved.soiree - 1)) { G.meta.soiree--; screenPassation(); } else startNight();
   };
-  const f = $('#refin'); if (f) f.onclick = () => screenFinale(0);
-  const l = $('#releg'); if (l) l.onclick = () => screenLegende(screenTitle);
-  const e = $('#etb'); if (e) e.onclick = () => montrerEtoiles(saved);
+  const e = $('#etb'); if (e) e.onclick = () => montrerEtoiles(saved, false, true);
 }
 /* ----- Briefing ----- */
 function startNight(keepNight) {
@@ -3473,7 +3473,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p7a524e499b';
+const BUILD_ID = 'p40ece5d337';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
