@@ -15,7 +15,7 @@ Les libellés peuvent changer légèrement d'une version de la console à l'autr
 1. https://apps.admob.com › **Applications** › **Ajouter une application** › **Android** › application pas encore publiée › nom **Pas ce soir**.
 2. **Blocs d'annonces** › **Ajouter un bloc d'annonces** › **Avec récompense**. Nom : `Bonus`.
 3. **Ajouter un bloc d'annonces** › **Interstitiel**. Nom : `Entre deux soirées`.
-4. **Confidentialité et messages** › **Réglementations européennes** › crée un message pour **Pas ce soir** (langues : français, anglais, espagnol, allemand, portugais) avec le lien `https://keismey.github.io/confidentialite-pas-ce-soir.html` › **Publier**. Sans ce message, aucune pub ne s'affiche en Europe.
+4. **Confidentialité et messages** › **Réglementations européennes** › crée un message pour **Pas ce soir** (langues : français, anglais, espagnol, allemand, portugais) avec le lien `https://keismey.github.io/confidentialite-pas-ce-soir.html` › **Publier**. Sans ce message, les pubs risquent de ne pas s'afficher en Europe.
 5. Envoie trois identifiants dans le fil : celui de l'**application** (avec un `~`) et ceux des **deux blocs** (avec un `/`). Ils sont publics, ce ne sont pas des secrets.
 
 Pendant les tests, ne clique jamais sur une vraie pub de ton appli. AdMob › **Paramètres** › **Appareils de test** permet d'ajouter ton téléphone.
