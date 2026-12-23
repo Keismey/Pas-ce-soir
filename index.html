@@ -631,12 +631,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pef96941015"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pf0ed898a80"><\/script>');
 </script>
-<script src="ks-studio.js?v=pef96941015"></script>
-<script src="js/boutique.js?v=pef96941015"></script>
-<script src="js/mesure.js?v=pef96941015"></script>
-<script src="ks-back.js?v=pef96941015"></script>
+<script src="ks-studio.js?v=pf0ed898a80"></script>
+<script src="js/boutique.js?v=pf0ed898a80"></script>
+<script src="js/mesure.js?v=pf0ed898a80"></script>
+<script src="ks-back.js?v=pf0ed898a80"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -2351,7 +2351,7 @@ function showOptions(page = 1) {
     ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><select class="btn" id="o-lang" aria-label="${T('Langue', 'Language')}">${Object.entries(LANGUES).map(([k, n]) => `<option value="${k}" lang="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
     <div class="blist">${BOUTIQUE.options(b)}${b('o-plus', T('Partie et aide', 'Game and help'))}</div>`;
   const aide = () => `<div class="blist">${load() ? b('o-hist', T('Carnet des histoires', 'Story notebook')) : ''}${b('o-save', T('Sauvegarde', 'Save data'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${BOUTIQUE.optionsAide(b)}${MESURE.actif() ? `<label class="row" for="o-mes"><span>${T('Statistiques anonymes', 'Anonymous statistics')}</span><button class="tg ${MESURE.permis() ? 'on' : ''}" id="o-mes" aria-pressed="${MESURE.permis()}" aria-label="${T('Statistiques anonymes', 'Anonymous statistics')}"></button></label>` : ''}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
-    ${titre && load() ? `<button class="btn danger" id="o-new">${T('Nouvelle partie', 'New game')}</button>` : ''}</div>`;
+    ${load() && !horsPartie() ? `<button class="btn danger" id="o-new">${T('Nouvelle partie', 'New game')}</button>` : ''}</div>`;
   o.innerHTML = `<div class="box parch fade-in opts"><div class="nm">${suite ? T('Partie et aide', 'Game and help') : T('Options', 'Options')}</div>
     ${suite ? aide() : reglages()}
     <div class="foot">${suite ? `<button class="btn" id="o-ret">${T('Retour', 'Back')}</button>` : titre ? '' : `<button class="btn" id="o-titre">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
@@ -2668,7 +2668,7 @@ function confirmBox(text, yes, fn) {
 /** Date d'une version, dans la langue du joueur. */
 const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
-  { v: '1.4.0', d: ['24 décembre 2026', '24 December 2026'],
+  { v: '1.4.0', d: ['23 décembre 2026', '23 December 2026'],
     fr: ['Les histoires des habitués se voient enfin : une vraie rencontre, une carte dorée, un carnet et une scène de fin pour chacun.', 'Les clients réagissent à la porte. En salle, le prochain à faire des siennes s’agite.', 'Textes et boutons plus grands, écrans plus légers, jeu en pleine largeur sur téléphone.', 'La première soirée commence tout de suite, à la porte.'],
     en: ['The regulars’ stories finally stand out: a proper first meeting, a golden card, a notebook and an ending scene for each of them.', 'Guests react at the door. Inside, the next troublemaker gets restless.', 'Larger text and buttons, lighter screens, and a game that fills your phone’s width.', 'The first night starts right away, at the door.'] },
   { v: '1.3.0', d: ['23 décembre 2026', '23 December 2026'],
@@ -4000,7 +4000,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pef96941015';
+const BUILD_ID = 'pf0ed898a80';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
