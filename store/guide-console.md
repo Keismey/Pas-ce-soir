@@ -29,18 +29,21 @@ Pendant les tests, ne clique jamais sur une vraie pub de ton appli. AdMob › **
 
 ## Étape 4 · Fabriquer la version (seulement quand tu as dit « go »)
 
-Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au jeu. Je lance alors la fabrication et je t'envoie le lien de l'AAB.
+Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au jeu. Je fabrique alors deux versions :
+
+- **sans pub** : pour les testeurs du test fermé. Ni pub, ni Pack Patron ;
+- **avec pubs** : pour toi seul en test interne, puis pour la production.
 
 ## Étape 5 · Test interne, puis le Pack Patron
 
-1. **Tester et publier** › **Tests** › **Test interne** › crée une version avec l'AAB et ajoute ton adresse aux testeurs.
+1. **Tester et publier** › **Tests** › **Test interne** › crée une version avec l'AAB **avec pubs** et ajoute seulement ton adresse aux testeurs.
 2. **Monétiser avec Play** › **Produits** › **Produits ponctuels** › crée `pack_patron` avec les textes et le prix de `console.md`, puis **Activer**. La console ne le permet qu'après l'envoi d'une première version qui contient la facturation.
 3. **Paramètres** (du compte) › **Test de licence** : ajoute ton adresse Google. Tes achats de test ne seront pas débités.
 4. Installe depuis le lien du test interne et vérifie : une pub choisie, la pub entre deux soirées, l'achat, puis « Restaurer l'achat » après une réinstallation.
 
 ## Étape 6 · Test fermé, puis production
 
-1. **Test fermé** : même version, avec ta liste de testeurs.
+1. **Test fermé** : l'AAB **sans pub** (« sans-pub » dans le nom du fichier), avec ta liste de testeurs. N'ajoute pas ces testeurs au test interne.
 2. Si ton compte développeur est un compte personnel créé après le 13 novembre 2023, Google demande **au moins 12 testeurs inscrits pendant 14 jours d'affilée** avant la production (https://support.google.com/googleplay/android-developer/answer/14151465).
-3. Ensuite : **Tableau de bord** › **Demander l'accès à la production**, puis la version en **Production**.
+3. Ensuite : **Tableau de bord** › **Demander l'accès à la production**, puis une version **avec pubs**, fabriquée à ce moment-là, en **Production**. Ne promeus pas la version du test fermé : elle n'a ni pub ni pack.
 4. Une fois le jeu en ligne : AdMob › l'application › associe-la à sa fiche Play Store. Le fichier `app-ads.txt` du studio est déjà en place.

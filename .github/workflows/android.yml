@@ -11,6 +11,11 @@ on:
         description: "Numéro de version (vide = celui du jeu, notes de mise à jour dans index.html)"
         required: false
         default: ""
+      pubs:
+        description: "Pubs et Pack Patron : « avec » pour la production et le test interne, « sans » pour les testeurs du test fermé"
+        type: choice
+        options: ["avec", "sans"]
+        default: "avec"
   pull_request:
     paths: ["index.html", "js/**", "lang/**", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
 
@@ -39,12 +44,14 @@ jobs:
       - name: Fabriquer la version appli du jeu
         id: v
         run: |
-          JEU=$(node outils/appli.js app/www --version)
+          JEU=$(node outils/appli.js app/www --version $([ "$PUBS" = sans ] && echo --sans-pub))
           V="${VOULUE:-$JEU}"
           [[ "$V" =~ ^[0-9]+(\.[0-9]+)*$ ]] || { echo "::error::Numéro de version invalide"; exit 1; }
           echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "nom=$V$([ "$PUBS" = sans ] && echo -sans-pub)" >> "$GITHUB_OUTPUT"
         env:
           VOULUE: ${{ inputs.version }}
+          PUBS: ${{ inputs.pubs }}
 
       - name: Créer le projet Android (Capacitor)
         working-directory: app
@@ -83,7 +90,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ github.event_name == 'workflow_dispatch' && secrets.KEYSTORE_BASE64 || '' }}
           KEYSTORE_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.KEYSTORE_PASSWORD || '' }}
-          V: ${{ steps.v.outputs.version }}
+          V: ${{ steps.v.outputs.nom }}
         run: |
           chmod +x gradlew
           mkdir -p ../../sortie
@@ -104,6 +111,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Pas-ce-soir-${{ steps.v.outputs.version }}
+          name: Pas-ce-soir-${{ steps.v.outputs.nom }}
           path: sortie/
           retention-days: 30

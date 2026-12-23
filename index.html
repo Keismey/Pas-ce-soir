@@ -631,12 +631,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pf0ed898a80"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p3c3fc4d411"><\/script>');
 </script>
-<script src="ks-studio.js?v=pf0ed898a80"></script>
-<script src="js/boutique.js?v=pf0ed898a80"></script>
-<script src="js/mesure.js?v=pf0ed898a80"></script>
-<script src="ks-back.js?v=pf0ed898a80"></script>
+<script src="ks-studio.js?v=p3c3fc4d411"></script>
+<script src="js/boutique.js?v=p3c3fc4d411"></script>
+<script src="js/mesure.js?v=p3c3fc4d411"></script>
+<script src="ks-back.js?v=p3c3fc4d411"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -4000,7 +4000,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pf0ed898a80';
+const BUILD_ID = 'p3c3fc4d411';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
