@@ -28,7 +28,7 @@ Un jeu Keismey Studio. Conception et direction : Keismey. Développé avec l'aid
 
 ## Appli Android
 
-- `boutique.js` : pubs et Pack Patron, dans l'appli seulement. Tous les réglages (rythme des pubs, bonus, prix affiché par défaut) sont en haut du fichier ; les identifiants AdMob et Play vont dans `android-app/ids.json`. Essai sans téléphone : `?debug=1` en local, pubs et achat simulés.
+- `js/boutique.js` : pubs et Pack Patron, dans l'appli seulement. Tous les réglages (rythme des pubs, bonus, prix affiché par défaut) sont en haut du fichier ; les identifiants AdMob et Play vont dans `android-app/ids.json`. Essai sans téléphone : `?debug=1` en local, pubs et achat simulés.
 - `outils/portraits/` : `fabriquer.py` prépare ce que les clients portent (`img/porte_*.webp`) ; `capuches.py` fabrique, pour chaque visage, la version encapuchonnée et les joues rougies (`img/capuche_*`, `img/ivre_*`).
 - `store/` : fiche Google Play, réponses et guide de la console ; `node outils/captures.js` refait les captures.
 - `outils/appli.js` fabrique la version appli (sans hub, sans service worker, sans mesure d'audience), `android-app/` contient le reste.
