@@ -50,7 +50,7 @@ jobs:
         working-directory: app
         run: |
           npm init -y > /dev/null
-          npm install --no-audit --no-fund @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/app@^8 @capawesome/capacitor-app-update@^8 \
+          npm install --no-audit --no-fund @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/app@^8 @capacitor/share@^8 @capawesome/capacitor-app-update@^8 \
             @capacitor-community/admob@^8 @capgo/native-purchases@^8
           cp ../android-app/capacitor.config.json .
           npx cap add android

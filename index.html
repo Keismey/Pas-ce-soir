@@ -461,7 +461,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .etl svg{width:26px;height:26px;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
 .etl svg path{fill:rgba(20,11,6,.55);stroke:#a87a35;stroke-width:1.6;stroke-linejoin:round}
 .etl svg.on path{fill:#f6c453;stroke:#7c4d10}
-.etb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--laiton3);background:linear-gradient(180deg,rgba(58,38,24,.92),rgba(30,18,11,.92));color:var(--txt2);font-family:inherit;text-align:left}
+.etb{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--laiton3);background:linear-gradient(180deg,rgba(58,38,24,.92),rgba(30,18,11,.92));color:var(--txt2);font-family:inherit;text-align:left}
 .etb span.t{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
 .etb b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1;color:var(--parchemin)}
 .titre.home .etb{position:relative;margin-top:14px;max-width:342px;animation:fadein .8s .9s both}
@@ -478,6 +478,17 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .arc.or{padding:12px;font-size:16px}
 .arc.or .etl{display:flex;justify-content:center;margin-bottom:4px}
 .arc.or b{display:block;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15}
+.duel{flex:none;display:flex;gap:10px;align-items:center;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid #b5652a;background:linear-gradient(180deg,rgba(104,48,18,.92),rgba(48,22,10,.92))}
+.duel img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e08a3a;flex:none}
+.duel .t{flex:1;min-width:0;font-size:14.5px;line-height:1.3;color:var(--parchemin)}
+.duel b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
+.duel em{display:block;color:#ffc48a}
+.arc.renard{background:linear-gradient(180deg,#e59a52,#b5602a);border-color:#6d3312}
+.btn.jour{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 14px}
+.btn.jour small{font-family:var(--body);font-size:13.5px;opacity:.85}
+.medaille{display:block;width:104px;height:104px;margin:2px auto 6px}
+.jscore{text-align:center;font-family:var(--display);font-size:46px;line-height:1;color:var(--encre)}
+.jnom{text-align:center;font-size:16px;color:var(--encre2);margin-bottom:8px}
 .seg.six{display:grid;grid-template-columns:repeat(3,1fr)}
 .seg.six button:nth-child(n+4){border-top:1px solid var(--laiton3)}
 .seg.six button:nth-child(4){border-left:none}
@@ -612,6 +623,9 @@ const P = {
   // Étoiles du Sanglier (mode patron) : elles se gagnent dans l'ordre ; soirée calme = au plus « calme » incidents
   etoiles: { calme: 1, reussies: 10, soirees: 5, rep: 100, travaux: 2, quetes: 20, soirees4: 12, travaux4: 3, or: 100, humeur: 2, bourse: 2, veteran: 1 },
   travaux: { cave: 1, chambres: 15, scene: 2, ecurie: 0.25 }, // or par boisson, or par soirée, réputation par soirée, part ajoutée aux commissions
+  habitues: { visites: 4, ouvert: 2, loyer: 10, humeur: 1, recette: 2, or: 300, rep: 10, heros: 0.5 }, // trois habitués du mode patron ; « ouvert » : visites acceptées pour la première fin
+  jour: { des: 5, contrat: 10, incident: 15, medailles: [120, 200, 280], or: 20 }, // soirée du jour : ouverte après cette soirée, points, seuils bronze argent or, récompense
+  duel: { etoiles: 3, manches: 5, min: 0.65, max: 1.15, plancher: 40, revanche: 5, or: 500, bourse: 3, rumeur: 5 }, // taverne rivale : recette visée = médiane de tes 5 dernières soirées × (min à max)
   tableau: { recent: 35, poidsRecent: 3, poidsNeuve: 2, suite: 3 }, // quêtes récentes et jamais réussies favorisées ; une suite reste au tableau ce nombre de soirées
   moitie: 500,            // réplique de Gustave quand l'épargne passe ce cap (moitié du rachat)
   feasibilityTries: 20,
@@ -846,6 +860,9 @@ const TEXTES = {
     borinRembourse: 'Borin le Sobre te rembourse 100 or !',
     isolde: 'La duchesse lève son verre au Sanglier Borgne. +10 réputation',
     pip: 'La ballade du Sanglier Borgne est née ! +10 réputation',
+    maelle: { oui: 'Maëlle te livre désormais au prix d’ami : 10 or de loyer en moins chaque soir.', non: 'Maëlle a rendu sa cape et tient un étal de choux. Le bourgmestre t’en sait gré : il se calme plus vite.' },
+    anselme: { oui: 'Frère Anselme te laisse le livre des tisanes : sauge et lait rapportent 2 or de plus.', non: 'Le monastère a retrouvé son moine et son livre. L’abbé t’envoie 300 or, et une tisane.' },
+    nour: { oui: 'Nour a son nom au registre des héros. Elle reviendra souvent, et elle n’a plus besoin de chance.', non: 'Nour est passée, en armure, juste pour te saluer. Toute la rue l’a vue : +10 réputation.' },
   },
   fin: [
     'Gustave t’a tendu la clé sans un mot. Il n’en fallait pas.',
@@ -858,6 +875,16 @@ const TEXTES = {
     'Il a levé les yeux vers l’enseigne dorée, a dit « Pas mal », et a commandé un lait. Le Sanglier est une légende.',
   ],
   agrandie: ['Deux grands travaux, et le Sanglier ne se reconnaît plus dans la glace.', 'Plus rien à construire. Gustave ne va pas en croire ses yeux.'],
+  renard: {
+    intro: ['On a repeint la maison d’en face. En orange.', 'Le Renard Doré ouvre ce soir. Sa patronne, Rosemonde, fait savoir que le Sanglier sent le renfermé.', 'Elle propose un duel : la première taverne à gagner cinq soirées. L’autre reconnaît sa défaite, devant tout le monde.'],
+    revanche: ['Rosemonde a repeint son enseigne, et elle a encore une chose à prouver. Le duel reprend, à zéro.'],
+    victoire: ['Cinq soirées. Rosemonde a traversé la rue, sans un mot, et s’est assise au comptoir.', '« Une bière. La vôtre. La mienne est moins bonne, si vous voulez tout savoir. »', 'Elle a laissé 500 or et l’enseigne du Renard. Depuis, on trinque des deux côtés de la rue.'],
+    coups: { biere: 'Bière gratuite en face : les bourses arrivent plus légères.', rumeur: 'Une rumeur court sur ta cuisine : −5 réputation.', debauche: 'Rosemonde a invité tes vétérans : aucun ne viendra ce soir.' },
+    gagnee: ['Rosemonde a fermé avant toi. En claquant la porte.', 'Le Renard a compté sa caisse deux fois. Pour rien.'],
+    perdue: ['On a chanté tard, en face.', 'Rosemonde t’a fait porter un verre. Avec un petit mot.'],
+    defaite: 'Le Renard remporte le duel. Tu ne perds rien, et Rosemonde t’accorde une revanche dans cinq soirées.',
+    victoireBilan: 'Tu remportes le duel ! +500 or',
+  },
   etoilesIntro: 'Le Sanglier est à toi. Reste à le faire connaître : cinq étoiles à gagner, dans l’ordre.',
   credits: ['Un jeu Keismey Studio', 'Conception et direction : Keismey', 'Développé avec l’aide d’outils IA', 'Merci d’avoir tenu la porte.'],
   reac: {
@@ -940,6 +967,11 @@ const TEXTES = {
     isolde: ['Je cherche simplement un endroit… discret.', 'Vous ne m’avez jamais vue. N’est-ce pas ?', 'Votre discrétion a été remarquée. En haut lieu.'],
     pip: ['Pas un sou, mais une chanson pour chacun !', 'Je paierai en rimes. C’est de l’or qui chante.', 'Qu’est-ce qui rime avec Sanglier ? Tablier ?', 'Ce soir, je la chante. Rien que pour toi.'],
     isoldeFouille: 'Un sceau ducal. Elle pose un doigt sur ses lèvres.',
+    maelle: ['La boue ? Un raccourci. Les tonneaux ? Quels tonneaux ?', 'Dix pour cent moins cher. Ne demande pas moins cher que quoi.', 'Les douaniers me cherchent au nord. Je suis donc venue par le sud.', 'Dernière livraison en douce. Après, soit j’ai un ami ici, soit je me range.'],
+    anselme: ['La paix soit sur cette maison. Et une table au fond, si possible.', 'J’ai fait vœu de silence. Enfin, sur certains sujets.', 'L’abbé garde les recettes sous clé. Les gardait.', 'On m’a retrouvé. Tu me caches, ou tu me rends ?'],
+    anselmeFouille: 'Un avis de recherche : « Moine. A emporté le livre des tisanes. Récompense. »',
+    nour: ['Je veux être une héroïne. On commence par quoi ?', 'J’ai presque battu un épouvantail. Presque.', 'Envoie-moi sur un vrai contrat. S’il te plaît.', 'Une dernière chance ? Après, je pars faire mes preuves ailleurs.'],
+    nourHeros: ['Ma table habituelle. Et ton contrat le plus dur.', 'J’ai gardé mon premier épouvantail. En souvenir.', 'Tu m’as ouvert quand je n’avais pas un sou. Je n’oublie pas.'],
   },
 };
 
@@ -993,6 +1025,9 @@ const TEXTES_EN = {
     borinRembourse: 'Borin the Sober pays you back 100 gold!',
     isolde: 'The duchess raises her glass to the One-Eyed Boar. +10 reputation',
     pip: 'The Ballad of the One-Eyed Boar is born! +10 reputation',
+    maelle: { oui: 'Maëlle now delivers at a friend’s price: 10 gold less rent every night.', non: 'Maëlle hung up her cloak and runs a cabbage stall. The mayor is grateful: he calms down faster.' },
+    anselme: { oui: 'Brother Anselme leaves you the book of herbal teas: sage and milk earn 2 more gold.', non: 'The monastery has its monk and its book back. The abbot sends you 300 gold, and a herbal tea.' },
+    nour: { oui: 'Nour’s name is in the heroes’ register. She’ll be back often, and she no longer needs luck.', non: 'Nour dropped by, in full armour, just to say hello. The whole street saw her: +10 reputation.' },
   },
   fin: [
     'Gustave handed you the key without a word. None were needed.',
@@ -1005,6 +1040,16 @@ const TEXTES_EN = {
     'He looked up at the golden sign, said “Not bad”, and ordered a milk. The Boar is a legend.',
   ],
   agrandie: ['Two great works, and the Boar no longer recognises itself in the mirror.', 'Nothing left to build. Gustave won’t believe his eyes.'],
+  renard: {
+    intro: ['They repainted the house across the street. Orange.', 'The Golden Fox opens tonight. Its landlady, Rosemonde, lets it be known that the Boar smells musty.', 'She offers a duel: the first tavern to win five nights. The other admits defeat, in front of everyone.'],
+    revanche: ['Rosemonde has repainted her sign, and she still has something to prove. The duel starts again, from zero.'],
+    victoire: ['Five nights. Rosemonde crossed the street without a word and sat down at the bar.', '“A beer. Yours. Mine isn’t as good, if you must know.”', 'She left 500 gold and the Fox’s sign. Since then, both sides of the street drink to each other.'],
+    coups: { biere: 'Free beer across the street: purses come in lighter.', rumeur: 'There’s a rumour about your kitchen: −5 reputation.', debauche: 'Rosemonde invited your veterans: none will come tonight.' },
+    gagnee: ['Rosemonde closed before you did. Slamming the door.', 'The Fox counted its till twice. For nothing.'],
+    perdue: ['They sang late, across the street.', 'Rosemonde sent you a drink. With a little note.'],
+    defaite: 'The Fox wins the duel. You lose nothing, and Rosemonde grants you a rematch in five nights.',
+    victoireBilan: 'You win the duel! +500 gold',
+  },
   etoilesIntro: 'The Boar is yours. Now make its name: five stars to earn, in order.',
   credits: ['A Keismey Studio game', 'Design and direction: Keismey', 'Developed with the help of AI tools', 'Thanks for minding the door.'],
   reac: {
@@ -1087,6 +1132,11 @@ const TEXTES_EN = {
     isolde: ['I am simply looking for a… discreet place.', 'You have never seen me. Have you?', 'Your discretion has been noticed. In high places.'],
     pip: ['Not a penny, but a song for everyone!', 'I’ll pay in rhymes. It’s gold that sings.', 'What rhymes with Boar? Door?', 'Tonight, I sing it. Just for you.'],
     isoldeFouille: 'A ducal seal. She puts a finger to her lips.',
+    maelle: ['Mud? A short cut. Barrels? What barrels?', 'Ten percent cheaper. Don’t ask cheaper than what.', 'Customs are looking for me up north. So I came from the south.', 'Last quiet delivery. After this, either I have a friend here, or I go straight.'],
+    anselme: ['Peace be upon this house. And a table at the back, if you can.', 'I took a vow of silence. On certain subjects.', 'The abbot keeps the recipes under lock and key. Kept.', 'They found me. Will you hide me, or hand me over?'],
+    anselmeFouille: 'A wanted poster: “Monk. Took the book of herbal teas. Reward.”',
+    nour: ['I want to be a hero. Where do we start?', 'I nearly beat a scarecrow. Nearly.', 'Send me on a real contract. Please.', 'One last chance? After that, I’ll prove myself somewhere else.'],
+    nourHeros: ['My usual table. And your hardest contract.', 'I kept my first scarecrow. As a souvenir.', 'You let me in when I didn’t have a penny. I don’t forget.'],
   },
 };
 if (EN) Object.assign(TEXTES, trTout(TEXTES_EN));
@@ -1237,7 +1287,7 @@ function makeClient(rng, arch, used = new Set(), mods = {}) {
   const pool = neufs.length ? neufs : libres;
   const nom = pool.length ? rng.pick(pool) : rng.pick(NAMES[arch === 'garde' ? 'mercenaire' : arch]);
   used.add(nom);
-  const c = blankClient({ nom, arch, shownArch: arch === 'garde' ? 'mercenaire' : arch, base, bourse: rng.int(a.b[0], a.b[1]) + (mods.bourse || 0) });
+  const c = blankClient({ nom, arch, shownArch: arch === 'garde' ? 'mercenaire' : arch, base, bourse: Math.max(0, rng.int(a.b[0], a.b[1]) + (mods.bourse || 0)) });
   if (arch === 'garde') { c.garde = true; c.traits.push('insigne'); return c; }
   let vis = 0, hid = 0;
   for (const t of TRAIT_ORDER) {
@@ -1254,7 +1304,27 @@ function finishTraits(c) {
   if (c.traits.includes('ivre')) { c.ivre = true; c.ivreEntree = true; }
 }
 
+/* Les habitués du patron : quatre visites chacun, un soir sur deux, à tour de rôle. Leur fin dépend du nombre de fois où on leur a ouvert. */
+const SUIVIS = ['maelle', 'anselme', 'nour'];
+function suivi(meta, who) { return (meta.suivis && meta.suivis[who]) || { vues: 0, oui: 0 }; }
+const finDe = (meta, who) => suivi(meta, who).fin || null;
+function prochainSuivi(meta) { return SUIVIS.filter(w => !finDe(meta, w)).sort((a, b) => suivi(meta, a).vues - suivi(meta, b).vues)[0] || null; }
+function noterVisite(meta, who, enter) {
+  meta.suivis = meta.suivis || {};
+  const v = meta.suivis[who] = Object.assign({ vues: 0, oui: 0 }, meta.suivis[who]);
+  if (v.fin) return;
+  v.vues++; if (enter) v.oui++;
+}
+function makeSuivi(rng, who, meta) {
+  const v = suivi(meta, who), line = TEXTES.hab[who][Math.min(v.vues, P.habitues.visites - 1)], visite = `${Math.min(v.vues + 1, P.habitues.visites)} / ${P.habitues.visites}`;
+  const c = who === 'maelle' ? { nom: 'Maëlle', metier: T('Contrebandière', 'Smuggler'), arch: 'voleur', base: { FOR: 5, AGI: 10, ESP: 7, END: 6 }, bourse: 16, traits: ['boue'] }
+    : who === 'anselme' ? { nom: T('Frère Anselme', 'Brother Anselme'), metier: T('Moine', 'Monk'), arch: 'mage', base: { FOR: 4, AGI: 5, ESP: 11, END: 8 }, bourse: 12, traits: ['capuche', 'recherche'] }
+    : v.fin ? { nom: 'Nour', metier: T('Héroïne', 'Hero'), arch: 'guerrier', base: Object.fromEntries(STATS.map(st => [st, 9 + (v.niv || 0)])), bourse: 18, traits: [], line: rng.pick(TEXTES.hab.nourHeros) }
+    : { nom: 'Nour', metier: T('Apprentie', 'Apprentice'), arch: 'guerrier', base: Object.fromEntries(STATS.map(st => [st, 4 + 2 * (v.niv || 0)])), bourse: 0, traits: ['bourseVide'] };
+  return blankClient(Object.assign({ shownArch: c.arch, habitue: who, line }, v.fin ? {} : { visite }, c));
+}
 function makeHabitue(rng, who, visit, meta) {
+  if (SUIVIS.includes(who)) return makeSuivi(rng, who, meta);
   if (who === 'borin') {
     const hero = meta.arcs.borin >= 3;
     const c = blankClient({ nom: 'Borin', arch: 'guerrier', shownArch: 'guerrier', habitue: 'borin',
@@ -1457,7 +1527,7 @@ function genQueue(rng, meta, night) {
     });
   }
   const cal = night.plan || nightPlan(meta);
-  const mods = { deco: decoLevel(meta), bourse: Math.floor(meta.rep / 20) + (meta.owned.includes('cheminee') ? 3 : 0) + (cal.fete ? P.fete.bourse : 0) + (nbEtoiles(meta) >= 3 ? P.etoiles.bourse : 0) };
+  const mods = { deco: decoLevel(meta), bourse: Math.floor(meta.rep / 20) + (meta.owned.includes('cheminee') ? 3 : 0) + (cal.fete ? P.fete.bourse : 0) + (nbEtoiles(meta) >= 3 ? P.etoiles.bourse : 0) - (coupDuSoir(meta, 'biere') ? P.duel.bourse : 0) };
   let len = night.patron ? patronFile(meta, night.consignes.length) : meta.places + 4;
   if (cal.fete) len *= 2;
   const planned = [];
@@ -1471,7 +1541,7 @@ function genQueue(rng, meta, night) {
   for (const r of meta.retours) planned.push({ c: Object.assign(clone(r), { id: 'c' + (uid++) }), hab: false });
   const retKeys = new Set(meta.retours.map(vetKey));
   let nv = 0;
-  for (const v of rng.shuffle((meta.veterans || []).filter(x => !retKeys.has(x.key)))) {
+  for (const v of rng.shuffle((coupDuSoir(meta, 'debauche') ? [] : meta.veterans || []).filter(x => !retKeys.has(x.key)))) {
     if (nv >= P.veteran.max + (nbEtoiles(meta) >= 4 ? P.etoiles.veteran : 0) || !rng.chance(P.veteran.chance)) continue;
     planned.push({ c: makeVeteran(rng, v, mods), hab: false }); nv++;
   }
@@ -1525,6 +1595,8 @@ function nightPlan(meta) {
   const c = r.shuffle(CONSIGNE_ORDER.slice()).slice(0, special === 'inspection' ? 5 : 4);
   c.sort((a, b) => CONSIGNE_ORDER.indexOf(a) - CONSIGNE_ORDER.indexOf(b));
   const hab = s % 2 === 0 ? ['borin', 'isolde', 'pip'].filter(h => !arcDone(meta, h)) : [];
+  if (meta.fini && s % 2 && prochainSuivi(meta)) hab.push(prochainSuivi(meta));
+  if (meta.fini && finDe(meta, 'nour') === 'oui' && r.chance(P.habitues.heros)) hab.push('nour');
   return { c, hab, gardes: special === 'inspection' ? 2 : 1, fete: special === 'fete', inspection: special === 'inspection', libre: true };
 }
 /** Deux contrats au choix pour la soirée 8 : un abordable, un ambitieux. */
@@ -1570,7 +1642,7 @@ function patronFile(meta, k) { return meta.places + 4 + Math.max(0, P.patron.max
 function patronMin(n) { return n.inspection ? P.patron.max : P.patron.min; }
 function startPatron(meta) { meta.patron = { humeur: P.patron.humeur, fermee: false, bestNet: null, soirees: 0, last: null, etoiles: 0, reussies: 0, calmes: 0 }; }
 function fraisDuSoir(meta, recettes, fermee) {
-  const loyer = P.patron.loyer + P.patron.parPlace * meta.places, gages = P.patron.gages, taxe = fermee ? 0 : Math.round(recettes * P.patron.taxe);
+  const loyer = P.patron.loyer + P.patron.parPlace * meta.places - (finDe(meta, 'maelle') === 'oui' ? P.habitues.loyer : 0), gages = P.patron.gages, taxe = fermee ? 0 : Math.round(recettes * P.patron.taxe);
   return { loyer, gages, taxe, total: loyer + gages + taxe };
 }
 /** Soirée fermée par le bourgmestre : on paie quand même loyer et gages. */
@@ -1584,6 +1656,58 @@ function canRachat(meta, soireeJouee) { return !meta.fini && meta.epargne >= P.r
 function newMeta(seed) {
   return { v: P.version, seed, soiree: 1, caisse: 0, rep: P.rep.start, places: P.placesStart, epargne: 0, owned: [],
     prevQuests: [], retours: [], veterans: [], arcs: { borin: 0, isolde: 0, pip: 0 }, visits: { borin: 0, isolde: 0, pip: 0 }, history: [] };
+}
+/* --- taverne rivale : Le Renard Doré --- */
+const COUPS = ['biere', 'rumeur', 'debauche'];
+/** Le duel en cours ce soir, ou null. */
+function duelDuSoir(meta) { const d = meta.patron && meta.patron.duel; return d && d.etat === 'ouvert' && d.soir === meta.soiree ? d : null; }
+const coupDuSoir = (meta, c) => { const d = duelDuSoir(meta); return !!d && d.coup === c; };
+/** Avant d'ouvrir : lance le duel s'il est temps, puis fixe la recette visée par le Renard et son coup bas (un soir sur deux). Sans effet la deuxième fois dans la même soirée. */
+function preparerDuel(meta) {
+  if (!meta.fini || !meta.patron || nbEtoiles(meta) < P.duel.etoiles) return null;
+  const pt = meta.patron;
+  if (!pt.duel) pt.duel = { etat: 'attente', reprise: 0, fois: 0 };
+  const d = pt.duel;
+  if (d.etat === 'attente' && meta.soiree >= d.reprise) Object.assign(d, { etat: 'ouvert', fois: d.fois + 1, moi: 0, eux: 0, soir: null, vu: false });
+  if (d.etat !== 'ouvert') return null;
+  if (d.soir === meta.soiree) return d;
+  const r = makeRng((meta.seed ^ Math.imul(meta.soiree, 40503) ^ 0x5eed) >>> 0);
+  const nets = meta.history.filter(h => !h.fermee).slice(-5).map(h => h.net).sort((a, b) => a - b), med = nets.length ? nets[nets.length >> 1] : 0;
+  d.soir = meta.soiree;
+  d.cible = Math.max(P.duel.plancher, Math.round(med * (P.duel.min + r.next() * (P.duel.max - P.duel.min)) / 5) * 5);
+  d.coup = (d.moi + d.eux) % 2 ? r.pick(COUPS) : null;
+  if (d.coup === 'rumeur') meta.rep = clamp(meta.rep - P.duel.rumeur, 0, P.rep.max);
+  return d;
+}
+/** À la fermeture : la soirée va à la taverne qui a fait la meilleure recette. */
+function jugerDuel(meta, soiree, net) {
+  const d = meta.patron.duel;
+  if (!d || d.etat !== 'ouvert' || d.soir !== soiree) return null;
+  const gagnee = net >= d.cible;
+  if (gagnee) d.moi++; else d.eux++;
+  const res = { gagnee, cible: d.cible, moi: d.moi, eux: d.eux, fin: null };
+  if (d.moi >= P.duel.manches) { d.etat = 'gagne'; meta.caisse += P.duel.or; res.fin = 'victoire'; }
+  else if (d.eux >= P.duel.manches) { d.etat = 'attente'; d.reprise = soiree + P.duel.revanche + 1; res.fin = 'defaite'; }
+  return res;
+}
+
+/* --- soirée du jour : la même pour tous, hors de la partie --- */
+/** Date du téléphone, « 2026-12-23 ». */
+function dateDuJour(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const numeroJour = date => Math.round(Date.parse(date + 'T00:00:00Z') / 864e5);
+function metaJour(date) {
+  const k = numeroJour(date), m = newMeta(Math.imul(k, 2654435761) >>> 0);
+  return Object.assign(m, { jour: date, soiree: STORY_END + 2 * (k % 50) + 2, rep: 60, best: 60, places: 10,
+    owned: ['bancs', 'mezzanine', 'tentures', 'cheminee', 'rhum', 'vin', 'elixir', 'hydromel', 'tonneaux'] });
+}
+function scoreJour(b, incidents) { return Math.max(0, b.net + b.tips + P.jour.contrat * b.results.filter(r => r.ok).length - P.jour.incident * incidents); }
+/** 0 rien, 1 bronze, 2 argent, 3 or. */
+const medaille = score => P.jour.medailles.filter(x => score >= x).length;
+/** Retient l'essai du jour. Seul le premier compte ; la série continue si la veille a été jouée. */
+function noterJour(j, date, score) {
+  if (j.date === date) return { compte: false, j };
+  const med = medaille(score), suite = j.date && numeroJour(date) - numeroJour(j.date) === 1;
+  return { compte: true, gain: med ? P.jour.or : 0, record: score > (j.record || 0), j: { date, score, med, serie: suite ? (j.serie || 0) + 1 : 1, record: Math.max(score, j.record || 0) } };
 }
 function newNight(meta, rng) {
   const cal = nightPlan(meta);
@@ -1617,7 +1741,8 @@ function decide(n, meta, c, enter) {
   res.streak = n.streak;
   res.tip = bon ? serieTip(n.streak) : 0;
   if (res.tip) { meta[meta.fini ? 'caisse' : 'epargne'] += res.tip; n.tips += res.tip; }
-  if (c.habitue) meta.visits[c.habitue] = (meta.visits[c.habitue] || 0) + 1;
+  if (SUIVIS.includes(c.habitue)) noterVisite(meta, c.habitue, enter);
+  else if (c.habitue) meta.visits[c.habitue] = (meta.visits[c.habitue] || 0) + 1;
   if (enter) {
     c.faults = realFaults(c, n.consignes, mercs);
     const f0 = c.faults[0];
@@ -1664,6 +1789,7 @@ function serve(rng, n, meta, c, d) {
   const why = canServe(c, d, meta, n);
   if (why) return { ok: false, why };
   c.spent += d.prix; c.verres++; n.recettes += d.prix;
+  if (finDe(meta, 'anselme') === 'oui' && (d.id === 'sauge' || d.id === 'lait')) n.tisanes = (n.tisanes || 0) + P.habitues.recette;
   c.bonus[d.stat] += d.bonus;
   let ivreNew = false, bagarre = false;
   if (d.alc) {
@@ -1815,7 +1941,8 @@ function computeBilan(rng, n, meta) {
   const frais = meta.fini ? fraisDuSoir(meta, recettes) : null;
   const a = id => meta.owned.includes(id), W = P.travaux;
   const cave = a('cave') ? W.cave * n.salle.reduce((s, c) => s + (c.verres || 0), 0) : 0, chambres = a('chambres') ? W.chambres : 0, scene = a('scene') ? W.scene : 0;
-  const net = recettes + com + cave + chambres - vol - (frais ? frais.total : 0);
+  const tisanes = n.tisanes || 0;
+  const net = recettes + com + cave + chambres + tisanes - vol - (frais ? frais.total : 0);
   const sav = meta.fini ? 0 : Math.round(Math.max(0, net) * P.epargne);
   const repAvant = meta.rep;
   meta.rep = clamp(meta.rep + repQ + barde + trophees + scene, 0, P.rep.max);
@@ -1831,11 +1958,20 @@ function computeBilan(rng, n, meta) {
   }
   meta.best = Math.max(meilleureRep(meta), repAvant);
   const suites = noterQuetes(meta, results);
-  let humeur = null, etoiles = [];
+  for (const r of results) if (r.ok && r.team.some(c => c.habitue === 'nour') && !finDe(meta, 'nour')) meta.suivis.nour.niv = (meta.suivis.nour.niv || 0) + 1;
+  for (const w of SUIVIS) {
+    const v = suivi(meta, w);
+    if (v.fin || v.vues < P.habitues.visites) continue;
+    v.fin = v.oui >= P.habitues.ouvert ? 'oui' : 'non';
+    if (w === 'anselme' && v.fin === 'non') meta.caisse += P.habitues.or;
+    if (w === 'nour' && v.fin === 'non') meta.rep = clamp(meta.rep + P.habitues.rep, 0, P.rep.max);
+    arcs.push(TEXTES.arcs[w][v.fin]);
+  }
+  let humeur = null, etoiles = [], duel = null;
   if (meta.fini) {
     const pt = meta.patron, avant = pt.humeur;
     const perte = (n.incidentsCount * (n.inspection ? 2 : 1) + (n.gardeHits || 0)) * P.patron.parIncident;
-    pt.humeur = clamp(avant - perte + P.patron.calme + (nbEtoiles(meta) >= 2 ? P.etoiles.humeur : 0), 0, 100); // chaque soirée calme un peu le bourgmestre, chaque incident le fâche
+    pt.humeur = clamp(avant - perte + P.patron.calme + (nbEtoiles(meta) >= 2 ? P.etoiles.humeur : 0) + (finDe(meta, 'maelle') === 'non' ? P.habitues.humeur : 0), 0, 100); // chaque soirée calme un peu le bourgmestre, chaque incident le fâche
     const fermee = pt.humeur <= 0;
     if (fermee) { pt.fermee = true; pt.humeur = P.patron.reprise; }
     const record = pt.bestNet === null || net > pt.bestNet;
@@ -1844,6 +1980,7 @@ function computeBilan(rng, n, meta) {
     pt.reussies = (pt.reussies || 0) + results.filter(r => r.ok).length;
     if (n.incidentsCount <= P.etoiles.calme) pt.calmes = (pt.calmes || 0) + 1;
     etoiles = gagnerEtoiles(meta);
+    duel = jugerDuel(meta, n.soiree, net);
     humeur = { avant, apres: fermee ? 0 : pt.humeur, fermee, record: record && pt.soirees > 1 };
   }
   let moitie = false;
@@ -1852,7 +1989,7 @@ function computeBilan(rng, n, meta) {
   meta.retours = retours;
   const succ = results.filter(r => r.ok).length;
   const cat = (n.incidentsCount === 0 && succ > 0) ? 'belle' : (n.incidentsCount >= 3 || succ === 0) ? 'mauvaise' : 'correcte';
-  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, moitie, frais, humeur, cave, chambres, scene, suites, etoiles,
+  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, moitie, frais, humeur, cave, chambres, scene, suites, etoiles, tisanes, duel,
     rachat: canRachat(meta, n.soiree), attente: !meta.fini && meta.epargne >= P.rachat && n.soiree < P.rachatDes };
   meta.history.push({ soiree: n.soiree, net, rep: meta.rep, epargne: meta.epargne, incidents: n.incidentsCount });
   return b;
@@ -1890,25 +2027,41 @@ addEventListener('resize', fit);
 fit();
 setTimeout(fit, 800); // l'appli Android ne connaît la taille de l'encoche qu'une fois lancée
 
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.meta)); } catch (e) { /* stockage indisponible */ } }
+/** La soirée du jour se joue à part : rien de ce qui s'y passe ne touche à la partie ni à la soirée gardée. */
+const horsPartie = () => !!(G.meta && G.meta.jour);
+function save() { if (horsPartie()) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.meta)); } catch (e) { /* stockage indisponible */ } }
 /** Partie d'avant les étoiles : la meilleure réputation se relit dans l'historique ; le reste part de zéro. */
 function completer(m) {
   if (m && m.best === undefined) m.best = Math.max(m.rep || 0, ...(m.history || []).map(h => h.rep || 0));
   return m;
 }
 function load() { try { const s = localStorage.getItem(SAVE_KEY); return s ? completer(JSON.parse(s)) : null; } catch (e) { return null; } }
+const JOUR_KEY = 'pas-ce-soir-jour';
+function loadJour() { try { return JSON.parse(localStorage.getItem(JOUR_KEY) || 'null') || {}; } catch (e) { return {}; } }
+/** Verse de l'or dans la partie enregistrée, et dans la soirée interrompue s'il y en a une (elle doit rester jouable). */
+function crediter(or) {
+  const m = load(); if (!m) return false;
+  const nuit = loadNight(), k = m.fini ? 'caisse' : 'epargne';
+  m[k] += or;
+  try {
+    const t = JSON.stringify(m); localStorage.setItem(SAVE_KEY, t);
+    if (nuit) { nuit.base = t; nuit.meta[k] += or; nuit.avant[k] += or; localStorage.setItem(NUIT_KEY, JSON.stringify(nuit)); }
+  } catch (e) { return false; }
+  return true;
+}
 /* Soirée en cours : gardée à chaque carte et à chaque action, pour la reprendre si le téléphone ferme le jeu.
    « base » est la sauvegarde principale au début de la soirée : si elle a changé depuis (partie importée, nouvelle partie), la soirée gardée ne vaut plus. */
 const NUIT_KEY = 'pas-ce-soir-nuit';
 const NUIT_ECRANS = ['porte', 'salle'];
 function saveNight() {
+  if (horsPartie()) return;
   if (!G.n || !G.meta || !G.rng || !(NUIT_ECRANS.includes(G.cur) || G.n.close)) return;
   try {
     localStorage.setItem(NUIT_KEY, JSON.stringify({ base: G.base, cur: G.cur, meta: G.meta, avant: G.metaSnapshot, n: G.n,
       graine: G.rng.seed, etat: G.rng.etat(), uid, ui: { tutoDone: G.ui.tutoDone, tab: G.ui.tab, retry: G.ui.retry } }));
   } catch (e) { /* stockage indisponible */ }
 }
-function clearNight() { try { localStorage.removeItem(NUIT_KEY); } catch (e) { /* stockage indisponible */ } }
+function clearNight() { if (horsPartie()) return; try { localStorage.removeItem(NUIT_KEY); } catch (e) { /* stockage indisponible */ } }
 function loadNight() {
   try { const s = JSON.parse(localStorage.getItem(NUIT_KEY) || 'null'); return s && s.base && s.base === localStorage.getItem(SAVE_KEY) ? s : null; } catch (e) { return null; }
 }
@@ -1934,6 +2087,7 @@ function clearTimers() { scr.classList.remove('salle'); G.timers.forEach(t => cl
 function later(fn, ms) { const t = setTimeout(fn, ms); G.timers.push(t); return t; }
 const nbsp = s => EN ? String(s) : String(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const esc = s => nbsp(String(s)).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const metierDe = c => c.metier || ARCH[c.shownArch].nom;
 const initial = c => ARCH[c.shownArch].nom[0];
 const prenom = c => c.nom.replace(/^(Dame|Lady|Dama) /, '').split(' ')[0];
 const im = n => `img/${n}.webp`;
@@ -1944,7 +2098,7 @@ const IMG = {
     barde: ['barde_a', 'barde_b', 'barde_c', 'barde_d'], noble: ['noble_a', 'noble_b', 'noble_c'], garde: ['garde_a', 'garde_b', 'garde_c'],
     mercenaire: ['mercenaire_a', 'mercenaire_b', 'mercenaire_c', 'mercenaire_d', 'mercenaire_e'],
   },
-  fin: [im('fin_1'), im('fin_2'), im('fin_3')], legende: im('fin_legende'),
+  fin: [im('fin_1'), im('fin_2'), im('fin_3')], legende: im('fin_legende'), renard: im('renard'), rosemonde: im('fin_renard'),
   boissons: Object.fromEntries(['biere', 'cidre', 'sauge', 'lait', 'rhum', 'vin', 'hydromel', 'elixir'].map(d => [d, im('boisson_' + d)])),
   stats: { FOR: im('stat_force'), AGI: im('stat_agilite'), ESP: im('stat_esprit'), END: im('stat_endurance') },
   badges: { arme: im('badge_arme'), ivre: im('badge_ivre'), capuche: im('badge_capuche'), bourseVide: im('badge_bourse_vide'), recherche: im('badge_recherche'),
@@ -1957,14 +2111,14 @@ const IMG = {
 /** Portrait d'un client : les habitués ont le leur ; les autres ont le visage de leur nom (VISAGES), le même d'un soir à l'autre. */
 function visageOf(c) {
   if (c.habitue === 'borin') return c.traits.includes('ivre') ? 'borin_ivre' : 'borin_heros';
-  return c.habitue === 'isolde' || c.habitue === 'pip' ? c.habitue : VISAGES[c.nom] || null;
+  return c.habitue || VISAGES[c.nom] || null;
 }
 const portraitOf = c => { const v = visageOf(c); return v && im(v); };
 /** Ce qui se voit sur le client, posé par-dessus son portrait, du fond vers l'avant : la capuche et les joues rouges sont faites pour chaque visage
     (img/capuche_*, ivre_*), le reste sert à tous (img/porte_*). Les fautes cachées n'y sont jamais : la fouille sert à ça. */
 function porteSur(c) {
   const v = visageOf(c), a = shownTraits(c), l = [];
-  const capuche = a.includes('capuche') && v !== 'isolde', ivre = (c.ivre || a.includes('ivre')) && v !== 'borin_ivre'; // déjà peints sur leur portrait
+  const capuche = a.includes('capuche') && v !== 'isolde' && v !== 'anselme', ivre = (c.ivre || a.includes('ivre')) && v !== 'borin_ivre'; // déjà peints sur leur portrait
   if (capuche) l.push('capuche_' + v);
   if (ivre) l.push((capuche ? 'ivre_c_' : 'ivre_') + v);
   if (a.includes('boue')) l.push('porte_boue');
@@ -2076,7 +2230,7 @@ function showOptions() {
   const lg = $('#o-lang', o); if (lg) lg.onchange = () => { const u = new URL(location.href); u.searchParams.set('lang', lg.value); location.replace(u.toString()); };
   const nv = $('#o-new', o); if (nv) nv.onclick = () => confirmBox(T('Tout recommencer ? Ta partie en cours sera effacée.', 'Start over? Your current game will be erased.'), T('Recommencer', 'Start over'), () => { close(); nouvellePartie(); });
   $('#o-pn', o).onclick = () => pnShow();
-  $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); };
+  $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY, JOUR_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); };
   $('#o-bug', o).onclick = () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); };
   if (!APPLI) $('#o-sup', o).onclick = () => { if (window.KS) KS.support(); };
   if (!APPLI) $('#o-hub', o).onclick = () => { save(); if (window.KSBack) KSBack.toHub(); };
@@ -2323,7 +2477,7 @@ function floatAt(rect, text, color, dy = 0) {
   el.style.top = ((rect.top - a.top) / G.scale - dy) + 'px';
   app.appendChild(el); setTimeout(() => el.remove(), 1100);
 }
-function saveNext() { try { const s = clone(G.meta); s.soiree++; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ } }
+function saveNext() { if (horsPartie()) return; try { const s = clone(G.meta); s.soiree++; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ } }
 
 /* ----- Titre ----- */
 const etoileSVG = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}" aria-hidden="true"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z"/></svg>`;
@@ -2334,6 +2488,12 @@ function bandeauEtoiles(m) {
   const reste = e ? e.crit(m).filter(([, a, b]) => a < b).map(([l, a, b]) => `${l} ${a} / ${b}`).join(', ') : T('Le Sanglier est une légende', 'The Boar is a legend');
   return `<button class="etb" id="etb" aria-label="${T(`Étoiles : ${k} sur 5`, `Stars: ${k} out of 5`)}">${etoilesHTML(k)}<span class="t">${e ? `<b>${esc(e.nom)}</b>` : ''}${esc(reste)}</span></button>`;
 }
+/** Duel contre le Renard : le score, la recette à battre et le coup bas du soir. */
+function bandeauDuel(m) {
+  const d = duelDuSoir(m); if (!d) return '';
+  return `<div class="duel"><img src="${im('rosemonde')}" alt="${T('Rosemonde, patronne du Renard Doré', 'Rosemonde, landlady of the Golden Fox')}"><div class="t"><b>${T('Le Sanglier', 'The Boar')} ${d.moi} – ${d.eux} ${T('Le Renard', 'The Fox')}</b>
+    <span>${T(`À battre ce soir : ${d.cible} or de bénéfice net`, `To beat tonight: ${d.cible} gold net profit`)}</span>${d.coup ? `<em>${esc(TEXTES.renard.coups[d.coup])}</em>` : ''}</div></div>`;
+}
 /** « titre » : ouvert depuis l'écran titre, on peut y revoir les scènes. */
 function montrerEtoiles(m, intro, titre) {
   const k = nbEtoiles(m), manque = QUESTS.filter(q => !faite(m, q.id));
@@ -2343,11 +2503,11 @@ function montrerEtoiles(m, intro, titre) {
     ${ETOILES.map((e, i) => `<div class="etoile ${i > k ? 'loin' : ''}"><span class="etl">${etoileSVG(i < k)}</span><div class="t"><b>${esc(e.nom)}</b>
       ${i < k ? '' : e.crit(m).map(([l, a, b]) => `<div class="cr ${a >= b ? 'fait' : ''}"><span>${esc(l)}</span><span>${Math.min(a, b)} / ${b}</span></div>`).join('')}<span class="gain">${esc(e.gain)}</span></div></div>`).join('')}
     <div style="font-size:14px;color:var(--encre2);border-top:1px dotted rgba(90,60,30,.4);padding:8px 0 12px">${T('Soirée calme : un incident au plus.', 'Quiet night: one incident at most.')}${k === 4 && manque.length && manque.length <= 8 ? `<br>${T('Contrats à réussir', 'Contracts left')}${T(' : ', ': ')}${manque.map(q => esc(q.nom)).join(', ')}.` : ''}</div>
-    ${titre ? `<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn small" id="refin" style="flex:1">${T('Revoir la fin', 'Watch the ending')}</button>${nbEtoiles(m) >= 5 ? `<button class="btn small" id="releg" style="flex:1">${T('Revoir Gustave', 'Watch Gustave’s visit')}</button>` : ''}</div>` : ''}
+    ${titre ? `<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn small" id="refin" style="flex:1">${T('Revoir la fin', 'Watch the ending')}</button>${nbEtoiles(m) >= 5 ? `<button class="btn small" id="releg" style="flex:1">${T('Revoir Gustave', 'Watch Gustave’s visit')}</button>` : ''}${m.patron.duel && m.patron.duel.etat === 'gagne' ? `<button class="btn small" id="reros" style="flex:1">Rosemonde</button>` : ''}</div>` : ''}
     <button class="btn primary" id="pnok" style="width:100%">${T('Fermer', 'Close')}</button></div>`;
   app.appendChild(o);
   const revoir = (id, fn) => { const x = $(id, o); if (x) x.onclick = () => { o.remove(); fn(); }; };
-  revoir('#refin', () => screenFinale(0)); revoir('#releg', () => screenLegende(screenTitle));
+  revoir('#refin', () => screenFinale(0)); revoir('#releg', () => screenLegende(screenTitle)); revoir('#reros', () => screenVictoire(screenTitle));
   $('#pnok', o).onclick = () => o.remove();
 }
 function confirmBox(text, yes, fn) {
@@ -2362,6 +2522,9 @@ function confirmBox(text, yes, fn) {
 /** Date d'une version, dans la langue du joueur. */
 const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
+  { v: '1.3.0', d: ['23 décembre 2026', '23 December 2026'],
+    fr: ['La soirée du jour : la même taverne pour tout le monde, une médaille à décrocher, un score à partager. Elle s’ouvre après la cinquième soirée.', 'Trois nouveaux habitués chez le patron : une contrebandière, un moine en fuite et une apprentie. À toi de décider comment finit leur histoire.', 'Une taverne rivale ouvre en face à ta troisième étoile. Le premier à gagner cinq soirées remporte le duel.'],
+    en: ['Daily challenge: the same tavern for everyone, a medal to earn, a score to share. It opens after the fifth night.', 'Three new regulars for the owner: a smuggler, a monk on the run and an apprentice. How their stories end is up to you.', 'A rival tavern opens across the street at your third star. The first to win five nights takes the duel.'] },
   { v: '1.2.0', d: ['23 décembre 2026', '23 December 2026'],
     fr: ['Une fois patron, cinq étoiles à gagner, jusqu’à une visite de Gustave.', 'Quatre grands travaux dans l’Atelier : la cave, les chambres, la scène des bardes et l’écurie. La salle change avec eux.', 'Écran titre plus simple : « Nouvelle partie » est dans les Options, et les scènes se revoient depuis les étoiles.', 'Douze nouveaux contrats, dont trois histoires qui se jouent en deux soirées.', 'Un contrat débloqué le reste, même si ta réputation redescend, et le tableau propose plus souvent ceux que tu n’as pas encore réussis.'],
     en: ['Once you own the tavern: five stars to earn, all the way to a visit from Gustave.', 'Four great works in the Workshop: the cellar, the guest rooms, the bards’ stage and the stables. The tavern changes with them.', 'A simpler title screen: “New game” is in Options, and scenes can be rewatched from the stars.', 'Twelve new contracts, including three stories played over two nights.', 'An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.'] },
@@ -2422,6 +2585,7 @@ function screenTitle() {
     <div class="grow"></div>
     <div class="menu">
       <button class="btn primary big" id="${saved ? 'cont' : 'play'}"><span>${saved ? T('Continuer', 'Continue') : T('Jouer', 'Play')}</span><small>${esc(detail)}</small></button>
+      ${jourOuvert(saved) ? `<button class="btn jour" id="jour"><span>${T('Soirée du jour', 'Daily challenge')}</span><small>${jourDetail()}</small></button>` : ''}
       <button class="lnk" id="topts">${T('Options', 'Options')}</button>
     </div>
     <div class="studio">v${PN[0].v} · Keismey Studio</div>
@@ -2429,6 +2593,7 @@ function screenTitle() {
   $('#topts').onclick = () => showOptions();
   pnAuto(!!saved);
   if (!saved) $('#play').onclick = nouvellePartie;
+  const jr = $('#jour'); if (jr) jr.onclick = startJour;
   const c = $('#cont');
   if (c) c.onclick = () => {
     if (nuit) { resumeNight(nuit); return; }
@@ -2443,6 +2608,7 @@ function screenTitle() {
 function startNight(keepNight) {
   clearTimers();
   if (G.meta.fini && G.meta.patron && G.meta.patron.fermee && !keepNight) { screenFermee(); return; }
+  if (!keepNight) preparerDuel(G.meta);
   clearNight();
   if (!keepNight) save(); // une partie quittée dès la première soirée se retrouve aussi
   try { G.base = localStorage.getItem(SAVE_KEY); } catch (e) { G.base = null; }
@@ -2450,8 +2616,11 @@ function startNight(keepNight) {
   if (!keepNight) G.n = newNight(G.meta, G.rng);
   G.metaSnapshot = clone(G.meta);
   G.ui = { tutoDone: G.ui.retry ? { briefing: true, porte: true, arme: true, salle: true, quete: true, fermer: true } : {}, tab: 'comptoir', bubble: 0, retry: G.ui.retry || 0 };
+  const d = duelDuSoir(G.meta);
+  if (d && !d.vu) { d.vu = true; save(); screenRecit('renard', TEXTES.renard[d.fois > 1 ? 'revanche' : 'intro'], () => IMG.renard, screenBriefing); return; }
   screenBriefing();
 }
+const titreSoiree = n => horsPartie() ? T('Soirée du jour', 'Daily challenge') : `${T('Soirée', 'Night')} ${n.soiree}`;
 function briefLines(n) {
   if (!n.libre && n.plan && TEXTES.briefing[n.plan.chap]) return TEXTES.briefing[n.plan.chap];
   if (n.fete) return TEXTES.briefing.fete;
@@ -2478,8 +2647,8 @@ function screenBriefingPatron() {
   const sub = n.fete ? T('Fête des moissons', 'Harvest Fair') : n.inspection ? T('Inspection de la garde', 'Guard inspection') : TEXTES.patron.sousTitre;
   const prev = $('#brs') ? $('#brs').scrollTop : 0;
   scr.innerHTML = hud() + `<div class="stage">
-    <div class="head"><h1>${T('Soirée', 'Night')} ${n.soiree}</h1><span class="sub">${sub}</span></div>
-    ${sbox(`${bandeauEtoiles(m)}<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2><p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>
+    <div class="head"><h1>${titreSoiree(n)}</h1><span class="sub">${sub}</span></div>
+    ${sbox(`${bandeauEtoiles(m)}${bandeauDuel(m)}<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2><p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>
       <div class="regles">${CONSIGNE_ORDER.map(c => { const on = n.consignes.includes(c), r = risqueRegle(c);
         return `<button class="rg ${on ? 'on' : ''}" data-rg="${c}" aria-pressed="${on}"><img src="${consigneIcon(c)}" alt=""><b>${esc(CONSIGNES[c].court)}</b>
           <span class="rk">${on ? T('Interdit', 'Banned') : `${esc(r.incident)}, ${esc(r.freq)}${r.cache ? T(', caché', ', hidden') : ''}`}</span></button>`; }).join('')}</div>
@@ -2525,10 +2694,10 @@ function screenBriefing() {
   const bonusHTML = n.bonusChoix ? `<h2>${T('Le contrat bonus', 'The bonus contract')}</h2><p class="pickhint">${T('Un seul des deux. Commission majorée de moitié.', 'Only one of the two. Commission raised by half.')}</p><div class="notes">${n.bonusChoix.map(q => `<button class="pick" data-q="${q.id}">${questCardHTML(Object.assign(clone(q), { com: Math.round(q.com * P.bonusMult), bonus: true }))}</button>`).join('')}</div>` : '';
   const body = `${choixHTML}<h2>${T('Interdit ce soir', 'Banned tonight')}</h2><div class="chips">${n.consignes.map(k => `<span class="chip wax"><img src="${consigneIcon(k)}" alt="">${esc(CONSIGNES[k].txt)}</span>`).join('')}</div>
     ${bonusHTML}<h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(questCardHTML).join('')}</div>`;
-  const sub = n.fete ? T('Fête des moissons', 'Harvest Fair') : n.inspection ? T('Inspection de la garde', 'Guard inspection') : n.libre && !n.plan.intermede ? T('Soirée libre', 'Free night') : '';
+  const sub = horsPartie() ? jourTexte(G.meta.jour) : n.fete ? T('Fête des moissons', 'Harvest Fair') : n.inspection ? T('Inspection de la garde', 'Guard inspection') : n.libre && !n.plan.intermede ? T('Soirée libre', 'Free night') : '';
   scr.innerHTML = hud() + `<div class="stage">
-    <div class="head"><h1>${T('Soirée', 'Night')} ${n.soiree}</h1>${sub ? `<span class="sub">${sub}</span>` : ''}</div>
-    ${epargneHTML(G.meta)}
+    <div class="head"><h1>${titreSoiree(n)}</h1>${sub ? `<span class="sub">${sub}</span>` : ''}</div>
+    ${horsPartie() ? `<p class="pickhint" style="margin:0">${T('Bénéfice et pourboires, +10 par contrat réussi, −15 par incident.', 'Profit and tips, +10 per completed contract, −15 per incident.')}<br>${T(`Bronze ${P.jour.medailles[0]}, argent ${P.jour.medailles[1]}, or ${P.jour.medailles[2]} points.`, `Bronze ${P.jour.medailles[0]}, silver ${P.jour.medailles[1]}, gold ${P.jour.medailles[2]} points.`)}</p>` : epargneHTML(G.meta)}
     <div class="gustave" ${tutoAvant ? 'style="visibility:hidden"' : ''}>${gus('width:76px;height:76px')}
       <div class="bubble" id="bub">${esc(lines[Math.min(G.ui.bubble, lines.length - 1)])}${more ? `<span class="tap">${T('Touche la bulle pour la suite', 'Tap the bubble for more')}</span>` : ''}</div></div>
     ${showAll ? sbox(body, 'brs') + `<div class="foot"><button class="btn primary" id="open" ${pending ? 'disabled' : ''}>${pending ? T('Choisis d’abord', 'Choose first') : T('Ouvrir la porte', 'Open the door')}</button></div>` : '<div style="flex:1"></div>'}
@@ -2558,10 +2727,10 @@ function cardHTML(c, n) {
   return `<div class="stamp in">${T('Entre', 'Come in')}</div><div class="stamp out">${T('Pas ce soir', 'Not tonight')}</div>
     <div class="portrait">${pic(c)}</div>
     <div class="name">${esc(c.nom)}</div>
-    <div class="arch">${ARCH[c.shownArch].nom}${c.habitue ? T(', habitué', ', regular') : ''}</div>
+    <div class="arch">${esc(metierDe(c))}${c.habitue && !c.metier ? T(', habitué', ', regular') : ''}${c.visite ? ` · ${T('Visite', 'Visit')} ${c.visite}` : ''}</div>
     <div class="cstats">${STATS.map(st => `<span class="s ${n.quests.some(q => q.thr[st]) ? 'need' : ''}"><img src="${IMG.stats[st]}" alt="${st}"><b>${stat(c, st)}</b></span>`).join('')}</div>
     <div class="chips" style="justify-content:center">${chips.join('') || `<span class="none">${T('Aucun badge', 'No badges')}</span>`}</div>
-    ${c.habitue === 'isolde' && c.revealed.includes('sceau') ? `<div class="line note2">${esc(TEXTES.hab.isoldeFouille)}</div>` : c.line ? `<div class="line">${esc(c.line)}</div>` : ''}
+    ${c.habitue === 'isolde' && c.revealed.includes('sceau') ? `<div class="line note2">${esc(TEXTES.hab.isoldeFouille)}</div>` : c.habitue === 'anselme' && c.revealed.includes('recherche') ? `<div class="line note2">${esc(TEXTES.hab.anselmeFouille)}</div>` : c.line ? `<div class="line">${esc(c.line)}</div>` : ''}
     <div class="loupe" id="loupe"></div>`;
 }
 function screenPorte() {
@@ -2751,7 +2920,7 @@ function screenSalle() {
   const tab = G.ui.tab;
   scr.classList.add('salle'); setBg(salleBg(), 'salle'); swapIn('salle');
   scr.innerHTML = hud() + `
-    <div class="shead"><b>${T('Soirée', 'Night')} ${n.soiree}</b><span class="warn">${n.pending.length ? T('Ça sent les ennuis…', 'Trouble is brewing…') : ''}</span></div>
+    <div class="shead"><b>${titreSoiree(n)}</b><span class="warn">${n.pending.length ? T('Ça sent les ennuis…', 'Trouble is brewing…') : ''}</span></div>
     <div class="grid ${m.places > 9 ? 'dense' : ''} ${tab === 'quetes' ? needClasses(n) : ''}" id="grid">${seats.map(tileHTML).join('')}</div>
     <div class="tabs"><button id="t-c" class="${tab === 'comptoir' ? 'on' : ''}">${T('Comptoir', 'Bar')}</button><button id="t-q" class="${tab === 'quetes' ? 'on' : ''}">${T('Quêtes', 'Quests')} (${n.quests.length})</button></div>
     <div class="panel">${tab === 'comptoir' ? `<div class="drinks">${DRINKS.map(drinkHTML).join('')}</div>` : `<div class="quests">${n.quests.map(questHTML).join('')}</div>`}</div>
@@ -2873,7 +3042,7 @@ function showFiche(c) {
   const q = questOf(G.n, c);
   const o = document.createElement('div'); o.className = 'ov';
   o.innerHTML = `<div class="box parch fade-in"><div style="display:flex;gap:12px;align-items:center"><div class="portrait" style="width:68px;height:68px;font-size:28px">${pic(c)}</div>
-    <div><div class="nm">${esc(c.nom)}</div><div style="font-style:italic;color:var(--encre2)">${ARCH[c.shownArch].nom}${c.retour ? T(', retour de quête', ', back from a quest') : ''}${c.blesse ? T(', blessé', ', injured') : ''}</div></div></div>
+    <div><div class="nm">${esc(c.nom)}</div><div style="font-style:italic;color:var(--encre2)">${esc(metierDe(c))}${c.retour ? T(', retour de quête', ', back from a quest') : ''}${c.blesse ? T(', blessé', ', injured') : ''}</div></div></div>
     <div class="stats">${STATS.map(s => `<div>${SN(s)}<b>${stat(c, s)}</b>${c.bonus[s] ? '+' + c.bonus[s] + T(' ce soir', ' tonight') : '&nbsp;'}</div>`).join('')}</div>
     <div class="row"><span>${T('Bourse restante', 'Purse left')}</span><i class="lead"></i><b class="v">${bourseRestante(c)} ${OR}</b></div>
     <div class="row"><span>${T('Verres', 'Drinks')}</span><i class="lead"></i><b class="v">${c.verres} / ${P.maxVerres}${c.ivre ? T(', ivre (−2 AGI)', ', drunk (−2 AGI)') : ''}</b></div>
@@ -2913,6 +3082,7 @@ function doClose() {
 
 /* ----- Bilan ----- */
 function screenBilan() {
+  if (horsPartie()) { screenBilanJour(); return; }
   clearTimers();
   const pip0 = !!G.meta.pipBonus;
   const b = computeBilan(G.rng, G.n, G.meta);
@@ -2933,6 +3103,7 @@ function screenBilan() {
   }
   if (b.suites.length) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${T('Demain au tableau', 'On the board tomorrow')}${T(' : ', ': ')}${b.suites.map(id => esc(QUESTS.find(q => q.id === id).nom)).join(', ')}</div>`); t += 0.35; }
   if (b.cave) row(T('Cave voûtée', 'Vaulted cellar'), `+${b.cave} ${OR}`);
+  if (b.tisanes) row(T('Tisanes de Frère Anselme', 'Brother Anselme’s teas'), `+${b.tisanes} ${OR}`);
   if (b.chambres) row(T('Chambres', 'Guest rooms'), `+${b.chambres} ${OR}`);
   if (b.vol) row(T('Vols', 'Thefts'), `−${b.vol} ${OR}`, 'ko-c');
   const doubler = b.tips > 0 && BOUTIQUE.possible(b.soiree);
@@ -2944,6 +3115,11 @@ function screenBilan() {
   if (b.scene) row(T('La scène des bardes', 'The bards’ stage'), `+${b.scene} ★`);
   for (const a of b.arcs) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${esc(a)}</div>`); sounds.push([t, 'reussite']); t += 0.6; }
   blocks.push(`<div class="row tot fade-in" style="animation-delay:${t.toFixed(2)}s"><span>${T('Bénéfice net', 'Net profit')}</span><i class="lead"></i><span class="v">${b.net} ${OR}</span></div>`); t += 0.35;
+  if (b.duel) {
+    const d = b.duel, R = TEXTES.renard;
+    blocks.push(`<div class="arc renard fade-in" style="animation-delay:${t.toFixed(2)}s">${d.gagnee ? T(`Soirée gagnée : ${b.net} or contre ${d.cible}`, `Night won: ${b.net} gold against ${d.cible}`) : T(`Soirée perdue : ${b.net} or contre ${d.cible}`, `Night lost: ${b.net} gold against ${d.cible}`)}<br>${T('Le Sanglier', 'The Boar')} ${d.moi} – ${d.eux} ${T('Le Renard', 'The Fox')}<br><i style="font-weight:400">${esc(d.fin === 'victoire' ? R.victoireBilan : d.fin === 'defaite' ? R.defaite : rnd(d.gagnee ? R.gagnee : R.perdue))}</i></div>`);
+    sounds.push([t, d.gagnee ? 'reussite' : 'echec']); t += 0.6;
+  }
   for (const k of b.etoiles) { blocks.push(`<div class="arc or fade-in" style="animation-delay:${t.toFixed(2)}s">${etoilesHTML(k)}<b>${T('Étoile gagnée', 'Star earned')}${T(' : ', ': ')}${esc(ETOILES[k - 1].nom)}</b>${esc(ETOILES[k - 1].gain)}</div>`); sounds.push([t, 'rachat']); t += 0.7; }
   if (b.humeur) {
     blocks.push(`<div class="fade-in" style="animation-delay:${t.toFixed(2)}s"><div class="row"><span>${T('Réputation', 'Reputation')}</span><i class="lead"></i><b class="v">${b.repAvant} → ${b.repApres} ★</b></div>
@@ -2968,7 +3144,9 @@ function screenBilan() {
   $('#bil').addEventListener('pointerdown', () => { $('#bil').classList.add('skip'); clearTimers(); setTimeout(() => wireScroll(), 50); }, { once: true });
   const brancher = () => {
     // la pub imposée se place juste après le bilan (pause naturelle admise par Google Play), jamais au début d'une soirée ni au rachat
-    if (b.etoiles.includes(5)) { $$('.foot button', scr).forEach(x => x.onclick = () => screenLegende(x.id === 'skip' ? nextNight : screenAtelier)); return; }
+    // scènes à voir avant la suite : victoire sur le Renard, puis visite de Gustave
+    const scenes = [b.duel && b.duel.fin === 'victoire' ? screenVictoire : null, b.etoiles.includes(5) ? screenLegende : null].filter(Boolean);
+    if (scenes.length) { $$('.foot button', scr).forEach(x => x.onclick = () => scenes.reduceRight((suite, sc) => () => sc(suite), x.id === 'skip' ? nextNight : screenAtelier)()); return; }
     $('#next').onclick = () => { if (b.rachat) screenPassation(); else BOUTIQUE.entreSoirees(b.soiree, screenAtelier); };
     const sk = $('#skip'); if (sk) sk.onclick = () => BOUTIQUE.entreSoirees(b.soiree, nextNight);
   };
@@ -3008,7 +3186,7 @@ function screenAtelier() {
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Atelier', 'Workshop')}</h1><span class="sub">${ICON.coin}${m.caisse} ${T('or en caisse', 'gold in the till')}</span></div>
     <div class="seg ${cats.length > 5 ? 'six' : ''}" role="tablist">${cats.map(c => `<button role="tab" class="${c === tab ? 'on' : ''}" data-cat="${c}">${EN ? tr(CAT_EN[c]) : c}${c !== 'Registre' && achatsPossibles(m, c) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
-    ${sbox(tab === 'Registre' ? registreHTML(m) : `<div class="ups">${UPGRADES.filter(u => u.cat === tab).map(item).join('')}</div>`, 'atl')}
+    ${sbox(tab === 'Registre' ? registreHTML(m) : `<div class="ups">${UPGRADES.filter(u => u.cat === tab).map(item).join('')}${tab === 'Travaux' && m.patron.duel && m.patron.duel.etat === 'gagne' ? `<div class="up parch own"><div class="ic"><img src="${im('trophee_renard')}" alt=""></div><div class="t"><b>${T('L’enseigne du Renard', 'The Fox’s sign')}</b><span>${T('Gagnée au duel contre Rosemonde', 'Won in the duel against Rosemonde')}</span></div><span class="done">${T('Gagnée', 'Won')}</span></div>` : ''}</div>`, 'atl')}
     ${m.fini ? '' : epargneHTML(m)}
     <div class="foot"><button class="btn primary" id="next">${T('Soirée suivante', 'Next night')}</button></div></div>`;
   wireScroll();
@@ -3030,12 +3208,62 @@ function registreHTML(m) {
       <div class="t"><b>${esc(v.nom)}</b><span>${ARCH[v.arch].nom}, <span class="stars">${'★'.repeat(Math.min(v.exploits, P.veteran.cap))}</span> ${v.exploits > 1 ? T(`${v.exploits} exploits`, `${v.exploits} feats`) : T('1 exploit', '1 feat')}</span>
       <div class="vs">${STATS.map(st => `<span>${SN(st)} <b>${v.base[st]}</b></span>`).join('')}</div></div></div>`; }).join('')}</div>`;
 }
+/* ----- Soirée du jour ----- */
+const jourOuvert = m => !!m && (m.fini || m.soiree > P.jour.des);
+const nomMedaille = k => [T('sans médaille', 'no medal'), T('médaille de bronze', 'bronze medal'), T('médaille d’argent', 'silver medal'), T('médaille d’or', 'gold medal')][k];
+function jourDetail() {
+  const j = loadJour();
+  return j.date === dateDuJour() ? T(`${j.score} points, ${nomMedaille(j.med)}`, `${j.score} points, ${nomMedaille(j.med)}`) : T(`Une seule chance, ${P.jour.or} or à gagner`, `One chance, ${P.jour.or} gold to win`);
+}
+function startJour() {
+  G.meta = metaJour(dateDuJour()); G.ui = { retry: 0 };
+  startNight();
+}
+const medailleSVG = k => { const [a, b, c] = [['#c9b48f', '#a48c62', '#6d5a3a'], ['#e0a06a', '#b06a34', '#6b3a17'], ['#f2f4f6', '#a9b2ba', '#5d666e'], ['#ffe08a', '#d99a2b', '#7c4d10']][k];
+  return `<svg class="medaille" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h16l10 30H44zM70 4H54L44 34h12z" fill="#a5342c" stroke="#5d1813" stroke-width="2"/><circle cx="50" cy="62" r="32" fill="${b}" stroke="${c}" stroke-width="3"/><circle cx="50" cy="62" r="25" fill="${a}" stroke="${c}" stroke-width="1.5"/><path d="M50 43l5.6 12 13.2 1.5-9.8 9 2.7 13L50 72l-11.7 6.5 2.7-13-9.8-9L44.4 55z" fill="${k ? b : 'none'}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/></svg>`; };
+function screenBilanJour(renvoye) {
+  clearTimers(); playMusic('titre');
+  $$('.ov,.coach').forEach(e => e.remove());
+  const n = G.n, date = G.meta.jour, b = renvoye ? null : computeBilan(G.rng, n, G.meta);
+  const score = b ? scoreJour(b, n.incidentsCount) : 0, med = medaille(score);
+  const r = noterJour(loadJour(), date, score);
+  if (r.compte) { try { localStorage.setItem(JOUR_KEY, JSON.stringify(r.j)); } catch (e) { /* stockage indisponible */ } }
+  const verse = r.compte && r.gain && crediter(r.gain), j = r.j, prochain = P.jour.medailles[med];
+  const ligne = (l, v, cls) => `<div class="row"><span>${esc(l)}</span><i class="lead"></i><span class="v ${cls || ''}">${esc(v)}</span></div>`;
+  const ok = b ? b.results.filter(x => x.ok).length : 0;
+  setBg('bg_atelier', 'haut'); swapIn('bilanjour'); sfx(med ? 'rachat' : 'echec');
+  scr.innerHTML = `<div class="stage" style="padding-top:18px">
+    <div class="head"><h1>${T('Soirée du jour', 'Daily challenge')}</h1><span class="sub">${jourTexte(date)}</span></div>
+    ${sbox(`<div class="ledger parch">${medailleSVG(med)}<div class="jscore">${score}</div><div class="jnom">${esc(nomMedaille(med))}</div>
+      ${b ? ligne(T('Bénéfice et pourboires', 'Profit and tips'), `${b.net + b.tips}`) + ligne(T(`Contrats réussis : ${ok}`, `Contracts completed: ${ok}`), `+${ok * P.jour.contrat}`, 'ok-c') + ligne(T(`Incidents : ${n.incidentsCount}`, `Incidents: ${n.incidentsCount}`), `−${n.incidentsCount * P.jour.incident}`, 'ko-c') : `<div class="arc">${T('Gustave t’a renvoyé avant la fin.', 'Gustave fired you before the end.')}</div>`}
+      ${prochain ? ligne(T('Prochaine médaille', 'Next medal'), T(`${prochain} points`, `${prochain} points`)) : ''}
+      ${r.compte ? '' : `<div class="arc">${T(`Entraînement : ton score du jour reste ${j.score}.`, `Practice: your score of the day stays ${j.score}.`)}</div>`}
+      ${verse ? `<div class="arc or">${T(`+${r.gain} or dans ta partie`, `+${r.gain} gold in your game`)}</div>` : ''}
+      ${ligne(T('Jours de suite', 'Days in a row'), `${j.serie}`)}${ligne(T('Meilleur score', 'Best score'), `${j.record}${r.compte && r.record && j.serie + score > 1 ? ' ★' : ''}`)}</div>
+      <p class="pickhint" style="margin:10px 0 0;text-align:center">${T('Une nouvelle soirée demain. Tu peux rejouer celle-ci pour t’entraîner.', 'A new night tomorrow. You can replay this one for practice.')}</p>`, 'bij')}
+    <div class="foot"><button class="btn small" id="jpart">${T('Partager', 'Share')}</button><button class="btn small" id="jre">${T('Rejouer', 'Replay')}</button><button class="btn primary" id="jok">${T('Terminer', 'Done')}</button></div></div>`;
+  wireScroll();
+  $('#jok').onclick = screenTitle;
+  $('#jre').onclick = () => { G.meta = metaJour(date); G.ui = { retry: 0 }; startNight(); };
+  $('#jpart').onclick = () => partager(`${T('Pas ce soir, soirée du', 'Pas ce soir, daily challenge:')} ${jourTexte(date)}\n${['🍺', '🥉', '🥈', '🥇'][j.med]} ${T(`${j.score} points`, `${j.score} points`)}${j.serie > 1 ? T(`, ${j.serie} jours de suite`, `, ${j.serie} days in a row`) : ''}\n${T('Tu fais mieux ?', 'Can you beat it?')} https://keismey.github.io/Pas-ce-soir/`);
+}
+const jourTexte = date => new Date(date + 'T12:00:00Z').toLocaleDateString(LANG === 'pt' ? 'pt-BR' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** Fenêtre de partage du téléphone ; à défaut, le texte est copié. */
+async function partager(text) {
+  const C = window.Capacitor, S = APPLI && C && C.Plugins && C.Plugins.Share;
+  try {
+    if (S) { await S.share({ text }); return; }
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch (e) { return; } // partage refermé par le joueur
+  try { await navigator.clipboard.writeText(text); banner(T('Score copié : colle-le où tu veux.', 'Score copied: paste it anywhere.')); }
+  catch (e) { banner(T('Partage impossible sur cet appareil.', 'Sharing isn’t available on this device.')); }
+}
 /** « de » : la phase où Gustave s'est fâché, pour y revenir s'il redonne une chance. */
 function screenRenvoye(de = G.cur) {
   clearTimers(); clearNight(); playMusic('renvoye'); sfx('jauge');
   $$('.ov,.coach').forEach(e => e.remove());
   setBg('bg_renvoye', 'renvoi'); swapIn('renvoi');
-  const sursis = BOUTIQUE.possible(G.n.soiree) && !G.n.sursis;
+  const sursis = !horsPartie() && BOUTIQUE.possible(G.n.soiree) && !G.n.sursis;
   scr.innerHTML = `<div class="titre" style="justify-content:flex-end;padding-bottom:50px">
     <div class="renvoi">${T('Renvoyé', 'Fired')}</div>
     <div class="gustave" style="text-align:left;max-width:340px">${gus('width:64px;height:64px')}<div class="bubble">${esc(rnd(TEXTES.renvoye))}</div></div>
@@ -3048,6 +3276,7 @@ function screenRenvoye(de = G.cur) {
     n.sursis = true; n.confiance = BOUTIQUE.R.sursis; sfx('patron_ok');
     continuerNuit(de); toast(rnd(TEXTES.sursis));
   };
+  if (horsPartie()) { $('#again').textContent = T('Voir le score', 'See the score'); $('#again').onclick = () => screenBilanJour(true); return; }
   $('#again').onclick = () => {
     G.meta = clone(G.metaSnapshot);
     const keep = G.n; G.ui.retry = (G.ui.retry || 0) + 1;
@@ -3086,6 +3315,7 @@ function screenLegende(suite) {
     suite();
   });
 }
+const screenVictoire = suite => screenRecit('victoire', TEXTES.renard.victoire, () => IMG.rosemonde, suite);
 /** Images plein écran et légendes, à toucher pour avancer. */
 function screenRecit(nom, textes, image, suite, i = 0) {
   clearTimers(); playMusic('fin');
@@ -3342,6 +3572,23 @@ function runTests() {
   t('La suite est au tableau, sans sa première partie', tab.length === 4 && tab[0].id === 'Q20' && !tab.some(q => q.id === 'Q19'));
   noterQuetes(me, [{ q: tab[0], parti: false }]); t('Une suite sans équipe attend', me.suites.length === 1);
   noterQuetes(me, [{ q: tab[0], parti: true, ok: false }]); t('Une suite ratée quitte le tableau, la première partie peut revenir', !me.suites.length && !finie(me, tab[0]) && !finie(me, QUESTS.find(q => q.id === 'Q19')));
+  // habitués du patron, duel, soirée du jour
+  const ms = newMeta(80); ms.fini = true; ms.soiree = 35; startPatron(ms);
+  t('Habitués du patron : un soir sur deux, à tour de rôle', prochainSuivi(ms) === 'maelle' && nightPlan(ms).hab.includes('maelle') && !nightPlan(Object.assign(clone(ms), { soiree: 36 })).hab.some(h => SUIVIS.includes(h)));
+  noterVisite(ms, 'maelle', true); t('Après une visite, c’est le tour du suivant', prochainSuivi(ms) === 'anselme');
+  ms.suivis = { maelle: { vues: 4, oui: 2 }, anselme: { vues: 4, oui: 1 }, nour: { vues: 4, oui: 4, niv: 2 } };
+  const ns = newNight(ms, makeRng(81)); ns.salle.push(mk({ nom: 'Kessa', arch: 'guerrier' })); const cs = ms.caisse, bs = computeBilan(makeRng(82), ns, ms);
+  t('Fins des habitués selon les portes ouvertes', finDe(ms, 'maelle') === 'oui' && finDe(ms, 'anselme') === 'non' && finDe(ms, 'nour') === 'oui' && bs.arcs.length === 3 && ms.caisse === cs + bs.net + P.habitues.or);
+  t('Maëlle : loyer allégé', fraisDuSoir(ms, 0).loyer === P.patron.loyer + P.patron.parPlace * ms.places - P.habitues.loyer);
+  const md = newMeta(83); md.fini = true; md.soiree = 40; startPatron(md); md.patron.etoiles = 2; t('Pas de duel avant la troisième étoile', preparerDuel(md) === null);
+  md.patron.etoiles = 3; md.history = [100, 100, 100].map(net => ({ net })); const d1 = JSON.stringify(preparerDuel(md));
+  t('Duel : recette visée proche de la tienne, fixe pour la soirée', duelDuSoir(md).cible >= 65 && duelDuSoir(md).cible <= 115 && JSON.stringify(preparerDuel(md)) === d1);
+  const dv = clone(md); dv.patron.duel.moi = 4; const cv = dv.caisse, rd = jugerDuel(dv, 40, 999); t('Duel gagné : 500 or, et il ne revient plus', rd.fin === 'victoire' && dv.caisse === cv + 500 && preparerDuel(Object.assign(dv, { soiree: 90 })) === null);
+  md.patron.duel.eux = 4; t('Duel perdu : revanche après cinq soirées', jugerDuel(md, 40, 0).fin === 'defaite' && !preparerDuel(Object.assign(md, { soiree: 45 })) && preparerDuel(Object.assign(md, { soiree: 46 })).moi === 0);
+  const nj = d => { const m = metaJour(d), r = makeRng((m.seed + m.soiree * 7919) >>> 0), n = newNight(m, r); n.queue = genQueue(r, m, n); return JSON.stringify([n.consignes, n.quests.map(q => q.id), n.queue.map(c => [c.nom, c.traits, c.base])]); };
+  t('Soirée du jour : la même pour tous, différente le lendemain', nj('2027-01-05') === nj('2027-01-05') && nj('2027-01-05') !== nj('2027-01-06'));
+  const j1 = noterJour({}, '2027-02-28', 210), j2 = noterJour(j1.j, '2027-03-01', 90);
+  t('Soirée du jour : médaille, série, record, un seul essai compté', j1.j.med === 2 && j1.gain === P.jour.or && j2.j.serie === 2 && !j2.gain && j2.j.record === 210 && !noterJour(j2.j, '2027-03-01', 400).compte && noterJour(j2.j, '2027-03-05', 1).j.serie === 1);
   let premiers = true; for (let i = 0; i < 60; i++) { const d = drawQuests(makeRng(500 + i), me, 12); if (new Set(d.map(q => q.id)).size !== 4 || d.some(q => q.de)) premiers = false; }
   t('Tableau : quatre contrats différents, jamais une suite sans son début', premiers);
   const mt = newMeta(72); mt.caisse = 9999; t('Grands travaux fermés avant le rachat', !buyUpgrade(mt, 'cave').ok && !achatsPossibles(mt, 'Travaux'));
@@ -3426,6 +3673,7 @@ function onBack() {
   }
   if ($('.coach')) return;
   if (!G.cur || G.cur === 'titre') { backConfirm(T('Quitter Pas ce soir ? Ta partie est enregistrée.', 'Leave Pas ce soir? Your game is saved.'), () => KSBack.toHub(), APPLI ? T('Quitter', 'Quit') : T('Aller au hub', 'Go to the hub')); return; }
+  if (horsPartie()) { backConfirm(T('Quitter la soirée du jour ? Tu pourras la recommencer.', 'Leave the daily challenge? You can start it again.'), screenTitle); return; }
   const night = NUIT_ECRANS.includes(G.cur) || G.cur === 'service';
   backConfirm(night ? T('Retour à l’écran titre ? Tu pourras reprendre cette soirée.', 'Back to the title screen? You can resume this night later.')
                     : T('Retour à l’écran titre ?', 'Back to the title screen?'), screenTitle);
@@ -3453,7 +3701,7 @@ function afficherMaj() {
 }
 
 /* ------------------------------ DÉMARRAGE ----------------------------- */
-window.PCS = { drawQuests, noterQuetes, gagnerEtoiles, nbEtoiles, nbTravaux, completer, startPatron, patronFile, fraisDuSoir, STORY, STORY_END, knownRules, chapterBefore, makeVeteran, recordVeteran, availableDrinks, nightPlan, chooseConsigne, chooseBonus, canRachat, buyUpgrade, sayLine, serieTip, startService, UPGRADES, P, DRINKS, QUESTS, makeRng, newMeta, newNight, genQueue, decide, serve, assign, registerAction, closeIncidents, computeBilan, chance, eligible, stat, teamOf, questOf, visibleFaults, mercsInSalle, canServe, G };
+window.PCS = { preparerDuel, metaJour, scoreJour, noterJour, drawQuests, noterQuetes, gagnerEtoiles, nbEtoiles, nbTravaux, completer, startPatron, patronFile, fraisDuSoir, STORY, STORY_END, knownRules, chapterBefore, makeVeteran, recordVeteran, availableDrinks, nightPlan, chooseConsigne, chooseBonus, canRachat, buyUpgrade, sayLine, serieTip, startService, UPGRADES, P, DRINKS, QUESTS, makeRng, newMeta, newNight, genQueue, decide, serve, assign, registerAction, closeIncidents, computeBilan, chance, eligible, stat, teamOf, questOf, visibleFaults, mercsInSalle, canServe, G };
 if (params.has('test') && !ONLINE) runTests();
 else { if (DEBUG) setupDebug(); studioSplash(); screenTitle(); verifierMaj(); BOUTIQUE.lancer(); const s = load(); if (s) BOUTIQUE.preparer(s.soiree); }
 
@@ -3473,7 +3721,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p40ece5d337';
+const BUILD_ID = 'p97bbb8d655';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
