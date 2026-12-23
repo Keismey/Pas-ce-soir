@@ -18,7 +18,8 @@ const ECRANS = [
     soiree(10); G.n.consignes = ['C1', 'C3', 'C8']; 
     const c = makeClient(G.rng, 'guerrier', new Set()); c.traits = ['bete']; c.line = TEXTES.excuse.bete[0]; G.n.queue[0] = c; screenPorte();
     await new Promise(ok => setTimeout(ok, 700)); document.querySelector('#a-no').click();
-    await new Promise(ok => setTimeout(ok, 230)); document.getAnimations().forEach(a => a.pause());
+    // image figée : la carte, le sceau et la réplique au même instant, quelle que soit la vitesse de la machine
+    clearTimers(); document.getAnimations().forEach(a => { a.pause(); if (a.effect.getTiming().iterations === 1) a.currentTime = a.effect.target.closest('.humeur,.say') ? 400 : Math.min(150, a.effect.getComputedTiming().endTime); });
   }, 60],
   ['4-histoire', () => { soiree(6); G.n.queue.unshift(makeHabitue(G.rng, 'isolde', 0, G.meta)); screenPorte(); }],
   ['5-salle', () => { soiree(12); remplir(); screenSalle(); }],
