@@ -454,6 +454,33 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .pick{all:unset;display:block;cursor:pointer}
 .pick .note{transition:transform .1s} .pick:active .note{transform:scale(.98)}
 .note .bonus{position:absolute;top:9px;right:10px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;background:linear-gradient(180deg,#f0c062,#cf8f32);color:#2b1b12;border:1px solid #8a5a1a}
+.note .bonus.neuf{background:linear-gradient(180deg,#8fb08a,#567a52);color:#10200f;border-color:#35502f}
+.note .bonus.suite{background:linear-gradient(180deg,#b9a3d6,#7b5fa6);color:#1d1230;border-color:#4a3570}
+.note .bonus+h3{padding-right:84px}
+.etl{display:inline-flex;gap:4px;vertical-align:middle}
+.etl svg{width:26px;height:26px;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.etl svg path{fill:rgba(20,11,6,.55);stroke:#a87a35;stroke-width:1.6;stroke-linejoin:round}
+.etl svg.on path{fill:#f6c453;stroke:#7c4d10}
+.etb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--laiton3);background:linear-gradient(180deg,rgba(58,38,24,.92),rgba(30,18,11,.92));color:var(--txt2);font-family:inherit;text-align:left}
+.etb span.t{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
+.etb b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1;color:var(--parchemin)}
+.titre.home .etb{position:relative;margin-top:14px;max-width:342px;animation:fadein .8s .9s both}
+.etoile{display:flex;gap:10px;padding:10px 0;border-top:1px dotted rgba(90,60,30,.4);text-align:left}
+.etoile .etl{flex:none;align-self:flex-start}
+.etoile .etl svg{filter:none}
+.etoile .etl svg:not(.on) path{fill:rgba(120,80,30,.12)}
+.etoile .t{flex:1;min-width:0;font-size:15px;line-height:1.35;color:var(--encre2)}
+.etoile .t b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;color:var(--encre)}
+.etoile .cr{display:flex;justify-content:space-between;gap:8px}
+.etoile .cr.fait{color:var(--sauge2);font-weight:700}
+.etoile .gain{display:block;margin-top:2px;font-style:italic}
+.etoile.loin{opacity:.72}
+.arc.or{padding:12px;font-size:16px}
+.arc.or .etl{display:flex;justify-content:center;margin-bottom:4px}
+.arc.or b{display:block;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15}
+.seg.six{display:grid;grid-template-columns:repeat(3,1fr)}
+.seg.six button:nth-child(n+4){border-top:1px solid var(--laiton3)}
+.seg.six button:nth-child(4){border-left:none}
 .pickhint{margin:-4px 0 0;font-size:14px;font-style:italic;color:var(--txt2)}
 /* bilan : arc d'un habitué terminé */
 .arc{margin:8px 0 4px;padding:9px 12px;border-radius:6px;text-align:center;font-weight:700;font-size:15px;line-height:1.3;color:#2b1b12;
@@ -582,6 +609,10 @@ const P = {
   bonusMult: 1.5,
   // Mode patron (section 13 du GDD) : plus d'épargne, des frais, l'humeur du bourgmestre remplace la confiance
   patron: { humeur: 70, parIncident: 3, calme: 6, reprise: 50, loyer: 10, parPlace: 2, gages: 15, taxe: 0.1, horsRegle: 0.3, min: 3, max: 5 },         // soirée 8 : commission du contrat bonus
+  // Étoiles du Sanglier (mode patron) : elles se gagnent dans l'ordre ; soirée calme = au plus « calme » incidents
+  etoiles: { calme: 1, reussies: 10, soirees: 5, rep: 100, travaux: 2, quetes: 20, soirees4: 12, travaux4: 3, or: 100, humeur: 2, bourse: 2, veteran: 1 },
+  travaux: { cave: 1, chambres: 15, scene: 2, ecurie: 0.25 }, // or par boisson, or par soirée, réputation par soirée, part ajoutée aux commissions
+  tableau: { recent: 35, poidsRecent: 3, poidsNeuve: 2, suite: 3 }, // quêtes récentes et jamais réussies favorisées ; une suite reste au tableau ce nombre de soirées
   moitie: 500,            // réplique de Gustave quand l'épargne passe ce cap (moitié du rachat)
   feasibilityTries: 20,
   serie: { paliers: { 3: 1, 5: 2 }, depuis: 8, every: 4, gros: 3 }, // pourboires de Gustave, versés dans l'épargne
@@ -654,7 +685,20 @@ const QUESTS = [
   { id: 'Q10', nom: 'Le bal masqué du duc', n: 2, thr: { AGI: 14, ESP: 14 }, com: 60, rep: 7, unlock: 55, ligne: 'Quelqu’un veut empoisonner le duc avant le dessert.' },
   { id: 'Q11', nom: 'Le nid de wyverne', n: 3, thr: { FOR: 21, AGI: 15 }, com: 70, rep: 8, unlock: 55, ligne: 'Elle a pondu sur le clocher. Le curé n’est pas content.' },
   { id: 'Q12', nom: 'La crypte oubliée', n: 3, thr: { FOR: 19, ESP: 19, END: 19 }, com: 100, rep: 10, unlock: 75, ligne: 'Personne n’en est revenu. On paie bien pour essayer.' },
+  { id: 'Q13', nom: 'Le chat de la veuve', n: 1, thr: { AGI: 7 }, com: 14, rep: 2, unlock: 0, ligne: 'Il est sur le toit depuis mardi. Il griffe.' },
+  { id: 'Q14', nom: 'Goûter la soupe du comte', n: 1, thr: { END: 7 }, com: 15, rep: 3, unlock: 0, ligne: 'Le dernier goûteur a démissionné. Couché.' },
+  { id: 'Q15', nom: 'La leçon d’escrime', n: 2, thr: { FOR: 12, AGI: 10 }, com: 32, rep: 4, unlock: 25, ligne: 'Le fils du bailli veut perdre sans le savoir.' },
+  { id: 'Q16', nom: 'Les champignons qui chantent', n: 2, thr: { ESP: 13 }, com: 32, rep: 4, unlock: 30, ligne: 'Ils chantent faux, et toute la nuit.' },
+  { id: 'Q17', nom: 'Le pont qui grince', n: 2, thr: { END: 13, AGI: 9 }, com: 38, rep: 5, unlock: 40, ligne: 'Quelqu’un vit dessous, et n’aime pas le bruit.' },
+  { id: 'Q18', nom: 'Le géant endormi', n: 3, thr: { AGI: 19, ESP: 15 }, com: 75, rep: 8, unlock: 60, ligne: 'Il dort en travers de la route. Le déplacer sans le réveiller.' },
+  { id: 'Q19', nom: 'Une carte déchirée', n: 1, thr: { ESP: 7 }, com: 12, rep: 2, unlock: 20, suite: 'Q20', ligne: 'Il manque la moitié où se trouve la croix.' },
+  { id: 'Q20', nom: 'Le trésor du passeur', n: 2, thr: { FOR: 13, END: 12 }, com: 55, rep: 6, unlock: Infinity, de: 'Q19', ligne: 'La carte est complète. Reste à creuser, sous l’eau.' },
+  { id: 'Q21', nom: 'Suivre l’homme en gris', n: 2, thr: { AGI: 13 }, com: 30, rep: 4, unlock: 45, suite: 'Q22', ligne: 'Il paie partout avec des pièces neuves. Trop neuves.' },
+  { id: 'Q22', nom: 'Le repaire des faussaires', n: 3, thr: { FOR: 18, AGI: 16 }, com: 85, rep: 9, unlock: Infinity, de: 'Q21', ligne: 'On sait où ils frappent la monnaie. À nous de frapper.' },
+  { id: 'Q23', nom: 'La cloche engloutie', n: 2, thr: { END: 14, ESP: 12 }, com: 45, rep: 6, unlock: 65, suite: 'Q24', ligne: 'Elle sonne au fond du lac. Personne ne tire la corde.' },
+  { id: 'Q24', nom: 'Ce qui dormait dessous', n: 3, thr: { FOR: 20, ESP: 20, END: 18 }, com: 130, rep: 12, unlock: Infinity, de: 'Q23', ligne: 'La cloche servait à le garder endormi. Oups.' },
 ];
+// « suite » : réussir cette quête met la seconde partie au tableau dès le lendemain ; « de » : la première partie.
 
 const UPGRADES = [
   { id: 'bancs', cat: 'Places', nom: 'Bancs supplémentaires', cout: 120, effet: '6 → 8 places' },
@@ -669,6 +713,11 @@ const UPGRADES = [
   { id: 'trophees', cat: 'Déco', nom: 'Trophées de chasse', cout: 400, effet: '+1 stats, +2 ★ par soirée', req: 'cheminee' },
   { id: 'barre', cat: 'Sécurité', nom: 'Barre de fer', cout: 150, effet: 'Vols divisés par deux' },
   { id: 'tonneaux', cat: 'Sécurité', nom: 'Tonneaux cerclés', cout: 150, effet: 'Bagarre : 1 boisson perdue au lieu de 2' },
+  // grands travaux : une fois la taverne rachetée
+  { id: 'cave', cat: 'Travaux', nom: 'La cave voûtée', cout: 400, effet: '+1 or par boisson servie', patron: true },
+  { id: 'chambres', cat: 'Travaux', nom: 'Les chambres', cout: 800, effet: '+15 or par soirée', patron: true },
+  { id: 'scene', cat: 'Travaux', nom: 'La scène des bardes', cout: 1400, effet: '+2 ★ par soirée', patron: true },
+  { id: 'ecurie', cat: 'Travaux', nom: 'L’écurie', cout: 2200, effet: 'Commissions des contrats +25 %', patron: true },
 ];
 const PREFS = { guerrier: ['biere', 'rhum'], voleur: ['cidre', 'vin'], mage: ['sauge', 'elixir'], barde: ['cidre', 'biere', 'vin'], noble: ['vin', 'elixir', 'sauge'], mercenaire: ['biere', 'hydromel', 'rhum'], garde: ['lait'] };
 // Récit d'une quête : [réussite, échec]. {team} = prénoms de l'équipe.
@@ -685,6 +734,18 @@ const RECITS = {
   Q10: ['Le duc a fini son dessert, grâce à {team}.', 'Le duc va bien. Le dessert, moins.'],
   Q11: ['La wyverne a déménagé. Le curé sonne les cloches.', 'La wyverne a gardé le clocher. Et une botte de {team}.'],
   Q12: ['{team} sont revenus. On en parlera longtemps.', 'Personne n\u2019en est revenu. Sauf {team}, en courant.'],
+  Q13: ['Le chat est descendu. {team} aussi, plus vite que prévu.', 'Le chat est resté sur le toit. {team} s’est fait griffer.'],
+  Q14: ['{team} a fini la soupe et demandé du pain.', 'La soupe était empoisonnée. {team} reprendra du pain sec.'],
+  Q15: ['Le fils du bailli a perdu, ravi. {team} touchent la prime.', 'Le fils du bailli a gagné. {team} n’ont pas fait exprès.'],
+  Q16: ['{team} ont appris aux champignons à chanter juste.', '{team} ont le refrain en tête. Depuis trois jours.'],
+  Q17: ['Le pont ne grince plus. Son locataire remercie {team}.', 'Le pont grince toujours. {team} aussi.'],
+  Q18: ['Le géant dort dans le pré voisin. {team} marchent sur la pointe des pieds.', 'Le géant s’est réveillé. {team} ont couru.'],
+  Q19: ['{team} a retrouvé l’autre moitié de la carte.', '{team} a tenu la carte à l’envers toute la journée.'],
+  Q20: ['Le coffre du passeur était plein. {team} sentent la vase.', '{team} ont creusé au mauvais endroit. Trois fois.'],
+  Q21: ['{team} savent où dort l’homme en gris.', 'L’homme en gris a suivi {team}. Jusqu’ici.'],
+  Q22: ['Plus une fausse pièce en ville. Merci à {team}.', '{team} ont été payés. En fausse monnaie.'],
+  Q23: ['{team} ont remonté la cloche. Quelque chose a bougé dessous.', '{team} ont remonté beaucoup d’algues.'],
+  Q24: ['{team} l’ont rendormi. Avec une berceuse et une hache.', 'Ça ne dort plus. {team} non plus.'],
 };
 
 // Soirée → chapitre de l'histoire. Entre deux chapitres : des soirées ordinaires aux règles tirées parmi celles déjà vues.
@@ -791,6 +852,13 @@ const TEXTES = {
     'On a repeint le sanglier. Il n’a toujours qu’un œil.',
     'Ce soir, c’est toi qui décides qui entre.',
   ],
+  legende: [
+    'Un soir, Gustave est revenu. Il a fait la queue, comme tout le monde.',
+    '« Cinq étoiles. À mon époque, on avait cinq tables. »',
+    'Il a levé les yeux vers l’enseigne dorée, a dit « Pas mal », et a commandé un lait. Le Sanglier est une légende.',
+  ],
+  agrandie: ['Deux grands travaux, et le Sanglier ne se reconnaît plus dans la glace.', 'Plus rien à construire. Gustave ne va pas en croire ses yeux.'],
+  etoilesIntro: 'Le Sanglier est à toi. Reste à le faire connaître : cinq étoiles à gagner, dans l’ordre.',
   credits: ['Un jeu Keismey Studio', 'Conception et direction : Keismey', 'Développé avec l’aide d’outils IA', 'Merci d’avoir tenu la porte.'],
   reac: {
     badOut: ['Bien vu.', 'Dehors, et que ça saute.', 'Voilà un videur.', 'Je n’aurais pas fait mieux. Enfin, si.'],
@@ -931,6 +999,13 @@ const TEXTES_EN = {
     'We repainted the boar. It still has only one eye.',
     'Tonight, you decide who gets in.',
   ],
+  legende: [
+    'One night, Gustave came back. He queued like everyone else.',
+    '“Five stars. In my day, we had five tables.”',
+    'He looked up at the golden sign, said “Not bad”, and ordered a milk. The Boar is a legend.',
+  ],
+  agrandie: ['Two great works, and the Boar no longer recognises itself in the mirror.', 'Nothing left to build. Gustave won’t believe his eyes.'],
+  etoilesIntro: 'The Boar is yours. Now make its name: five stars to earn, in order.',
   credits: ['A Keismey Studio game', 'Design and direction: Keismey', 'Developed with the help of AI tools', 'Thanks for minding the door.'],
   reac: {
     badOut: ['Good call.', 'Out, and make it quick.', 'Now that’s a bouncer.', 'I couldn’t have done better. Well, I could.'],
@@ -1045,6 +1120,18 @@ if (EN) {
     Q10: ['The duke’s masked ball', 'Someone wants to poison the duke before dessert.'],
     Q11: ['The wyvern’s nest', 'She laid her eggs on the bell tower. The priest is not happy.'],
     Q12: ['The forgotten crypt', 'Nobody came back. It pays well to try.'],
+    Q13: ['The widow’s cat', 'It’s been on the roof since Tuesday. It scratches.'],
+    Q14: ['Taste the count’s soup', 'The last taster resigned. Lying down.'],
+    Q15: ['The fencing lesson', 'The bailiff’s son wants to lose without knowing it.'],
+    Q16: ['The singing mushrooms', 'They sing off-key, all night long.'],
+    Q17: ['The creaking bridge', 'Someone lives under it, and hates the noise.'],
+    Q18: ['The sleeping giant', 'He’s asleep across the road. Move him without waking him.'],
+    Q19: ['A torn map', 'The half with the cross is missing.'],
+    Q20: ['The ferryman’s treasure', 'The map is whole. Now dig, underwater.'],
+    Q21: ['Follow the man in grey', 'He pays everywhere with new coins. Too new.'],
+    Q22: ['The forgers’ den', 'We know where they strike their coins. Our turn to strike.'],
+    Q23: ['The sunken bell', 'It rings at the bottom of the lake. Nobody is pulling the rope.'],
+    Q24: ['What slept below', 'The bell was there to keep it asleep. Oops.'],
   };
   for (const q of QUESTS) { q.nom = QU[q.id][0]; q.ligne = QU[q.id][1]; }
   const UP = {
@@ -1052,6 +1139,8 @@ if (EN) {
     rhum: ['Dwarven rum', '+2 STR · 6 gold, alcohol'], vin: ['Elven wine', '+2 AGI · 6 gold, alcohol'], elixir: ['Blue elixir', '+2 INT · 7 gold'], hydromel: ['Mead', '+2 END · 6 gold, alcohol'],
     tentures: ['Wall hangings', '+1 to all customer stats'], cheminee: ['Fireplace', '+1 stats, +3 gold in purses'], trophees: ['Hunting trophies', '+1 stats, +2 ★ per night'],
     barre: ['Iron bar', 'Thefts cut in half'], tonneaux: ['Iron-hooped barrels', 'Brawl: 1 drink lost instead of 2'],
+    cave: ['The vaulted cellar', '+1 gold per drink served'], chambres: ['The guest rooms', '+15 gold per night'],
+    scene: ['The bards’ stage', '+2 ★ per night'], ecurie: ['The stables', 'Contract commissions +25%'],
   };
   for (const u of UPGRADES) { u.nom = UP[u.id][0]; u.effet = UP[u.id][1]; }
   Object.assign(RECITS, {
@@ -1067,6 +1156,18 @@ if (EN) {
     Q10: ['The duke finished his dessert, thanks to {team}.', 'The duke is fine. The dessert, less so.'],
     Q11: ['The wyvern has moved out. The priest rings the bells.', 'The wyvern kept the bell tower. And one of {team}’s boots.'],
     Q12: ['{team} came back. People will talk about it for years.', 'Nobody came back. Except {team}, running.'],
+    Q13: ['The cat came down. So did {team}, faster than planned.', 'The cat stayed on the roof. {team} got scratched.'],
+    Q14: ['{team} finished the soup and asked for bread.', 'The soup was poisoned. {team} will stick to dry bread.'],
+    Q15: ['The bailiff’s son lost and loved it. {team} collect the bonus.', 'The bailiff’s son won. {team} didn’t mean to let him.'],
+    Q16: ['{team} taught the mushrooms to sing in tune.', '{team} have had the chorus stuck in their heads for three days.'],
+    Q17: ['The bridge no longer creaks. Its tenant thanks {team}.', 'The bridge still creaks. So do {team}.'],
+    Q18: ['The giant sleeps in the next field. {team} walk on tiptoe.', 'The giant woke up. {team} ran.'],
+    Q19: ['{team} found the other half of the map.', '{team} held the map upside down all day.'],
+    Q20: ['The ferryman’s chest was full. {team} smell of mud.', '{team} dug in the wrong place. Three times.'],
+    Q21: ['{team} know where the man in grey sleeps.', 'The man in grey followed {team}. All the way here.'],
+    Q22: ['Not one false coin left in town. Thanks to {team}.', '{team} got paid. In false coin.'],
+    Q23: ['{team} raised the bell. Something moved underneath.', '{team} raised a lot of weeds.'],
+    Q24: ['{team} put it back to sleep. With a lullaby and an axe.', 'It’s wide awake. So are {team}.'],
   });
   trTout(RECITS);
   for (const a of Object.values(ARCH)) a.nom = tr(a.nom);
@@ -1227,7 +1328,7 @@ function pickEnvie(rng, c, meta, n) {
 }
 function buyUpgrade(meta, id) {
   const u = UPGRADES.find(x => x.id === id);
-  if (!u) return { ok: false, why: T('inconnu', 'unknown') };
+  if (!u || (u.patron && !meta.fini)) return { ok: false, why: T('inconnu', 'unknown') };
   if (meta.owned.includes(id)) return { ok: false, why: T('déjà acheté', 'already bought') };
   if (u.req && !meta.owned.includes(u.req)) return { ok: false, why: T(`d\u2019abord : ${UPGRADES.find(x => x.id === u.req).nom}`, `first: ${UPGRADES.find(x => x.id === u.req).nom}`) };
   if (meta.caisse < u.cout) return { ok: false, why: T('caisse insuffisante', 'not enough gold in the till') };
@@ -1282,19 +1383,53 @@ function chance(team, q) {
   if (!eligible(team, q)) return 0;
   return Math.min(P.quest.cap, P.quest.base + P.quest.perPoint * marge(team, q));
 }
+/** Meilleure réputation atteinte : une quête débloquée le reste, même si la réputation redescend. */
+function meilleureRep(meta) { return Math.max(meta.best || 0, meta.rep); }
+const faite = (meta, id) => (meta.faites || []).includes(id);
+/** Quête entièrement réussie : pour une histoire en deux soirées, sa suite aussi. */
+const finie = (meta, q) => faite(meta, q.id) && (!q.suite || faite(meta, q.suite));
+/** Quêtes que le tableau peut proposer. Les suites n'arrivent que par leur première partie. */
+function debloquees(meta) { return QUESTS.filter(q => q.unlock <= meilleureRep(meta)); }
 function drawQuests(rng, meta, soiree, max = 4) {
   if (soiree === 1) return QUESTS.filter(q => ['Q01', 'Q02', 'Q03'].includes(q.id));
-  const unlocked = QUESTS.filter(q => q.unlock <= meta.rep);
-  const recent = new Set(unlocked.slice(-3).map(q => q.id));
+  const best = meilleureRep(meta), B = P.tableau;
+  const out = (meta.suites || []).map(s => QUESTS.find(q => q.id === s.id)).filter(Boolean).slice(0, max);
+  const unlocked = debloquees(meta).filter(q => !out.some(x => x.de === q.id));
   let pool = unlocked.filter(q => !meta.prevQuests.includes(q.id));
-  if (pool.length < 3) pool = unlocked.slice();
-  const n = Math.min(meta.rep >= 50 ? max : 3, pool.length);
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const q = rng.weighted(pool, x => recent.has(x.id) ? 3 : 1);
+  const n = best >= 50 ? max : 3;
+  if (pool.length + out.length < n) pool = unlocked.slice();
+  while (out.length < n && pool.length) {
+    const q = rng.weighted(pool, x => (x.unlock >= best - B.recent ? B.poidsRecent : 1) * (finie(meta, x) ? 1 : B.poidsNeuve));
     out.push(q); pool = pool.filter(x => x !== q);
   }
   return out;
+}
+
+/* --- étoiles du Sanglier et grands travaux (mode patron) --- */
+const TRAVAUX = UPGRADES.filter(u => u.patron).map(u => u.id);
+function nbTravaux(meta) { return TRAVAUX.filter(id => meta.owned.includes(id)).length; }
+function nbEtoiles(meta) { return (meta.patron && meta.patron.etoiles) || 0; }
+/** Conditions de chaque étoile : [texte, où on en est, ce qu'il faut]. */
+const ETOILES = [
+  { nom: T('Bonne adresse', 'A Good Address'), gain: T(`${P.etoiles.or} or dans la caisse`, `${P.etoiles.or} gold in the till`),
+    crit: m => [[T('Contrats réussis', 'Contracts completed'), m.patron.reussies || 0, P.etoiles.reussies]] },
+  { nom: T('Maison calme', 'A Quiet House'), gain: T('Le bourgmestre se calme plus vite', 'The mayor calms down faster'),
+    crit: m => [[T('Soirées calmes', 'Quiet nights'), m.patron.calmes || 0, P.etoiles.soirees]] },
+  { nom: T('Table réputée', 'A Famous Table'), gain: T('Des bourses mieux remplies', 'Customers with fuller purses'),
+    crit: m => [[T('Meilleure réputation', 'Best reputation'), meilleureRep(m), P.etoiles.rep], [T('Grands travaux', 'Great works'), nbTravaux(m), P.etoiles.travaux]] },
+  { nom: T('Maison des héros', 'House of Heroes'), gain: T('Un vétéran de plus par soirée', 'One more veteran per night'),
+    crit: m => [[T('Contrats différents', 'Different contracts'), (m.faites || []).length, P.etoiles.quetes], [T('Soirées calmes', 'Quiet nights'), m.patron.calmes || 0, P.etoiles.soirees4], [T('Grands travaux', 'Great works'), nbTravaux(m), P.etoiles.travaux4]] },
+  { nom: T('Légende', 'Legend'), gain: T('L’enseigne dorée, et une visite de Gustave', 'The golden sign, and a visit from Gustave'),
+    crit: m => [[T('Contrats différents', 'Different contracts'), (m.faites || []).length, QUESTS.length], [T('Grands travaux', 'Great works'), nbTravaux(m), TRAVAUX.length]] },
+];
+/** Donne les étoiles méritées, dans l'ordre. Renvoie les numéros gagnés (1 à 5). */
+function gagnerEtoiles(meta) {
+  const gagnees = [];
+  while (nbEtoiles(meta) < ETOILES.length && ETOILES[nbEtoiles(meta)].crit(meta).every(([, a, b]) => a >= b)) {
+    meta.patron.etoiles = nbEtoiles(meta) + 1; gagnees.push(meta.patron.etoiles);
+    if (meta.patron.etoiles === 1) meta.caisse += P.etoiles.or;
+  }
+  return gagnees;
 }
 
 /* --- file (section 5.2) --- */
@@ -1322,7 +1457,7 @@ function genQueue(rng, meta, night) {
     });
   }
   const cal = night.plan || nightPlan(meta);
-  const mods = { deco: decoLevel(meta), bourse: Math.floor(meta.rep / 20) + (meta.owned.includes('cheminee') ? 3 : 0) + (cal.fete ? P.fete.bourse : 0) };
+  const mods = { deco: decoLevel(meta), bourse: Math.floor(meta.rep / 20) + (meta.owned.includes('cheminee') ? 3 : 0) + (cal.fete ? P.fete.bourse : 0) + (nbEtoiles(meta) >= 3 ? P.etoiles.bourse : 0) };
   let len = night.patron ? patronFile(meta, night.consignes.length) : meta.places + 4;
   if (cal.fete) len *= 2;
   const planned = [];
@@ -1337,7 +1472,7 @@ function genQueue(rng, meta, night) {
   const retKeys = new Set(meta.retours.map(vetKey));
   let nv = 0;
   for (const v of rng.shuffle((meta.veterans || []).filter(x => !retKeys.has(x.key)))) {
-    if (nv >= P.veteran.max || !rng.chance(P.veteran.chance)) continue;
+    if (nv >= P.veteran.max + (nbEtoiles(meta) >= 4 ? P.etoiles.veteran : 0) || !rng.chance(P.veteran.chance)) continue;
     planned.push({ c: makeVeteran(rng, v, mods), hab: false }); nv++;
   }
   for (let i = 0; i < (cal.gardes || 0); i++) planned.push({ c: makeClient(rng, 'garde', new Set(planned.map(p => p.c.nom)), mods), hab: false });
@@ -1395,7 +1530,7 @@ function nightPlan(meta) {
 /** Deux contrats au choix pour la soirée 8 : un abordable, un ambitieux. */
 function drawBonus(rng, meta, taken) {
   const ids = new Set(taken.map(q => q.id));
-  const pool = QUESTS.filter(q => q.unlock <= meta.rep && !ids.has(q.id)).sort((a, b) => a.com - b.com);
+  const pool = debloquees(meta).filter(q => !ids.has(q.id)).sort((a, b) => a.com - b.com);
   if (pool.length <= 2) return pool.slice();
   const half = Math.ceil(pool.length / 2);
   return [rng.pick(pool.slice(0, half)), rng.pick(pool.slice(half))];
@@ -1433,7 +1568,7 @@ function risqueRegle(k) {
 /** Mode patron : file plus longue quand on interdit peu de choses. */
 function patronFile(meta, k) { return meta.places + 4 + Math.max(0, P.patron.max - k); }
 function patronMin(n) { return n.inspection ? P.patron.max : P.patron.min; }
-function startPatron(meta) { meta.patron = { humeur: P.patron.humeur, fermee: false, bestNet: null, soirees: 0, last: null }; }
+function startPatron(meta) { meta.patron = { humeur: P.patron.humeur, fermee: false, bestNet: null, soirees: 0, last: null, etoiles: 0, reussies: 0, calmes: 0 }; }
 function fraisDuSoir(meta, recettes, fermee) {
   const loyer = P.patron.loyer + P.patron.parPlace * meta.places, gages = P.patron.gages, taxe = fermee ? 0 : Math.round(recettes * P.patron.taxe);
   return { loyer, gages, taxe, total: loyer + gages + taxe };
@@ -1452,7 +1587,8 @@ function newMeta(seed) {
 }
 function newNight(meta, rng) {
   const cal = nightPlan(meta);
-  const quests = drawQuests(rng, meta, meta.soiree, cal.bonus ? 3 : 4);
+  let quests = drawQuests(rng, meta, meta.soiree, cal.bonus ? 3 : 4);
+  if (meta.owned.includes('ecurie')) quests = quests.map(q => Object.assign({}, q, { com: Math.round(q.com * (1 + P.travaux.ecurie)) }));
   const n = { soiree: meta.soiree, plan: cal, consignes: cal.c.slice(), quests, fete: !!cal.fete, inspection: !!cal.inspection, libre: !!cal.libre,
     choix: cal.choix ? cal.choix.slice() : null, bonusChoix: cal.bonus ? drawBonus(rng, meta, quests) : null,
     patron: !!meta.fini,
@@ -1627,6 +1763,19 @@ function volAmount(recettes, vols, barre) {
   return Math.round(recettes * pct);
 }
 
+/** Retient les quêtes réussies et prépare les suites. Une suite tentée quitte le tableau ; sinon elle attend quelques soirées,
+    puis il faut refaire la première partie. Renvoie les suites qui arrivent demain. */
+function noterQuetes(meta, results) {
+  meta.faites = meta.faites || [];
+  meta.suites = (meta.suites || []).filter(s => { const r = results.find(x => x.q.id === s.id); return !(r && r.parti) && (!r || --s.reste > 0); });
+  const neuves = [];
+  for (const r of results) if (r.ok) {
+    if (!faite(meta, r.q.id)) meta.faites.push(r.q.id);
+    if (r.q.suite && !meta.suites.some(s => s.id === r.q.suite)) { meta.suites.push({ id: r.q.suite, reste: P.tableau.suite }); neuves.push(r.q.suite); }
+  }
+  return neuves;
+}
+
 /** Fermeture : résultats des quêtes, vols, épargne. Modifie meta. */
 function computeBilan(rng, n, meta) {
   const results = [];
@@ -1664,10 +1813,12 @@ function computeBilan(rng, n, meta) {
   const recettes = n.recettes;
   const vol = volAmount(recettes, n.vols, meta.owned.includes('barre'));
   const frais = meta.fini ? fraisDuSoir(meta, recettes) : null;
-  const net = recettes + com - vol - (frais ? frais.total : 0);
+  const a = id => meta.owned.includes(id), W = P.travaux;
+  const cave = a('cave') ? W.cave * n.salle.reduce((s, c) => s + (c.verres || 0), 0) : 0, chambres = a('chambres') ? W.chambres : 0, scene = a('scene') ? W.scene : 0;
+  const net = recettes + com + cave + chambres - vol - (frais ? frais.total : 0);
   const sav = meta.fini ? 0 : Math.round(Math.max(0, net) * P.epargne);
   const repAvant = meta.rep;
-  meta.rep = clamp(meta.rep + repQ + barde + trophees, 0, P.rep.max);
+  meta.rep = clamp(meta.rep + repQ + barde + trophees + scene, 0, P.rep.max);
   meta.caisse += net - sav;
   meta.epargne += sav;
   const arcs = [];
@@ -1678,16 +1829,21 @@ function computeBilan(rng, n, meta) {
     if (meta.owned.includes('rhum')) { meta.caisse += 100; arcs.push(TEXTES.arcs.borinRembourse); }
     else { meta.owned.push('rhum'); arcs.push(TEXTES.arcs.borin); }
   }
-  let humeur = null;
+  meta.best = Math.max(meilleureRep(meta), repAvant);
+  const suites = noterQuetes(meta, results);
+  let humeur = null, etoiles = [];
   if (meta.fini) {
     const pt = meta.patron, avant = pt.humeur;
     const perte = (n.incidentsCount * (n.inspection ? 2 : 1) + (n.gardeHits || 0)) * P.patron.parIncident;
-    pt.humeur = clamp(avant - perte + P.patron.calme, 0, 100); // chaque soirée calme un peu le bourgmestre, chaque incident le fâche
+    pt.humeur = clamp(avant - perte + P.patron.calme + (nbEtoiles(meta) >= 2 ? P.etoiles.humeur : 0), 0, 100); // chaque soirée calme un peu le bourgmestre, chaque incident le fâche
     const fermee = pt.humeur <= 0;
     if (fermee) { pt.fermee = true; pt.humeur = P.patron.reprise; }
     const record = pt.bestNet === null || net > pt.bestNet;
     if (record) pt.bestNet = net;
     pt.soirees++;
+    pt.reussies = (pt.reussies || 0) + results.filter(r => r.ok).length;
+    if (n.incidentsCount <= P.etoiles.calme) pt.calmes = (pt.calmes || 0) + 1;
+    etoiles = gagnerEtoiles(meta);
     humeur = { avant, apres: fermee ? 0 : pt.humeur, fermee, record: record && pt.soirees > 1 };
   }
   let moitie = false;
@@ -1696,7 +1852,7 @@ function computeBilan(rng, n, meta) {
   meta.retours = retours;
   const succ = results.filter(r => r.ok).length;
   const cat = (n.incidentsCount === 0 && succ > 0) ? 'belle' : (n.incidentsCount >= 3 || succ === 0) ? 'mauvaise' : 'correcte';
-  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, moitie, frais, humeur,
+  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, moitie, frais, humeur, cave, chambres, scene, suites, etoiles,
     rachat: canRachat(meta, n.soiree), attente: !meta.fini && meta.epargne >= P.rachat && n.soiree < P.rachatDes };
   meta.history.push({ soiree: n.soiree, net, rep: meta.rep, epargne: meta.epargne, incidents: n.incidentsCount });
   return b;
@@ -1735,7 +1891,12 @@ fit();
 setTimeout(fit, 800); // l'appli Android ne connaît la taille de l'encoche qu'une fois lancée
 
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.meta)); } catch (e) { /* stockage indisponible */ } }
-function load() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+/** Partie d'avant les étoiles : la meilleure réputation se relit dans l'historique ; le reste part de zéro. */
+function completer(m) {
+  if (m && m.best === undefined) m.best = Math.max(m.rep || 0, ...(m.history || []).map(h => h.rep || 0));
+  return m;
+}
+function load() { try { const s = localStorage.getItem(SAVE_KEY); return s ? completer(JSON.parse(s)) : null; } catch (e) { return null; } }
 /* Soirée en cours : gardée à chaque carte et à chaque action, pour la reprendre si le téléphone ferme le jeu.
    « base » est la sauvegarde principale au début de la soirée : si elle a changé depuis (partie importée, nouvelle partie), la soirée gardée ne vaut plus. */
 const NUIT_KEY = 'pas-ce-soir-nuit';
@@ -1783,14 +1944,14 @@ const IMG = {
     barde: ['barde_a', 'barde_b', 'barde_c', 'barde_d'], noble: ['noble_a', 'noble_b', 'noble_c'], garde: ['garde_a', 'garde_b', 'garde_c'],
     mercenaire: ['mercenaire_a', 'mercenaire_b', 'mercenaire_c', 'mercenaire_d', 'mercenaire_e'],
   },
-  fin: [im('fin_1'), im('fin_2'), im('fin_3')],
+  fin: [im('fin_1'), im('fin_2'), im('fin_3')], legende: im('fin_legende'),
   boissons: Object.fromEntries(['biere', 'cidre', 'sauge', 'lait', 'rhum', 'vin', 'hydromel', 'elixir'].map(d => [d, im('boisson_' + d)])),
   stats: { FOR: im('stat_force'), AGI: im('stat_agilite'), ESP: im('stat_esprit'), END: im('stat_endurance') },
   badges: { arme: im('badge_arme'), ivre: im('badge_ivre'), capuche: im('badge_capuche'), bourseVide: im('badge_bourse_vide'), recherche: im('badge_recherche'),
     boue: im('badge_boue'), bete: im('badge_bete'), magie: im('badge_magie'), sceau: im('badge_sceau'), insigne: im('badge_garde'),
     retour: im('badge_retour'), blesse: im('badge_blesse'), veteran: im('badge_veteran'), mercenaire: im('badge_mercenaire') },
   upgrades: { bancs: im('amelio_bancs'), mezzanine: im('amelio_mezzanine'), arriere: im('amelio_arriere'), tentures: im('amelio_tentures'), cheminee: im('amelio_cheminee'),
-    trophees: im('amelio_trophees'), barre: im('amelio_barre'), tonneaux: im('amelio_tonneaux'), rhum: im('boisson_rhum'), vin: im('boisson_vin'), hydromel: im('boisson_hydromel'), elixir: im('boisson_elixir') },
+    trophees: im('amelio_trophees'), barre: im('amelio_barre'), cave: im('amelio_cave'), chambres: im('amelio_chambres'), scene: im('amelio_scene'), ecurie: im('amelio_ecurie'), tonneaux: im('amelio_tonneaux'), rhum: im('boisson_rhum'), vin: im('boisson_vin'), hydromel: im('boisson_hydromel'), elixir: im('boisson_elixir') },
   incidents: { vol: im('incident_vol'), bagarre: im('incident_bagarre') },
 };
 /** Portrait d'un client : les habitués ont le leur ; les autres ont le visage de leur nom (VISAGES), le même d'un soir à l'autre. */
@@ -1825,7 +1986,12 @@ function setBg(name, voile) {
   scr.style.backgroundImage = name ? `${VOILES[voile] || VOILES.haut}, url(${im(name)})` : '';
   scr.style.backgroundPosition = voile === 'salle' ? 'center bottom' : 'center';
 }
-function salleBg() { return BOUTIQUE.decor() ? 'bg_salle_patron' : 'bg_salle_' + Math.min(3, decoLevel(G.meta)); }
+/** Décor de la salle : la déco, puis les grands travaux (après deux, puis quand tout est fini). Le décor du Pack Patron a ses propres versions. */
+function salleBg() {
+  const w = nbTravaux(G.meta), niv = w >= TRAVAUX.length ? 5 : w >= 2 ? 4 : 0;
+  if (BOUTIQUE.decor()) return 'bg_salle_patron' + (niv ? '_' + niv : '');
+  return 'bg_salle_' + (niv || Math.min(3, decoLevel(G.meta)));
+}
 /** Transition douce quand on change vraiment d'écran (pas à chaque rafraîchissement). */
 function swapIn(name) {
   if (G.cur === name) return;
@@ -1838,7 +2004,8 @@ const OPTS = { vib: true };
 try { OPTS.vib = localStorage.getItem('pas-ce-soir-vib') !== '0'; } catch (e) { /* stockage indisponible */ }
 const consigneIcon = k => k === 'C7' ? IMG.badges.mercenaire : IMG.badges[CONSIGNES[k].trait];
 const epargneHTML = m => `<div class="epbar"><img src="${im('ico_cle')}" alt=""><div class="bar"><i style="width:${Math.min(100, m.epargne / P.rachat * 100)}%"></i></div><span><b>${m.epargne}</b> / ${P.rachat} ${OR}</span></div>`;
-function achatsPossibles(m, cat) { return UPGRADES.filter(u => (!cat || u.cat === cat) && !m.owned.includes(u.id) && (!u.req || m.owned.includes(u.req)) && m.caisse >= u.cout).length; }
+const visible = (m, u) => !u.patron || !!m.fini; // les grands travaux s'ouvrent au rachat
+function achatsPossibles(m, cat) { return UPGRADES.filter(u => visible(m, u) && (!cat || u.cat === cat) && !m.owned.includes(u.id) && (!u.req || m.owned.includes(u.req)) && m.caisse >= u.cout).length; }
 const WHY_EN = { parti: 'gone', 'verrouillée': 'locked', indisponible: 'unavailable', '3 verres': 'already 3 drinks', bourse: 'not enough coin', 'blessé': 'injured', 'déjà là': 'already there', 'équipe complète': 'team is full' };
 /** Raison d'un refus (boisson, quête) dans la langue du joueur. */
 const whyTxt = w => EN ? tr(WHY_EN[w] || w) : w === 'bourse' ? 'bourse insuffisante' : w;
@@ -2158,6 +2325,26 @@ function floatAt(rect, text, color, dy = 0) {
 function saveNext() { try { const s = clone(G.meta); s.soiree++; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ } }
 
 /* ----- Titre ----- */
+const etoileSVG = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}" aria-hidden="true"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z"/></svg>`;
+const etoilesHTML = k => `<span class="etl">${ETOILES.map((_, i) => etoileSVG(i < k)).join('')}</span>`;
+/** Bandeau des étoiles : où on en est, et ce qu'il manque pour la suivante. Toucher ouvre le détail. */
+function bandeauEtoiles(m) {
+  const k = nbEtoiles(m), e = ETOILES[k];
+  const reste = e ? e.crit(m).filter(([, a, b]) => a < b).map(([l, a, b]) => `${l} ${a} / ${b}`).join(', ') : T('Le Sanglier est une légende', 'The Boar is a legend');
+  return `<button class="etb" id="etb" aria-label="${T(`Étoiles : ${k} sur 5`, `Stars: ${k} out of 5`)}">${etoilesHTML(k)}<span class="t">${e ? `<b>${esc(e.nom)}</b>` : ''}${esc(reste)}</span></button>`;
+}
+function montrerEtoiles(m, intro) {
+  const k = nbEtoiles(m), manque = QUESTS.filter(q => !faite(m, q.id));
+  const o = document.createElement('div'); o.className = 'ov';
+  o.innerHTML = `<div class="box parch fade-in"><h2 style="margin:0 0 8px;text-align:center">${T('Les étoiles du Sanglier', 'The Boar’s stars')}</h2>
+    ${intro ? `<div style="font-size:16px;line-height:1.35;margin-bottom:10px">${esc(TEXTES.etoilesIntro)}</div>` : ''}
+    ${ETOILES.map((e, i) => `<div class="etoile ${i > k ? 'loin' : ''}"><span class="etl">${etoileSVG(i < k)}</span><div class="t"><b>${esc(e.nom)}</b>
+      ${i < k ? '' : e.crit(m).map(([l, a, b]) => `<div class="cr ${a >= b ? 'fait' : ''}"><span>${esc(l)}</span><span>${Math.min(a, b)} / ${b}</span></div>`).join('')}<span class="gain">${esc(e.gain)}</span></div></div>`).join('')}
+    <div style="font-size:14px;color:var(--encre2);border-top:1px dotted rgba(90,60,30,.4);padding:8px 0 12px">${T('Soirée calme : un incident au plus.', 'Quiet night: one incident at most.')}${k === 4 && manque.length && manque.length <= 8 ? `<br>${T('Contrats à réussir', 'Contracts left')}${T(' : ', ': ')}${manque.map(q => esc(q.nom)).join(', ')}.` : ''}</div>
+    <button class="btn primary" id="pnok" style="width:100%">${T('Fermer', 'Close')}</button></div>`;
+  app.appendChild(o);
+  $('#pnok', o).onclick = () => o.remove();
+}
 function confirmBox(text, yes, fn) {
   const o = document.createElement('div'); o.className = 'ov';
   o.innerHTML = `<div class="box parch fade-in" style="text-align:center"><div style="font-size:18px;margin-bottom:16px">${esc(text)}</div>
@@ -2170,6 +2357,9 @@ function confirmBox(text, yes, fn) {
 /** Date d'une version, dans la langue du joueur. */
 const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
+  { v: '1.2.0', d: ['24 décembre 2026', '24 December 2026'],
+    fr: ['Une fois patron, cinq étoiles à gagner, jusqu’à une visite de Gustave.', 'Quatre grands travaux dans l’Atelier : la cave, les chambres, la scène des bardes et l’écurie. La salle change avec eux.', 'Douze nouveaux contrats, dont trois histoires qui se jouent en deux soirées.', 'Un contrat débloqué le reste, même si ta réputation redescend, et le tableau propose plus souvent ceux que tu n’as pas encore réussis.'],
+    en: ['Once you own the tavern: five stars to earn, all the way to a visit from Gustave.', 'Four great works in the Workshop: the cellar, the guest rooms, the bards’ stage and the stables. The tavern changes with them.', 'Twelve new contracts, including three stories played over two nights.', 'An unlocked contract stays unlocked even if your reputation drops, and the board more often offers the ones you haven’t completed yet.'] },
   { v: '1.1.0', d: ['23 décembre 2026', '23 December 2026'],
     fr: ['Le jeu est aussi en espagnol, en allemand et en portugais du Brésil (Options, Langue).', 'Ce qui est interdit se voit sur le client : épée, capuche, boue, bête, bâton de mage ou chope de trop. Ce qui est caché reste à fouiller.', 'Chaque client garde son propre visage, et on ne croise presque plus deux fois le même dans la file.', 'Une soirée interrompue se reprend exactement où tu l\'avais laissée, même si le téléphone ferme le jeu.', 'Textes plus grands dans la salle, au comptoir et sur les contrats.', 'Corrections : le cadre du tutoriel, et le loyer d\'une soirée fermée qui n\'est plus payé deux fois.'],
     en: ['The game is now also in Spanish, German and Brazilian Portuguese (Options, Language).', 'What’s banned now shows on the guest: sword, hood, mud, beast, mage’s staff or one drink too many. What’s hidden still needs a search.', 'Each guest keeps their own face, and you’ll hardly ever see the same one twice in a line.', 'An interrupted night now resumes exactly where you left it, even if the phone closes the game.', 'Larger text in the tavern, at the bar and on contracts.', 'Fixes: the tutorial frame, and the rent of a closed night is no longer paid twice.'] },
@@ -2211,7 +2401,7 @@ function pnAuto(hasSave) {
 function screenTitle() {
   clearTimers();
   const saved = load(), fini = !!(saved && saved.fini);
-  setBg('bg_titre', 'titre'); G.cur = null; swapIn('titre');
+  setBg(saved && nbEtoiles(saved) >= 5 ? 'bg_titre_or' : 'bg_titre', 'titre'); G.cur = null; swapIn('titre');
   playMusic(fini ? 'titre_patron' : 'titre');
   const sousTitre = fini ? TEXTES.patron.sousTitre : T('Videur au Sanglier Borgne', 'Bouncer at the One-Eyed Boar');
   const nuit = saved && loadNight();
@@ -2222,10 +2412,12 @@ function screenTitle() {
   scr.innerHTML = `<div class="titre home ${fini ? 'patron' : ''}">
     <div class="snow" aria-hidden="true"></div>
     <div class="logo"><h1 class="stampT">Pas ce soir</h1><div class="tag">${sousTitre}</div></div>
+    ${fini && saved.patron ? bandeauEtoiles(saved) : ''}
     <div class="grow"></div>
     <div class="menu">
       <button class="btn primary big" id="${saved ? 'cont' : 'play'}"><span>${saved ? T('Continuer', 'Continue') : T('Jouer', 'Play')}</span><small>${esc(detail)}</small></button>
       ${fini ? `<button class="lnk" id="refin">${T('Revoir la fin', 'Watch the ending again')}</button>` : ''}
+      ${saved && nbEtoiles(saved) >= 5 ? `<button class="lnk" id="releg">${T('Revoir la visite de Gustave', 'Watch Gustave’s visit again')}</button>` : ''}
       ${saved ? `<button class="lnk" id="play">${T('Nouvelle partie', 'New game')}</button>` : ''}
       <button class="lnk" id="topts">${T('Options', 'Options')}</button>
     </div>
@@ -2240,9 +2432,12 @@ function screenTitle() {
     if (nuit) { resumeNight(nuit); return; }
     G.meta = saved; G.n = null; G.ui = {};
     if (saved.fini && !saved.patron) startPatron(saved);
+    if (nbEtoiles(saved) >= 5 && !saved.legendeVue) { screenLegende(() => startNight()); return; } // jeu fermé avant la scène
     if (canRachat(saved, saved.soiree - 1)) { G.meta.soiree--; screenPassation(); } else startNight();
   };
   const f = $('#refin'); if (f) f.onclick = () => screenFinale(0);
+  const l = $('#releg'); if (l) l.onclick = () => screenLegende(screenTitle);
+  const e = $('#etb'); if (e) e.onclick = () => montrerEtoiles(saved);
 }
 /* ----- Briefing ----- */
 function startNight(keepNight) {
@@ -2263,8 +2458,15 @@ function briefLines(n) {
   if (n.inspection) return TEXTES.briefing.inspection;
   return TEXTES.briefing.libre[n.soiree % TEXTES.briefing.libre.length];
 }
+/** Coin de la carte : bonus, histoire en deux soirées, ou quête jamais réussie (utile au patron pour ses étoiles). */
+function etiquetteQuete(q) {
+  if (q.bonus) return '<span class="bonus">Bonus</span>';
+  if (q.de) return `<span class="bonus suite">${T('La suite', 'Part 2')}</span>`;
+  if (q.suite && !faite(G.meta, q.suite)) return `<span class="bonus suite">${T('1re partie', 'Part 1')}</span>`;
+  return G.meta.fini && !faite(G.meta, q.id) ? `<span class="bonus neuf">${T('Nouveau', 'New')}</span>` : '';
+}
 function questCardHTML(q) {
-  return `<div class="note parch"><i class="pin"></i>${q.bonus ? '<span class="bonus">Bonus</span>' : ''}<h3>${esc(q.nom)}</h3>
+  return `<div class="note parch"><i class="pin"></i>${etiquetteQuete(q)}<h3>${esc(q.nom)}</h3>
     <div class="meta"><b>${thrLbl(q)}</b><span>${q.n === 1 ? T('seul', 'solo') : T(`équipe de ${q.n}`, `team of ${q.n}`)} · ${q.com} ${OR} · +${q.rep} ★</span></div>
     <p>${T(`«\u00a0${esc(q.ligne)}\u00a0»`, `“${esc(q.ligne)}”`)}</p></div>`;
 }
@@ -2277,7 +2479,7 @@ function screenBriefingPatron() {
   const prev = $('#brs') ? $('#brs').scrollTop : 0;
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Soirée', 'Night')} ${n.soiree}</h1><span class="sub">${sub}</span></div>
-    ${sbox(`<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2><p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>
+    ${sbox(`${bandeauEtoiles(m)}<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2><p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>
       <div class="regles">${CONSIGNE_ORDER.map(c => { const on = n.consignes.includes(c), r = risqueRegle(c);
         return `<button class="rg ${on ? 'on' : ''}" data-rg="${c}" aria-pressed="${on}"><img src="${consigneIcon(c)}" alt=""><b>${esc(CONSIGNES[c].court)}</b>
           <span class="rk">${on ? T('Interdit', 'Banned') : `${esc(r.incident)}, ${esc(r.freq)}${r.cache ? T(', caché', ', hidden') : ''}`}</span></button>`; }).join('')}</div>
@@ -2285,6 +2487,8 @@ function screenBriefingPatron() {
       <h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(questCardHTML).join('')}</div>`, 'brs')}
     <div class="foot"><button class="btn primary" id="open" ${ok ? '' : 'disabled'}>${ok ? T('Ouvrir la porte', 'Open the door') : k < min ? min - k > 1 ? T(`Encore ${min - k} règles`, `${min - k} more rules`) : T('Encore 1 règle', '1 more rule') : T('Trop de règles', 'Too many rules')}</button></div></div>`;
   $('#brs').scrollTop = prev; wireScroll();
+  $('#etb').onclick = () => montrerEtoiles(m);
+  if (!m.patron.vuEtoiles) { m.patron.vuEtoiles = true; montrerEtoiles(m, true); }
   $$('[data-rg]').forEach(b => b.onclick = () => {
     const c = b.dataset.rg, i = n.consignes.indexOf(c);
     if (i >= 0) n.consignes.splice(i, 1);
@@ -2727,6 +2931,9 @@ function screenBilan() {
     sounds.push([t + 1.4, r.ok ? 'reussite' : 'echec']);
     t += 2;
   }
+  if (b.suites.length) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${T('Demain au tableau', 'On the board tomorrow')}${T(' : ', ': ')}${b.suites.map(id => esc(QUESTS.find(q => q.id === id).nom)).join(', ')}</div>`); t += 0.35; }
+  if (b.cave) row(T('Cave voûtée', 'Vaulted cellar'), `+${b.cave} ${OR}`);
+  if (b.chambres) row(T('Chambres', 'Guest rooms'), `+${b.chambres} ${OR}`);
   if (b.vol) row(T('Vols', 'Thefts'), `−${b.vol} ${OR}`, 'ko-c');
   const doubler = b.tips > 0 && BOUTIQUE.possible(b.soiree);
   if (b.tips) row(b.frais ? T('Pourboires', 'Tips') : T('Pourboires, dans ta poche', 'Tips, in your pocket'), `+${b.tips} ${OR}`, 'ok-c');
@@ -2734,8 +2941,10 @@ function screenBilan() {
   if (b.frais) { row(T('Frais du soir', 'Running costs'), `−${b.frais.total} ${OR}`, 'ko-c'); blocks.push(`<div class="fdet fade-in" style="animation-delay:${(t - 0.2).toFixed(2)}s">${T(`loyer ${b.frais.loyer}, gages ${b.frais.gages}, taxe ${b.frais.taxe}`, `rent ${b.frais.loyer}, wages ${b.frais.gages}, tax ${b.frais.taxe}`)}</div>`); }
   if (b.barde) row(T('Un barde a chanté', 'A bard sang'), `+${b.barde} ★`);
   if (b.trophees) row(T('Les trophées impressionnent', 'The trophies impress'), `+${b.trophees} ★`);
+  if (b.scene) row(T('La scène des bardes', 'The bards’ stage'), `+${b.scene} ★`);
   for (const a of b.arcs) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${esc(a)}</div>`); sounds.push([t, 'reussite']); t += 0.6; }
   blocks.push(`<div class="row tot fade-in" style="animation-delay:${t.toFixed(2)}s"><span>${T('Bénéfice net', 'Net profit')}</span><i class="lead"></i><span class="v">${b.net} ${OR}</span></div>`); t += 0.35;
+  for (const k of b.etoiles) { blocks.push(`<div class="arc or fade-in" style="animation-delay:${t.toFixed(2)}s">${etoilesHTML(k)}<b>${T('Étoile gagnée', 'Star earned')}${T(' : ', ': ')}${esc(ETOILES[k - 1].nom)}</b>${esc(ETOILES[k - 1].gain)}</div>`); sounds.push([t, 'rachat']); t += 0.7; }
   if (b.humeur) {
     blocks.push(`<div class="fade-in" style="animation-delay:${t.toFixed(2)}s"><div class="row"><span>${T('Réputation', 'Reputation')}</span><i class="lead"></i><b class="v">${b.repAvant} → ${b.repApres} ★</b></div>
       <div class="row"><span>${T('Humeur du bourgmestre', 'Mayor’s mood')}</span><i class="lead"></i><b class="v ${b.humeur.apres < b.humeur.avant ? 'ko-c' : ''}">${b.humeur.avant} → ${b.humeur.apres}</b></div>
@@ -2759,6 +2968,7 @@ function screenBilan() {
   $('#bil').addEventListener('pointerdown', () => { $('#bil').classList.add('skip'); clearTimers(); setTimeout(() => wireScroll(), 50); }, { once: true });
   const brancher = () => {
     // la pub imposée se place juste après le bilan (pause naturelle admise par Google Play), jamais au début d'une soirée ni au rachat
+    if (b.etoiles.includes(5)) { $$('.foot button', scr).forEach(x => x.onclick = () => screenLegende(x.id === 'skip' ? nextNight : screenAtelier)); return; }
     $('#next').onclick = () => { if (b.rachat) screenPassation(); else BOUTIQUE.entreSoirees(b.soiree, screenAtelier); };
     const sk = $('#skip'); if (sk) sk.onclick = () => BOUTIQUE.entreSoirees(b.soiree, nextNight);
   };
@@ -2784,9 +2994,9 @@ function screenBilan() {
 function screenAtelier() {
   clearTimers(); musEntre();
   const m = G.meta;
-  const cats = ['Places', 'Boissons', 'Déco', 'Sécurité', 'Registre'];
-  const tab = G.ui.atTab || 'Places';
-  const CAT_EN = { Places: 'Seats', Boissons: 'Drinks', 'Déco': 'Decor', 'Sécurité': 'Security', Registre: 'Register' };
+  const cats = [...(m.fini ? ['Travaux'] : []), 'Places', 'Boissons', 'Déco', 'Sécurité', 'Registre'];
+  const tab = G.ui.atTab || cats[0];
+  const CAT_EN = { Travaux: 'Works', Places: 'Seats', Boissons: 'Drinks', 'Déco': 'Decor', 'Sécurité': 'Security', Registre: 'Register' };
   setBg('bg_atelier', 'haut'); swapIn('atelier');
   const item = u => {
     const own = m.owned.includes(u.id);
@@ -2797,7 +3007,7 @@ function screenAtelier() {
   };
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${T('Atelier', 'Workshop')}</h1><span class="sub">${ICON.coin}${m.caisse} ${T('or en caisse', 'gold in the till')}</span></div>
-    <div class="seg" role="tablist">${cats.map(c => `<button role="tab" class="${c === tab ? 'on' : ''}" data-cat="${c}">${EN ? tr(CAT_EN[c]) : c}${c !== 'Registre' && achatsPossibles(m, c) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="seg ${cats.length > 5 ? 'six' : ''}" role="tablist">${cats.map(c => `<button role="tab" class="${c === tab ? 'on' : ''}" data-cat="${c}">${EN ? tr(CAT_EN[c]) : c}${c !== 'Registre' && achatsPossibles(m, c) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
     ${sbox(tab === 'Registre' ? registreHTML(m) : `<div class="ups">${UPGRADES.filter(u => u.cat === tab).map(item).join('')}</div>`, 'atl')}
     ${m.fini ? '' : epargneHTML(m)}
     <div class="foot"><button class="btn primary" id="next">${T('Soirée suivante', 'Next night')}</button></div></div>`;
@@ -2805,7 +3015,9 @@ function screenAtelier() {
   $$('[data-cat]').forEach(bt => bt.onclick = () => { G.ui.atTab = bt.dataset.cat; screenAtelier(); });
   $$('[data-buy]').forEach(bt => bt.onclick = () => {
     const r = buyUpgrade(m, bt.dataset.buy);
-    if (r.ok) { sfx('achat'); saveNext(); const u = UPGRADES.find(x => x.id === bt.dataset.buy); screenAtelier(); banner(`${u.nom}${T(' : ', ': ')}${u.effet}.`); }
+    if (r.ok) { sfx('achat'); saveNext(); const u = UPGRADES.find(x => x.id === bt.dataset.buy), w = nbTravaux(m);
+      if (u.patron && (w === 2 || w === TRAVAUX.length)) { screenRecit('agrandie', [TEXTES.agrandie[w === 2 ? 0 : 1]], () => im(salleBg()), screenAtelier); return; } // la salle a changé : on la montre en entier
+      screenAtelier(); banner(`${u.nom}${T(' : ', ': ')}${u.effet}.`); }
     else banner(r.why);
   });
   $('#next').onclick = nextNight;
@@ -2866,17 +3078,25 @@ function screenPassation(step = 0) {
     later(() => { o.remove(); screenFinale(0); }, 2400);
   };
 }
-function screenFinale(i) {
+const screenFinale = i => screenRecit('fin', TEXTES.fin, k => IMG.fin[k], screenCredits, i);
+/** Cinquième étoile : Gustave revient en client. */
+function screenLegende(suite) {
+  screenRecit('legende', TEXTES.legende, () => IMG.legende, () => {
+    if (G.meta && nbEtoiles(G.meta) >= 5 && !G.meta.legendeVue) { G.meta.legendeVue = true; if (G.n) saveNext(); else save(); }
+    suite();
+  });
+}
+/** Images plein écran et légendes, à toucher pour avancer. */
+function screenRecit(nom, textes, image, suite, i = 0) {
   clearTimers(); playMusic('fin');
-  if (i >= TEXTES.fin.length) { screenCredits(); return; }
-  setBg(null); swapIn('fin' + i);
-  const prov = [IMG.gustave, IMG.bg, IMG.bg];
+  if (i >= textes.length) { suite(); return; }
+  setBg(null); swapIn(nom + i);
   scr.innerHTML = `<div class="finale" id="fin">
-    <div class="art"><img src="${IMG.fin[i] || prov[i]}" alt=""></div>
-    <div class="low"><p class="cap">${esc(TEXTES.fin[i])}</p>
-    <div class="dots">${TEXTES.fin.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="art"><img src="${image(i)}" alt=""></div>
+    <div class="low"><p class="cap">${esc(textes[i])}</p>
+    <div class="dots">${textes.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
     <span class="tap">${T('Touche pour continuer', 'Tap to continue')}</span></div></div>`;
-  $('#fin').onclick = () => screenFinale(i + 1);
+  $('#fin').onclick = () => screenRecit(nom, textes, image, suite, i + 1);
 }
 function screenCredits() {
   clearTimers(); setBg('bg_titre', 'renvoi'); swapIn('credits');
@@ -3113,6 +3333,28 @@ function runTests() {
   t('Vétéran : la déco achetée depuis s’ajoute', vc2.base.FOR === 12);
   mv.veterans[0].exploits = P.veteran.cap; const r9 = clone(vc); r9.base.FOR = 14; recordVeteran(mv, r9, 0);
   t('Vétéran : exploits comptés au registre', mv.veterans[0].exploits === P.veteran.cap + 1);
+  // Contrats débloqués, histoires en deux soirées, étoiles et grands travaux
+  const me = newMeta(70); me.soiree = 12; me.rep = 80; me.best = 80; me.rep = 5;
+  t('Un contrat débloqué le reste quand la réputation redescend', debloquees(me).some(q => q.id === 'Q12') && !debloquees(me).some(q => q.de));
+  const res1 = id => [{ q: QUESTS.find(q => q.id === id), ok: true, parti: true }];
+  t('Première partie réussie : la suite arrive demain', noterQuetes(me, res1('Q19')).join() === 'Q20' && faite(me, 'Q19'));
+  const tab = drawQuests(makeRng(71), me, 12);
+  t('La suite est au tableau, sans sa première partie', tab.length === 4 && tab[0].id === 'Q20' && !tab.some(q => q.id === 'Q19'));
+  noterQuetes(me, [{ q: tab[0], parti: false }]); t('Une suite sans équipe attend', me.suites.length === 1);
+  noterQuetes(me, [{ q: tab[0], parti: true, ok: false }]); t('Une suite ratée quitte le tableau, la première partie peut revenir', !me.suites.length && !finie(me, tab[0]) && !finie(me, QUESTS.find(q => q.id === 'Q19')));
+  let premiers = true; for (let i = 0; i < 60; i++) { const d = drawQuests(makeRng(500 + i), me, 12); if (new Set(d.map(q => q.id)).size !== 4 || d.some(q => q.de)) premiers = false; }
+  t('Tableau : quatre contrats différents, jamais une suite sans son début', premiers);
+  const mt = newMeta(72); mt.caisse = 9999; t('Grands travaux fermés avant le rachat', !buyUpgrade(mt, 'cave').ok && !achatsPossibles(mt, 'Travaux'));
+  mt.fini = true; startPatron(mt); mt.soiree = 30; TRAVAUX.forEach(id => buyUpgrade(mt, id));
+  t('Grands travaux : 4 800 or', mt.caisse === 9999 - 4800 && nbTravaux(mt) === 4);
+  const nt = newNight(mt, makeRng(73)); t('Écurie : commissions +25 %, tableau d’origine intact', nt.quests.every(q => q.com === Math.round(QUESTS.find(x => x.id === q.id).com * 1.25)));
+  nt.consignes = ['C1', 'C2', 'C3']; const buveur = mk({ nom: 'Kessa', arch: 'guerrier' }); buveur.verres = 2; nt.salle.push(buveur); nt.recettes = 10;
+  const repT = mt.rep, bt = computeBilan(makeRng(74), nt, mt);
+  t('Cave, chambres et scène comptées au bilan', bt.cave === 2 && bt.chambres === 15 && bt.scene === 2 && bt.net === 10 + 2 + 15 - bt.frais.total && mt.rep === repT + 2);
+  t('Soirée sans incident : soirée calme', mt.patron.calmes === 1);
+  mt.patron.reussies = 10; const or0 = mt.caisse; t('Première étoile : 100 or', gagnerEtoiles(mt).join() === '1' && mt.caisse === or0 + 100);
+  mt.patron.calmes = 12; mt.best = 100; mt.faites = QUESTS.map(q => q.id); t('Les étoiles se gagnent dans l’ordre, jusqu’à cinq', gagnerEtoiles(mt).join() === '2,3,4,5' && !gagnerEtoiles(mt).length);
+  t('Ancienne sauvegarde : meilleure réputation relue', completer({ rep: 30, history: [{ rep: 76 }, { rep: 40 }] }).best === 76);
   let seen = 0; const mq = newMeta(54); mq.soiree = 4; mq.veterans = [clone(mv.veterans[0])];
   for (let i = 0; i < 200; i++) { const nq = newNight(mq, makeRng(100 + i)); if (genQueue(makeRng(300 + i), mq, nq).some(c => c.vetKey === mq.veterans[0].key)) seen++; }
   t(`Vétéran : revient environ un soir sur trois (${Math.round(seen / 2)} %)`, seen > 40 && seen < 85);
@@ -3211,7 +3453,7 @@ function afficherMaj() {
 }
 
 /* ------------------------------ DÉMARRAGE ----------------------------- */
-window.PCS = { startPatron, patronFile, fraisDuSoir, STORY, STORY_END, knownRules, chapterBefore, makeVeteran, recordVeteran, availableDrinks, nightPlan, chooseConsigne, chooseBonus, canRachat, buyUpgrade, sayLine, serieTip, startService, UPGRADES, P, DRINKS, QUESTS, makeRng, newMeta, newNight, genQueue, decide, serve, assign, registerAction, closeIncidents, computeBilan, chance, eligible, stat, teamOf, questOf, visibleFaults, mercsInSalle, canServe, G };
+window.PCS = { drawQuests, noterQuetes, gagnerEtoiles, nbEtoiles, nbTravaux, completer, startPatron, patronFile, fraisDuSoir, STORY, STORY_END, knownRules, chapterBefore, makeVeteran, recordVeteran, availableDrinks, nightPlan, chooseConsigne, chooseBonus, canRachat, buyUpgrade, sayLine, serieTip, startService, UPGRADES, P, DRINKS, QUESTS, makeRng, newMeta, newNight, genQueue, decide, serve, assign, registerAction, closeIncidents, computeBilan, chance, eligible, stat, teamOf, questOf, visibleFaults, mercsInSalle, canServe, G };
 if (params.has('test') && !ONLINE) runTests();
 else { if (DEBUG) setupDebug(); studioSplash(); screenTitle(); verifierMaj(); BOUTIQUE.lancer(); const s = load(); if (s) BOUTIQUE.preparer(s.soiree); }
 
@@ -3231,7 +3473,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p19d8826bb7';
+const BUILD_ID = 'p7a524e499b';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {

@@ -22,6 +22,7 @@ KAUF DIE SCHENKE
 • Leg Abend für Abend Gold zurück, bis du mit Gustave reden kannst.
 • Vergrößere die Stube, biete neue Getränke an, dazu Kamin, Trophäen und ein Eisenriegel.
 • Bist du erst Wirt, stellst du die Regeln auf, und der Bürgermeister behält dich im Auge.
+• Verdiene fünf Sterne, errichte vier große Bauten und mach den Keiler zur Legende.
 
 STAMMGÄSTE
 • Achtundvierzig Gäste mit eigenen Sprüchen, Talenten und schlechten Angewohnheiten.
@@ -36,7 +37,7 @@ IN DEINEM TEMPO
 
 „Pas ce soir“ heißt auf Französisch „heute Abend nicht“. Ein Spiel von Keismey Studio, einem unabhängigen Ein-Personen-Studio.
 
-## Notes de version (1.1.0)
+## Notes de version (1.2.0)
 Erste Version bei Google Play!
 • Entscheide, wer in den Einäugigen Keiler darf
 • Schenk aus und schick Gruppen auf Aufträge
