@@ -8,7 +8,7 @@ const RE_PAGE = /const BUILD_ID = '[^']*'/, RE_SW = /const V = 'pcs-[^']*'/;
 const page = fs.readFileSync(f('index.html'), 'utf8'), sw = fs.readFileSync(f('sw.js'), 'utf8');
 if (!RE_PAGE.test(page) || !RE_SW.test(sw)) throw new Error('BUILD_ID ou nom du cache introuvable');
 const h = crypto.createHash('sha256').update(page.replace(RE_PAGE, '')).update(sw.replace(RE_SW, ''));
-for (const n of ['boutique.js', 'ks-back.js', 'ks-studio.js', 'fonts/fonts.css']) h.update(fs.readFileSync(f(n)));
+for (const n of ['boutique.js', 'mesure.js', 'ks-back.js', 'ks-studio.js', 'fonts/fonts.css']) h.update(fs.readFileSync(f(n)));
 for (const d of ['img', 'audio', 'lang']) for (const n of fs.readdirSync(f(d)).sort()) if (fs.statSync(f(d + '/' + n)).isFile()) h.update(n).update(fs.readFileSync(f(d + '/' + n)));
 const id = 'p' + h.digest('hex').slice(0, 10);
 fs.writeFileSync(f('index.html'), page.replace(RE_PAGE, `const BUILD_ID = '${id}'`));

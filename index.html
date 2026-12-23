@@ -47,7 +47,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Zoom à deux doigts permis (lecture sur petit écran) ; pas de défilement ni de zoom au double toucher. Repli sur none si pinch-zoom inconnu. */
 html,body{margin:0;height:100%;background:#0b0705;overflow:hidden;font-family:var(--body);color:var(--txt);touch-action:none;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#app{position:fixed;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;overflow:hidden;transform-origin:center center;
+#app{position:fixed;left:50%;top:50%;width:390px;height:var(--h,844px);margin:calc(var(--h,844px) / -2) 0 0 -195px;overflow:hidden;transform-origin:center center;
   background:var(--grain), var(--planches), linear-gradient(180deg,#2e1d12 0%,#1d120b 100%)}
 /* Écran large ou PC : le décor de l'écran en cours, flou et assombri, remplit les côtés */
 /* 1) au loin : le décor flou ; 2) contre le jeu : la suite exacte du décor, à la même échelle, qui se fond dans le flou */
@@ -65,21 +65,21 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--laiton);ou
 img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .ico{width:20px;height:20px;flex:none;display:block}
 .muted{color:var(--txt2)}
-.small{font-size:13px}
+.small{font-size:14px}
 .num{font-variant-numeric:tabular-nums}
 
 /* Boutons : laiton, cire, bois */
-.btn{min-height:46px;border-radius:10px;padding:0 18px;font-family:var(--display);font-size:21px;line-height:1;letter-spacing:.01em;
+.btn{min-height:54px;border-radius:10px;padding:0 18px;font-family:var(--display);font-size:21px;line-height:1;letter-spacing:.01em;
   color:var(--parchemin);border:1px solid var(--laiton3);background:linear-gradient(180deg,#46301f,#2b1b12);
   box-shadow:inset 0 1px 0 rgba(255,220,150,.18),0 3px 0 #0e0805;transition:transform .08s, box-shadow .08s}
 .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,220,150,.18),0 1px 0 #0e0805}
 .btn.primary{color:#2b1b12;border-color:#8a5a1a;background:linear-gradient(180deg,#f2c56a 0%,#dc9a38 55%,#c4842b 100%);text-shadow:0 1px 0 rgba(255,240,200,.55)}
 .btn.danger{border-color:#4f1511;background:linear-gradient(180deg,#b94a3f,#8a2820)}
 .btn:disabled{opacity:.42;filter:saturate(.3)}
-.btn.small{min-height:40px;font-size:18px;padding:0 12px}
+.btn.small{min-height:50px;font-size:18px;padding:0 12px}
 
 /* Bandeau : planche cerclée de laiton */
-.hud{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 4px 0 12px;
+.hud{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 4px 0 12px;
   background:var(--grain), linear-gradient(180deg,#3d281a,#26170e);border-bottom:2px solid var(--laiton3);box-shadow:0 2px 0 rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,210,140,.12);position:relative;z-index:2}
 .hud .val .ico{width:24px;height:24px}
 .hud .val{display:flex;align-items:center;gap:5px;font-family:var(--display);font-size:20px;color:var(--parchemin);font-variant-numeric:tabular-nums}
@@ -87,12 +87,12 @@ img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .gmini{width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid var(--laiton2);flex:none}
 .gmini img{width:100%;height:100%;object-fit:cover}
 .cbar{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.conf .lab{font-size:13px;color:var(--txt2);font-style:italic;line-height:1}
+.conf .lab{font-size:14px;color:var(--txt2);font-style:italic;line-height:1}
 .bar{height:10px;border-radius:6px;background:#160d08;border:1px solid var(--laiton3);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
 .bar>i{display:block;height:100%;background:linear-gradient(180deg,#f0be62,#c88a2e);transition:width .3s}
 .bar.low>i{background:linear-gradient(180deg,#c9554a,#8a2820)}
-.mute{width:44px;height:44px;border:none;background:none;color:var(--txt2);display:flex;align-items:center;justify-content:center}
-.mute .ico{width:22px;height:22px}
+.mute{width:52px;height:52px;border:none;background:none;color:var(--txt2);display:flex;align-items:center;justify-content:center}
+.mute .ico{width:26px;height:26px}
 .pulse{animation:pulse .6s}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .blink{animation:blink .5s infinite alternate}
@@ -104,7 +104,7 @@ img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px 12px;gap:12px}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .head h1,h1.t{margin:0;font-family:var(--display);font-weight:400;font-size:32px;line-height:1;color:var(--parchemin);text-shadow:0 2px 0 rgba(0,0,0,.5)}
-.head .sub{font-style:italic;color:var(--laiton);font-size:15px;display:flex;align-items:center;gap:5px}
+.head .sub{font-style:italic;color:var(--laiton);font-size:16px;display:flex;align-items:center;gap:5px}
 h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;color:var(--laiton)}
 .foot{flex:none;display:flex;gap:10px}
 .foot .btn{flex:1}
@@ -124,15 +124,17 @@ h2{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:20px;co
 /* Parchemin */
 .parch{color:var(--encre);background:var(--grain), radial-gradient(ellipse at 50% 35%,#f8ecd2 0%,#eedcb5 65%,#dfc694 100%);border:1px solid #b99659;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 22px rgba(120,80,30,.18)}
 
+.parch h2{color:var(--rouge2)}
+
 /* Puces */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;line-height:1;padding:5px 9px;border-radius:12px;white-space:nowrap;border:1px solid var(--laiton3);background:rgba(0,0,0,.25);color:var(--parchemin)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:15px;line-height:1;padding:5px 9px;border-radius:12px;white-space:nowrap;border:1px solid var(--laiton3);background:rgba(0,0,0,.25);color:var(--parchemin)}
 .chip img.ci,.pills img.ci{width:16px;height:16px}
 .chip.bad,.wax{background:radial-gradient(circle at 35% 30%,#c24b40,#8e2820 70%);border-color:#4f1511;color:#fbe9d0;box-shadow:inset 0 1px 0 rgba(255,200,180,.25)}
-.pub{display:inline-block;background:#2a1a10;color:#ffd58a;font:700 11px/1 var(--texte,serif);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px;vertical-align:2px}
-.dbl{text-align:center;margin:4px 0 8px}.sursis{font-size:14px;font-style:italic;color:var(--txt2);margin-top:6px;max-width:300px}
+.pub{display:inline-block;background:#2a1a10;color:#ffd58a;font:700 14px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px;vertical-align:2px}
+.dbl{text-align:center;margin:4px 0 8px}.sursis{font-size:15px;font-style:italic;color:var(--txt2);margin-top:6px;max-width:300px}
 .pack ul{margin:10px 0;padding-left:20px;line-height:1.35}.pack li{margin:5px 0}.pack p,.pack .etat{text-align:center;font-style:italic;margin:6px 0;color:var(--encre2)}.pack .btn{width:100%;margin-top:8px}.pvue{height:120px;border-radius:8px;margin-top:8px;background-size:cover;background-position:50% 12%;border:2px solid #7a5420}
-select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 14px;text-align:center}select.btn option{background:#fff;color:#222;font-family:sans-serif}
+select.btn{appearance:none;-webkit-appearance:none;min-height:50px;padding:6px 14px;text-align:center}select.btn option{background:#fff;color:#222;font-family:sans-serif}
 .chip.good{background:var(--sauge2);border-color:#2a3f20;color:#eaf1dc}
 .chip.amb{background:linear-gradient(180deg,#f0c062,#cf8f32);border-color:#8a5a1a;color:#2b1b12}
 .parch .chip:not(.bad):not(.good):not(.amb){border-color:#9c7c4a;background:rgba(120,80,30,.08);color:var(--encre)}
@@ -146,26 +148,27 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .bubble{position:relative;color:var(--encre);background:var(--grain),linear-gradient(180deg,#f8ecd2,#ead6ad);border:1px solid #b99659;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.38;min-height:60px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .gustave .bubble{flex:1}
 .gustave .bubble::before{content:'';position:absolute;left:-8px;top:20px;width:14px;height:14px;background:#f5e7c9;border-left:1px solid #b99659;border-bottom:1px solid #b99659;transform:rotate(45deg)}
-.bubble .tap{display:block;margin-top:6px;font-size:14px;font-style:italic;color:var(--encre2)}
+.bubble .tap{display:block;margin-top:6px;font-size:15px;font-style:italic;color:var(--encre2)}
 .notes{display:flex;flex-direction:column;gap:10px;padding:4px 2px}
 .note{position:relative;border-radius:4px;padding:12px 14px 10px}
 .note:nth-child(odd){transform:rotate(-.6deg)} .note:nth-child(even){transform:rotate(.5deg)}
 .note .pin{position:absolute;top:-5px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d48a,#9a6a22);box-shadow:0 2px 2px rgba(0,0,0,.5)}
 .note h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;color:var(--encre)}
-.note .meta{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:15px;color:var(--encre2)}
+.note .meta{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:16px;color:var(--encre2)}
 .note .meta b{color:var(--encre);display:inline-flex;align-items:center;gap:3px}
 .note .meta img{width:16px;height:16px}
-.note p{margin:6px 0 0;font-size:15px;font-style:italic;color:var(--encre2);line-height:1.35}
+.note.pli{padding:10px 14px 9px;cursor:pointer} .note.pli:not(.ouvert) p{display:none}
+.note p{margin:6px 0 0;font-size:16px;font-style:italic;color:var(--encre2);line-height:1.35}
 
 /* Porte */
 .porte{padding:8px 12px 8px;gap:6px;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(224,160,64,.16),rgba(224,160,64,0) 70%),
   linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 34px,rgba(0,0,0,0) calc(100% - 34px),rgba(0,0,0,.55) 100%)}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pills .tagq{display:inline-flex;align-items:center;gap:3px;font-size:14.5px;font-weight:700;padding:4px 8px;border-radius:4px;color:var(--encre);background:linear-gradient(180deg,#f6e8cb,#e2cb9b);border:1px solid #b99659}
-.qinfo{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt2)}
+.pills .tagq{display:inline-flex;align-items:center;gap:3px;font-size:15px;font-weight:700;padding:4px 8px;border-radius:4px;color:var(--encre);background:linear-gradient(180deg,#f6e8cb,#e2cb9b);border:1px solid #b99659}
+.qinfo{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--txt2)}
 .qinfo .file{font-family:var(--display);font-size:18px;color:var(--parchemin)}
 .qinfo .bar{flex:1}
-.qinfo .lab{font-style:italic;font-size:14px}
+.qinfo .lab{font-style:italic;font-size:15px}
 .streak{font-family:var(--display);font-size:18px;color:var(--laiton);text-shadow:0 0 8px rgba(224,160,64,.5)}
 .cardzone{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
 .card{position:absolute;width:304px;height:446px;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:9px;touch-action:none;will-change:transform;
@@ -175,8 +178,8 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .card.back{transition:transform .2s ease-out}
 .card .portrait{width:172px;height:172px;font-size:76px;border:3px solid #2b1b12;outline:1px solid var(--laiton2);outline-offset:2px;border-radius:8px;color:var(--parchemin);margin-top:4px}
 .card .name{font-family:var(--display);font-size:32px;line-height:1;margin-top:6px;text-align:center}
-.card .arch{font-size:15px;font-style:italic;color:var(--encre2);margin-top:-4px}
-.card .none{font-size:14.5px;font-style:italic;color:var(--encre2)}
+.card .arch{font-size:16px;font-style:italic;color:var(--encre2);margin-top:-4px}
+.card .none{font-size:15px;font-style:italic;color:var(--encre2)}
 .card .line{font-size:16px;font-style:italic;line-height:1.3;text-align:center;color:var(--encre);margin-top:auto;padding:0 6px}
 .card .line::before{content:'«\00a0'} .card .line::after{content:'\00a0»'}
 :lang(en) .card .line::before,:lang(pt) .card .line::before{content:'“'} :lang(en) .card .line::after,:lang(pt) .card .line::after{content:'”'}
@@ -199,7 +202,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .act svg{width:30px;height:30px}
 .act.no{background:radial-gradient(circle at 35% 30%,#c24b40,#8e2820 70%);color:#fbe9d0;border:2px solid #4f1511}
 .act.yes{background:radial-gradient(circle at 35% 30%,#8fae76,#4f6b3d 70%);color:#f2f6e6;border:2px solid #2a3f20}
-.act.fou{width:56px;height:56px;flex-direction:column;gap:0;background:radial-gradient(circle at 35% 30%,#5a3d27,#2a1a10 75%);border:2px solid var(--laiton2);color:var(--txt2);font-size:13px;line-height:1}
+.act.fou{width:56px;height:56px;flex-direction:column;gap:0;background:radial-gradient(circle at 35% 30%,#5a3d27,#2a1a10 75%);border:2px solid var(--laiton2);color:var(--txt2);font-size:14px;line-height:1}
 .act.fou img{width:28px;height:28px}
 .act[disabled]{opacity:.32;pointer-events:none}
 .edge{position:absolute;top:50%;font-family:var(--display);font-size:22px;letter-spacing:.02em;opacity:.2;pointer-events:none;transition:opacity .1s;white-space:nowrap}
@@ -214,79 +217,84 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .cstats .s b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1;color:var(--encre)}
 .cstats .s.need{background:linear-gradient(180deg,#f3d18a,#dcae55);border-color:#8a5a1a}
 .rules .lbl{font-family:var(--display);font-size:17px;color:var(--txt2)}
-.rules .wax{font-size:14px;padding:4px 8px 4px 6px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;border:1px solid #4f1511}
-.hint{font-size:13px;font-style:italic;color:var(--txt3);text-align:center}
+.rules .wax{font-size:15px;padding:4px 8px 4px 6px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;border:1px solid #4f1511}
+.hint{font-size:14px;font-style:italic;color:var(--txt3);text-align:center}
 .card.enter{animation:cardin .3s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes cardin{from{transform:translateX(140px) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
 .shake{animation:shake .18s}
 @keyframes shake{0%,100%{transform:none}25%{transform:translate(-4px,2px)}75%{transform:translate(4px,-2px)}}
 
 /* Salle */
-.shead{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;color:var(--txt2)}
+.shead{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;color:var(--txt2)}
 .shead b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--parchemin)}
 .shead .warn{font-style:italic;color:#e7a08f}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:2px 12px 0;height:388px;align-content:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 12px 0;flex:1;min-height:0;grid-auto-rows:minmax(74px,98px);align-content:start}
 .grid.dense{gap:6px 10px}
-.grid.dense .tile{height:86px;padding-top:7px}
-.tile{position:relative;height:92px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:8px 6px 6px;touch-action:none;
+.grid.dense .tile{padding-top:5px;padding-bottom:4px}
+.tile{position:relative;min-height:0;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:7px 5px 5px;touch-action:none;
   background:linear-gradient(180deg,rgba(58,38,24,.9),rgba(34,21,13,.92));border:1px solid rgba(224,160,64,.35);box-shadow:0 4px 10px rgba(0,0,0,.45)}
 .tile .top{position:relative;display:flex;gap:6px;align-items:center;min-width:0}
 .tile .portrait{width:36px;height:36px;font-size:18px;border-width:2px;border-radius:7px}
 .tile .id{min-width:0;display:flex;flex-direction:column;gap:4px}
-.tile .nm{font-size:13.5px;font-weight:700;line-height:1;color:var(--parchemin);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .inf{font-size:12.5px;letter-spacing:-.01em;color:var(--txt2);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tile .etat{position:absolute;left:0;top:27px;width:36px;text-align:center;font-size:11px;font-weight:700;line-height:1.2;border-radius:0 0 6px 6px;background:#8e2820;color:#fbe9d0}
+.tile .nm{font-size:14.5px;font-weight:700;line-height:1;color:var(--parchemin);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .inf{font-size:14px;letter-spacing:-.01em;color:var(--txt2);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .etat{position:absolute;left:13px;top:19px;width:23px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#a3322b;border:2px solid #f6d9c0}
+.tile .etat img{width:16px;height:16px}
+.po{width:15px;height:15px;object-fit:contain;vertical-align:-2px}
+.tile .inf{display:flex;align-items:center;gap:5px} .tile .inf .po{margin-left:-3px}
 .tile .sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-.tile .s{display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:4px;padding:2px 0 1px;background:rgba(0,0,0,.3);line-height:1;transition:background .15s}
-.tile .s i{font-style:normal;font-size:10.5px;letter-spacing:-.03em;color:var(--txt2)}
-.tile .s b{font-family:var(--display);font-weight:400;font-size:16px;color:var(--parchemin);font-variant-numeric:tabular-nums}
+.tile .s{display:flex;align-items:center;justify-content:center;gap:1px;border-radius:5px;padding:3px 0;background:rgba(0,0,0,.3);line-height:1;transition:background .15s}
+.tile .s img{width:14px;height:14px;margin-left:-1px}
+.tile .s b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:-.04em;color:var(--parchemin);font-variant-numeric:tabular-nums}
 .tile .s.up b{color:#a7e19a}
 .grid.need-FOR .s-FOR,.grid.need-AGI .s-AGI,.grid.need-ESP .s-ESP,.grid.need-END .s-END{box-shadow:inset 0 0 0 1px var(--laiton)}
-.grid.need-FOR .s-FOR i,.grid.need-AGI .s-AGI i,.grid.need-ESP .s-ESP i,.grid.need-END .s-END i{color:var(--laiton)}
 .grid.hl-FOR .s-FOR,.grid.hl-AGI .s-AGI,.grid.hl-ESP .s-ESP,.grid.hl-END .s-END{background:linear-gradient(180deg,#f3c76b,#d39436)}
 .grid.hl-FOR .s-FOR *,.grid.hl-AGI .s-AGI *,.grid.hl-ESP .s-ESP *,.grid.hl-END .s-END *{color:#2b1b12}
-.tile .tag{position:absolute;top:-8px;right:6px;font-size:12px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:1.15}
+.tile .tag{position:absolute;top:-8px;right:6px;font-size:14px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:1.15}
 .tile .tag.q{background:linear-gradient(180deg,#f0c062,#cf8f32);color:#2b1b12;border:1px solid #8a5a1a}
-.tile .want{position:absolute;top:-9px;left:-4px;z-index:1;font-size:13px;font-weight:700;padding:2px 7px;border-radius:10px;color:var(--encre);background:#f6e8cb;border:1px solid #b99659;transform:rotate(-5deg);box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.tile .want::after{content:'';position:absolute;left:10px;bottom:-5px;width:7px;height:7px;background:#f6e8cb;border-right:1px solid #b99659;border-bottom:1px solid #b99659;transform:rotate(45deg)}
-.tile.empty{background:rgba(20,12,8,.35);border:1px dashed rgba(224,160,64,.35);box-shadow:none;color:var(--txt3);font-style:italic;font-size:13px}
+.tile .want{position:absolute;top:-10px;left:-9px;z-index:1;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f6e8cb;border:2px solid #c78a34;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.tile .want img{width:28px;height:28px;object-fit:contain}
+.tile .nm.long{font-size:13px;letter-spacing:-.035em}
+.tile.empty{background:rgba(20,12,8,.35);border:1px dashed rgba(224,160,64,.35);box-shadow:none;color:var(--txt3);font-style:italic;font-size:14px}
 .tile.over{border:2px solid var(--laiton);transform:scale(1.07);box-shadow:0 0 16px rgba(224,160,64,.55)}
 .tile.no{opacity:.35}
 .tile.onq{opacity:.62}
 .tile.bump{animation:pulse .45s}
-.tabs{height:46px;flex:none;display:flex;background:var(--grain),linear-gradient(180deg,#3a2618,#22150d);border-top:2px solid var(--laiton3)}
+.tabs{height:52px;flex:none;display:flex;background:var(--grain),linear-gradient(180deg,#3a2618,#22150d);border-top:2px solid var(--laiton3)}
 .tabs button{flex:1;border:none;background:none;font-family:var(--display);font-size:21px;color:var(--txt3)}
 .tabs button.on{color:var(--parchemin);box-shadow:inset 0 -3px 0 var(--laiton);background:rgba(224,160,64,.08)}
-.panel{height:268px;flex:none;padding:12px}
+.panel{height:248px;flex:none;padding:10px 12px}
 .drinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:100%}
-.drink .alc-tag{position:absolute;top:4px;right:4px;font-size:11px;font-style:normal;font-weight:700;line-height:1;padding:2px 4px;border-radius:5px;color:#2b1b12;background:#d9a14a;opacity:.9}
+.drink .alc-tag{position:absolute;top:3px;right:3px;z-index:1;font-size:13px;font-style:normal;font-weight:700;line-height:1;padding:2px 4px;border-radius:5px;color:#2b1b12;background:#d9a14a;opacity:.9}
 .drink{position:relative;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;touch-action:none;text-align:center;background:rgba(18,10,6,.5);border:1px solid rgba(224,160,64,.25)}
-.drink .ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--parchemin);
+.drink .ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--parchemin);
   background:radial-gradient(circle at 40% 35%,#5a3d27,#2a1a10 75%);border:2px solid var(--laiton2);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.25)}
 .drink .ic.alc{border-color:#d48a3a}
 .drink .ic.img{background:none;border:none;box-shadow:none}
-.drink .ic img{width:58px;height:58px;object-fit:contain}
-.drink b{font-size:14.5px;color:var(--parchemin)}
-.drink span{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;color:var(--txt2);font-variant-numeric:tabular-nums}
+.drink .ic img{width:54px;height:54px;object-fit:contain}
+.drink b{font-size:15px;color:var(--parchemin)}
+.drink span{font-size:14px;letter-spacing:-.01em;white-space:nowrap;color:var(--txt2);font-variant-numeric:tabular-nums}
 .drink.off{opacity:.42}
-.drink.off span{font-size:11.5px}
+.drink.off span{font-size:13px}
 .drink.off .ic{background:#1d120b;border-color:#5a4026;color:var(--txt3)}
 .drink.broken{opacity:.35}
 .drink.broken b{text-decoration:line-through}
-.quests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:9px;height:100%}
-.quest{position:relative;border-radius:4px;padding:7px 10px 6px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.quests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:100%}
+.quest{position:relative;border-radius:4px;padding:6px 9px 5px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .quest>*{flex-shrink:0}
-.quest h5{margin:0;font-family:var(--display);font-weight:400;font-size:15.5px;line-height:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.quest .th{font-size:13px;color:var(--encre2);display:flex;column-gap:6px;align-items:baseline;flex-wrap:wrap;line-height:1.12}
-.quest .sum{font-size:13px;font-weight:700}
+.quest h5{margin:0;font-family:var(--display);font-weight:400;font-size:16px;line-height:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.quest .th{font-size:14px;color:var(--encre2);display:flex;column-gap:6px;align-items:center;flex-wrap:wrap;line-height:1.12}
+.quest .sum{display:inline-flex;gap:8px;font-size:16px;font-weight:700} .quest .sum span{display:inline-flex;align-items:center;gap:2px}
+.quest .sum img,.drink span img{width:17px;height:17px}
+.drink span{display:inline-flex;align-items:center;gap:2px}
 .quest .sum .ko{color:var(--rouge)} .quest .sum .ok{color:var(--sauge2)}
 .quest .slots{display:flex;gap:5px;margin-top:auto;align-items:center}
-.slot{width:34px;height:34px;border-radius:6px;border:2px dashed #a8885a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#a8885a;overflow:hidden;background:rgba(120,80,30,.08)}
-.slot.full{border:2px solid var(--sauge2);background:#3a2718;color:var(--parchemin);font-size:11px}
+.slot{width:38px;height:38px;border-radius:6px;border:2px dashed #a8885a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#a8885a;overflow:hidden;background:rgba(120,80,30,.08)}
+.slot.full{border:2px solid var(--sauge2);background:#3a2718;color:var(--parchemin);font-size:14px}
 .slot.full img{width:100%;height:100%;object-fit:cover}
 .quest .ch{font-family:var(--display);font-size:22px;line-height:1;margin-left:auto}
 .quest.over{box-shadow:0 0 0 3px var(--laiton),0 6px 14px rgba(0,0,0,.45)}
-.salle .foot{padding:0 12px 6px}
+.salle .foot{padding:0 12px 8px}
 
 /* Surcouches */
 .ov{position:absolute;inset:0;background:rgba(10,5,3,.74);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
@@ -295,11 +303,11 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .incident{width:100%;text-align:center;padding:26px 20px;border-radius:50% 46% 52% 44% / 30% 34% 28% 32%;color:#fbe9d0;font-size:18px;line-height:1.35;
   background:radial-gradient(circle at 35% 30%,#c24b40,#7c231d 75%);border:3px solid #4f1511;box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,200,180,.3);transform:rotate(-2deg)}
 .incident .k{font-family:var(--display);font-size:46px;line-height:1;margin-bottom:8px;text-shadow:0 2px 0 #4f1511}
-.banner{position:absolute;left:12px;right:12px;top:66px;z-index:40;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.3;color:var(--parchemin);
+.banner{position:absolute;left:12px;right:12px;top:66px;z-index:40;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.3;color:var(--parchemin);
   background:var(--grain),linear-gradient(180deg,#4a3220,#2b1b12);border:1px solid var(--laiton2);box-shadow:0 6px 16px rgba(0,0,0,.55);animation:delta 2.2s forwards;pointer-events:none}
 .toast{position:absolute;left:12px;right:12px;top:124px;z-index:40;display:flex;gap:8px;align-items:center;pointer-events:none;animation:toast 1.6s forwards}
 .toast .portrait{width:40px;height:40px;border-radius:50%}
-.toast .bubble{min-height:0;padding:8px 12px;font-size:14px}
+.toast .bubble{min-height:0;padding:8px 12px;font-size:15px}
 @keyframes toast{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 .coach{position:absolute;inset:0;z-index:60;background:rgba(8,4,2,.62);touch-action:none}
 .coach.lit{background:transparent}
@@ -315,26 +323,31 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .coach .gport{position:absolute;left:10px;top:-22px;width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid var(--laiton);box-shadow:0 0 0 3px #2b1b12,0 4px 10px rgba(0,0,0,.5);background:#3a2718}
 .coach .gport img{width:100%;height:100%;object-fit:cover}
 .coach .who{font-family:var(--display);font-size:21px;color:var(--rouge,#8e2820);line-height:1;margin-bottom:5px;display:flex;justify-content:space-between;align-items:baseline}
-.coach .cnt{font-family:var(--body);font-size:14px;color:var(--encre2);font-weight:700}
+.coach .cnt{font-family:var(--body);font-size:15px;color:var(--encre2);font-weight:700}
 .coach p{margin:0;font-size:17px;line-height:1.38}
-.coach .ok{display:block;margin-top:8px;font-size:14px;font-style:italic;color:var(--encre2);animation:blink 1.1s ease-in-out infinite alternate}
+.coach .ok{display:block;margin-top:8px;font-size:15px;font-style:italic;color:var(--encre2);animation:blink 1.1s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.coach .spot,.coach .ok,.coach .cbox.pop{animation:none}}
-.say{position:absolute;left:50%;top:150px;z-index:42;transform:translateX(-50%);max-width:300px;border-radius:14px;padding:8px 14px;font-size:15px;font-style:italic;text-align:center;pointer-events:none;animation:say 1.3s forwards;
+.say{position:absolute;left:50%;top:150px;z-index:42;transform:translateX(-50%);max-width:300px;border-radius:14px;padding:8px 14px;font-size:16px;font-style:italic;text-align:center;pointer-events:none;animation:say 1.3s forwards;
   color:var(--encre);background:#f6e8cb;border:1px solid #b99659;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.say.g,.say.d{top:176px;max-width:236px} .say.g{left:calc(50% + 48px)} .say.d{left:calc(50% - 48px)}
 .say.bad{background:#f3d2c6;border-color:#b5675a}
 @keyframes say{0%{opacity:0;transform:translate(-50%,8px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
 .float{position:absolute;z-index:43;font-family:var(--display);font-size:20px;pointer-events:none;transform:translateX(-50%);animation:floatup 1.1s forwards;text-shadow:0 2px 3px #000;white-space:nowrap}
 @keyframes floatup{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-42px)}}
 .ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.stats div{border-radius:6px;padding:8px 4px;text-align:center;background:rgba(120,80,30,.12);border:1px solid #c7a76c;font-size:13px;color:var(--encre2)}
+.stats div{border-radius:6px;padding:8px 4px;text-align:center;background:rgba(120,80,30,.12);border:1px solid #c7a76c;font-size:14px;color:var(--encre2)}
 .stats b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:var(--encre);line-height:1.1}
 .fade-in{animation:fadein .3s both}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+.pn{font-size:16px;line-height:1.35} .pn .nm{margin-bottom:10px} .pn ul{margin:4px 0 12px;padding-left:20px} .pn li{margin-bottom:6px} .pn .btn{width:100%;margin-top:8px}
+.pn summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font-weight:700;border-top:1px dotted rgba(90,60,30,.4)}
+.pn summary::after{content:'';width:9px;height:9px;margin:-4px 4px 0 auto;border:solid var(--encre2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)} .pn details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+
 /* Registre (bilan, fin) */
 .ledger{border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.row{display:flex;align-items:baseline;gap:6px;padding:5px 0;font-size:15.5px}
+.row{display:flex;align-items:baseline;gap:6px;padding:5px 0;font-size:16px}
 .row .lead{flex:1;border-bottom:1px dotted rgba(110,81,54,.55);transform:translateY(-4px);min-width:12px}
 .row .v{font-variant-numeric:tabular-nums;text-align:right}
 .row.tot{font-family:var(--display);font-size:22px;border-top:3px double #9c7c4a;margin-top:4px;padding-top:7px}
@@ -346,26 +359,26 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .reveal-q .gauge .mark{position:absolute;top:-6px;width:4px;height:24px;margin-left:-2px;background:var(--encre);border-radius:2px;left:var(--to);animation:roll 1.1s cubic-bezier(.3,.7,.2,1) both}
 @keyframes roll{0%{left:0}60%{left:100%}100%{left:var(--to)}}
 .reveal-q .res{font-weight:700}
-.reveal-q .rec{font-size:14px;font-style:italic;color:var(--encre2);margin-top:2px;line-height:1.3}
+.reveal-q .rec{font-size:15px;font-style:italic;color:var(--encre2);margin-top:2px;line-height:1.3}
 .skip *{animation-delay:0s!important;animation-duration:.01s!important}
 .ebar{margin-top:6px}
 .ebar .bar{height:12px;border-color:#9c7c4a;background:#d9c298}
 
 /* Atelier */
 .seg{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--laiton3);flex:none}
-.seg button{flex:1;min-height:44px;border:none;background:linear-gradient(180deg,#3a2618,#24160e);font-family:var(--display);font-size:18px;color:var(--txt3)}
+.seg button{flex:1;min-height:50px;border:none;background:linear-gradient(180deg,#3a2618,#24160e);font-family:var(--display);font-size:18px;color:var(--txt3)}
 .seg button+button{border-left:1px solid var(--laiton3)}
 .seg button.on{background:linear-gradient(180deg,#f2c56a,#cf8f32);color:#2b1b12}
 .ups{display:flex;flex-direction:column;gap:10px}
 .up{display:flex;align-items:center;gap:10px;border-radius:4px;padding:12px}
 .up .t{flex:1;min-width:0}
 .up .t b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.05}
-.up .t span{font-size:14px;color:var(--encre2)}
-.up .t em{display:block;font-size:12.5px;color:var(--rouge);margin-top:2px}
+.up .t span{font-size:15px;color:var(--encre2)}
+.up .t em{display:block;font-size:14px;color:var(--rouge);margin-top:2px}
 .up .done{font-family:var(--display);font-size:18px;color:var(--sauge2);border:2px solid var(--sauge2);border-radius:6px;padding:2px 8px;transform:rotate(-6deg)}
 .up.own{opacity:.75}
-.epar{font-size:14px;color:var(--txt2);text-align:center;font-style:italic}
-.epbar{flex:none;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt2)}
+.epar{font-size:15px;color:var(--txt2);text-align:center;font-style:italic}
+.epbar{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--txt2)}
 .epbar img{width:26px;height:26px;transform:rotate(-30deg)}
 .epbar .bar{flex:1;height:9px}
 .epbar b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--parchemin)}
@@ -381,36 +394,42 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .vet .portrait{width:58px;height:58px;border-color:#7a5420}
 .vet .t{flex:1;min-width:0}
 .vet .t b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;color:var(--encre)}
-.vet .t span{font-size:13px;color:var(--encre2)}
+.vet .t span{font-size:14px;color:var(--encre2)}
 .vet .stars{color:#b5761c;letter-spacing:1px}
 .vet .vs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:5px}
-.vet .vs span{font-size:12.5px;text-align:center;border-radius:4px;background:rgba(120,80,30,.12);padding:1px 0;color:var(--encre2)}
-.vet .vs b{font-family:var(--display);font-weight:400;font-size:15px;color:var(--encre)}
+.vet .vs span{font-size:14px;text-align:center;border-radius:4px;background:rgba(120,80,30,.12);padding:1px 0;color:var(--encre2)}
+.vet .vs b{font-family:var(--display);font-weight:400;font-size:16px;color:var(--encre)}
 .empty-note{font-style:italic;color:var(--txt2);text-align:center;padding:30px 20px;line-height:1.5}
 .quest .ch.hi{color:var(--sauge2)} .quest .ch.mid{color:#b0701a}
 .quest.fit{box-shadow:0 0 0 3px #8fae76,0 6px 14px rgba(0,0,0,.45)}
-.slot.full{position:relative}
-.slot.full::after{content:'×';position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#8e2820;color:#fbe9d0;font-size:12px;line-height:14px;text-align:center;font-weight:700}
+.slot.full{position:relative;overflow:visible}
+.slot.full img{border-radius:4px}
+.slot.full::before{content:'';position:absolute;inset:-6px -3px}
+.slot.full::after{content:'×';position:absolute;top:-6px;right:-5px;width:17px;height:17px;border-radius:50%;background:#8e2820;color:#fbe9d0;font-size:14px;line-height:16px;text-align:center;font-weight:700}
 .foot .btn.small{flex:0 0 auto;font-size:18px;padding:0 14px}
-.opts .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dotted rgba(90,60,30,.35);font-size:17px}
-.opts .tg{all:unset;cursor:pointer;width:52px;height:30px;border-radius:15px;background:#b9a27a;position:relative;transition:background .15s}
-.opts .tg::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff8ea;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .15s}
-.opts .tg.on{background:var(--sauge2)} .opts .tg.on::after{left:25px}
-.opts input[type=range]{flex:1;max-width:60%;accent-color:#7a8f5a;height:28px} .opts .over{text-align:center;font-size:12px;opacity:.6;margin-top:12px}
+.opts .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:2px 0;border-bottom:1px dotted rgba(90,60,30,.35);font-size:17px}
+.opts .tg{all:unset;cursor:pointer;width:60px;height:34px;border-radius:17px;background:#b9a27a;position:relative;transition:background .15s}
+.opts .tg::before{content:'';position:absolute;inset:-10px -8px}
+.opts .tg::after{content:'';position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff8ea;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .15s}
+.opts .tg.on{background:var(--sauge2)} .opts .tg.on::after{left:29px}
+.opts input[type=range]{flex:1;max-width:60%;accent-color:#5d7a3f;height:48px} .opts .over{text-align:center;font-size:14px;opacity:.7;margin-top:10px}
+.opts .nm{margin-bottom:6px} .opts .foot{margin-top:16px}
+.blist{display:flex;flex-direction:column;gap:9px;margin-top:12px}
 .regles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rg{all:unset;box-sizing:border-box;cursor:pointer;min-height:84px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;
-  text-align:center;font-size:13.5px;line-height:1.1;color:var(--txt2);background:rgba(18,10,6,.6);border:1px solid rgba(224,160,64,.3);transition:transform .08s}
+  text-align:center;font-size:14px;line-height:1.1;color:var(--txt2);background:rgba(18,10,6,.6);border:1px solid rgba(224,160,64,.3);transition:transform .08s}
+.rg{position:relative} .rg img.cache{position:absolute;top:5px;right:5px;width:20px;height:20px;opacity:.9;filter:none}
 .rg img{width:28px;height:28px;opacity:.6;filter:saturate(.5)}
-.rg b{font-weight:700;font-size:13.5px}
-.rg .rk{font-size:12.5px;line-height:1.15;color:#f0a594;font-style:italic}
+.rg b{font-weight:700;font-size:14px}
+.rg .rk{font-size:14px;line-height:1.15;color:#f0a594;font-style:italic}
 .rg.on .rk{color:#fbe9d0;font-style:normal;opacity:.85}
 .rg.on{color:#fbe9d0;background:radial-gradient(circle at 35% 30%,#c24b40,#8e2820 70%);border-color:#4f1511;box-shadow:inset 0 1px 0 rgba(255,200,180,.25)}
 .rg.on img{opacity:1;filter:none}
 .rg:active{transform:scale(.96)} .rg:focus-visible{outline:2px solid var(--laiton);outline-offset:2px}
-.rgcount{font-size:14.5px;color:var(--txt2);text-align:center;margin:2px 0 4px}
+.rgcount{font-size:15px;color:var(--txt2);text-align:center;margin:2px 0 4px}
 .rgcount b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--parchemin)}
 .rgcount.ko b:first-child{color:#ff9a8a}
-.fdet{font-size:12.5px;font-style:italic;color:var(--encre2);text-align:right;margin:-4px 0 2px}
+.fdet{font-size:14px;font-style:italic;color:var(--encre2);text-align:right;margin:-4px 0 2px}
 /* Écran titre : le titre est le tampon du jeu, qui s'abat à l'ouverture */
 .titre.home{position:relative;justify-content:flex-start;padding:78px 24px 26px;gap:0}
 .titre.home .grow{flex:1}
@@ -425,12 +444,12 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .titre.patron .stampT{border-color:#e9b955;color:#fde7ad;box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 0 18px rgba(233,185,85,.2)}
 .titre.home .menu{width:270px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:fadein .8s 1.1s both}
 .btn.big{width:100%;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:26px;margin-bottom:6px;animation:breathe 3s ease-in-out 2s infinite}
-.btn.big small{font-family:var(--body);font-size:13.5px;letter-spacing:0;opacity:.82}
+.btn.big small{font-family:var(--body);font-size:14px;letter-spacing:0;opacity:.82}
 @keyframes breathe{50%{box-shadow:inset 0 1px 0 rgba(255,240,200,.5),0 3px 0 #7a4a14,0 0 26px rgba(240,180,80,.5)}}
-.lnk{all:unset;cursor:pointer;font-family:var(--display);font-size:20px;color:var(--parchemin);opacity:.85;padding:8px 16px;text-shadow:0 2px 5px #000}
-.lnk.lg{font-family:var(--body);font-size:14px;opacity:.7;padding:4px 12px}
+.lnk{all:unset;box-sizing:border-box;min-height:52px;display:flex;align-items:center;cursor:pointer;font-family:var(--display);font-size:22px;color:var(--parchemin);opacity:.9;padding:8px 28px;text-shadow:0 2px 5px #000}
+.lnk.lg{font-family:var(--body);font-size:15px;opacity:.7;padding:4px 12px}
 .lnk:active{opacity:.6} .lnk:focus-visible{outline:2px solid var(--laiton);outline-offset:2px;border-radius:6px}
-.titre.home .studio{margin-top:12px;font-size:13.5px;color:var(--txt3);text-shadow:0 1px 3px #000}
+.titre.home .studio{margin-top:12px;font-size:14px;color:var(--txt3);text-shadow:0 1px 3px #000}
 .snow{position:absolute;inset:0;pointer-events:none;opacity:.7;
   background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 120px 90px,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 70px 160px,#fff 50%,transparent 51%),
     radial-gradient(1.2px 1.2px at 40px 60px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 100px 20px,#fff 50%,transparent 51%);
@@ -438,22 +457,72 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 @keyframes snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:30px 200px,30px 200px,30px 200px,-20px 260px,-20px 260px}}
 @media (prefers-reduced-motion: reduce){.stampT,.titre.home .tag,.titre.home .menu,.btn.big,.snow{animation:none}}
 
+.ruban{position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:2;padding:6px 20px 5px;white-space:nowrap;font-family:var(--display);font-size:19px;line-height:1;color:#2b1b12;background:linear-gradient(180deg,#fbd98a,#d39436);border:1px solid #7c4d10;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.ruban b{font-weight:400}
+.ruban::before,.ruban::after{content:'';position:absolute;top:6px;z-index:-1;width:22px;height:100%;background:#a86f22;border:1px solid #7c4d10}
+.ruban::before{left:-14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)} .ruban::after{right:-14px;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+.card.hist{border:3px solid #e3a94a;box-shadow:0 22px 34px rgba(0,0,0,.6),0 0 34px rgba(240,180,80,.55),inset 0 0 0 5px rgba(255,240,200,.5),inset 0 0 0 7px #c78a34}
+.card.hist .portrait{outline:3px solid #e3a94a;outline-offset:1px}
+.card.hist .line{font-size:18px}
+.stamp.tombe{animation:tombe .17s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes tombe{from{opacity:0;transform:scale(2) rotate(0)}to{opacity:1}}
+.humeur{position:absolute;z-index:43;width:84px;height:84px;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))}
+.humeur.g{left:26px;animation:hum 1.3s forwards} .humeur.d{right:26px;animation:hum 1.3s forwards}
+.humeur.colere svg,.humeur.fuite svg{animation:tremble .12s 6 alternate}
+@keyframes hum{0%{opacity:0;transform:scale(.3)}14%{opacity:1;transform:scale(1.15)}24%{transform:scale(1)}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes tremble{from{transform:translateX(-3px) rotate(-4deg)}to{transform:translateX(3px) rotate(4deg)}}
+.tile.hist{border:2px solid #e3a94a;box-shadow:0 0 12px rgba(240,180,80,.45)}
+.tile.louche{border-color:#d9483a;animation:tremble .16s 8 alternate}
+.tile .tag.alerte{background:#d9483a;color:#fff;border:1px solid #4f1511;font-size:15px;padding:1px 9px}
+/* Histoires des habitués */
+.sur{font-size:16px;font-style:italic;color:var(--laiton)}
+.qui{font-family:var(--display);font-weight:400;font-size:42px;line-height:1;color:var(--parchemin);text-shadow:0 2px 0 #000}
+.rcadre{position:relative;width:230px;height:230px;flex:none;border-radius:14px;overflow:hidden;border:4px solid #e3a94a;outline:2px solid #5a3610;box-shadow:0 0 60px rgba(240,180,80,.5),0 16px 30px rgba(0,0,0,.6)}
+.rcadre img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 5s ease-out both}
+.ov.renc{flex-direction:column;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 34%,rgba(92,54,18,.95),rgba(10,5,3,.97) 72%);animation:fadein .35s both}
+.ov.renc p,.finh p{margin:4px 6px 0;font-size:19px;line-height:1.38;color:var(--parchemin)}
+.ov.renc p.att{font-size:17px;font-style:italic;color:#ffd58a} .ov.renc .btn{margin-top:16px;min-width:250px}
+.memo{position:absolute;left:12px;right:12px;top:64px;z-index:44;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:2px solid #c78a34;pointer-events:none;animation:toast 3s forwards}
+.memo>img{width:62px;height:62px;border-radius:10px;border:2px solid #c78a34;object-fit:cover}
+.memo p{margin:0;font-size:17px;line-height:1.25} .memo span{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:15px;font-weight:700;color:#8a5414}
+.hpts{display:inline-flex;gap:5px;flex:none}
+.hpts i{width:12px;height:12px;transform:rotate(45deg);border:2px solid #a8701f;background:rgba(120,80,30,.15)} .hpts i.on{background:#e6a83c}
+.hlist{display:flex;flex-direction:column;gap:8px}
+.hl,.hbil{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:7px 14px 7px 8px;border-radius:8px;font-size:15px;line-height:1.2;color:var(--encre2)}
+.hl img,.hbil img{width:54px;height:54px;border-radius:8px;border:2px solid #c78a34;object-fit:cover;flex:none}
+.hl>span,.hbil>span{flex:1;min-width:0} .hl{background:var(--grain),linear-gradient(180deg,#f2e2bd,#e3cc9c);border:1px solid #b99659;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.hl b,.hbil b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;color:var(--encre)}
+.hl.inconnu{cursor:default}
+.hq{box-sizing:border-box;width:54px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;border:2px dashed #a8885a;font-family:var(--display);font-style:normal;font-size:28px;color:#a8885a} .rumeur .hq{width:46px;height:46px}
+.box .hl{box-shadow:none;background:rgba(120,80,30,.1);border:1px solid rgba(150,110,50,.45)} .box .hint2{margin:6px 0 12px;font-size:16px;line-height:1.3;color:var(--encre2)} .box #hfer{width:100%;margin-top:14px}
+.hbil{margin:8px 0;background:linear-gradient(180deg,rgba(243,199,107,.55),rgba(211,148,54,.4));border:1px solid #b07a2c} .hbil.fini{background:linear-gradient(180deg,#f8d585,#dba040);box-shadow:0 0 14px rgba(224,160,64,.6)}
+.hist1 .htete{display:flex;gap:14px;align-items:center} .hist1 .htete img{width:84px;height:84px;border-radius:12px;border:3px solid #c78a34} .hist1 .hpts{margin-top:10px}
+.hist1 p{margin:12px 0 4px;font-size:17px;line-height:1.35} .hist1 p.att{font-style:italic;color:#8a5414}
+.pas{margin:10px 0;padding:2px 0 2px 12px;border-left:4px solid #b99659} .pas.ok{border-color:var(--sauge)} .pas.ko{border-color:var(--rouge)}
+.pas q{display:block;quotes:none;font-size:16.5px;font-style:italic;line-height:1.3} .pas span{font-size:15px;color:var(--encre2)}
+.hfin{margin-top:12px;padding:10px 14px;border-radius:8px;border:1px solid #b07a2c;background:rgba(243,199,107,.4)} .hfin b{font-family:var(--display);font-weight:400;font-size:22px} .hfin p{margin:4px 0}
+.finh{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#0d0705}
+.finh .flou{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.38) saturate(1.2)} .finh>*:not(.flou){position:relative}
+.finh .rcadre{width:270px;height:270px} .finh .btn{min-width:260px;margin-top:8px} .finh .arc.or{font-size:17px}
+.rumeur{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #c78a34;background:linear-gradient(180deg,rgba(110,70,22,.92),rgba(52,32,12,.92));font-size:16px;line-height:1.25;color:var(--parchemin)}
+.rumeur img{width:46px;height:46px;border-radius:8px;border:2px solid #e3a94a;object-fit:cover} .rumeur img+img{margin-left:-4px}
+
 /* Titre */
 .titre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;
   background:radial-gradient(ellipse 80% 50% at 50% 38%,rgba(224,160,64,.25),rgba(224,160,64,0) 70%)}
 .titre h1{margin:0;font-family:var(--display);font-weight:400;font-size:74px;line-height:.95;color:var(--parchemin);text-shadow:0 0 24px rgba(224,160,64,.45),0 3px 0 #000}
 .titre .sub{font-size:19px;font-style:italic;color:var(--laiton)}
-.titre .proto{font-size:13px;color:var(--txt3);margin-bottom:28px}
+.titre .proto{font-size:14px;color:var(--txt3);margin-bottom:28px}
 .titre .btn{width:240px}
 /* choix du soir (soirées 6 et 8) */
 .choix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;padding:14px 10px 12px;display:flex;flex-direction:column;gap:9px;align-items:center;text-align:center;
-  background:rgba(18,10,6,.55);border:1px solid rgba(224,160,64,.4);color:var(--txt2);font-size:14px;font-style:italic;line-height:1.3;transition:transform .1s}
+  background:rgba(18,10,6,.55);border:1px solid rgba(224,160,64,.4);color:var(--txt2);font-size:15px;font-style:italic;line-height:1.3;transition:transform .1s}
 .opt:active{transform:scale(.97)} .opt:focus-visible,.pick:focus-visible{outline:2px solid var(--laiton);outline-offset:2px}
-.opt .chip{white-space:normal;font-style:normal;font-size:14px;padding:7px 10px}
+.opt .chip{white-space:normal;font-style:normal;font-size:15px;padding:7px 10px}
 .pick{all:unset;display:block;cursor:pointer}
 .pick .note{transition:transform .1s} .pick:active .note{transform:scale(.98)}
-.note .bonus{position:absolute;top:9px;right:10px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;background:linear-gradient(180deg,#f0c062,#cf8f32);color:#2b1b12;border:1px solid #8a5a1a}
+.note .bonus{position:absolute;top:9px;right:10px;font-size:14px;font-weight:700;padding:2px 8px;border-radius:8px;background:linear-gradient(180deg,#f0c062,#cf8f32);color:#2b1b12;border:1px solid #8a5a1a}
 .note .bonus.neuf{background:linear-gradient(180deg,#8fb08a,#567a52);color:#10200f;border-color:#35502f}
 .note .bonus.suite{background:linear-gradient(180deg,#b9a3d6,#7b5fa6);color:#1d1230;border-color:#4a3570}
 .note .bonus+h3{padding-right:84px}
@@ -462,14 +531,14 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .etl svg path{fill:rgba(20,11,6,.55);stroke:#a87a35;stroke-width:1.6;stroke-linejoin:round}
 .etl svg.on path{fill:#f6c453;stroke:#7c4d10}
 .etb{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--laiton3);background:linear-gradient(180deg,rgba(58,38,24,.92),rgba(30,18,11,.92));color:var(--txt2);font-family:inherit;text-align:left}
-.etb span.t{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
+.etb span.t{flex:1;min-width:0;font-size:15px;line-height:1.25}
 .etb b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1;color:var(--parchemin)}
 .titre.home .etb{position:relative;margin-top:14px;max-width:342px;animation:fadein .8s .9s both}
 .etoile{display:flex;gap:10px;padding:10px 0;border-top:1px dotted rgba(90,60,30,.4);text-align:left}
 .etoile .etl{flex:none;align-self:flex-start}
 .etoile .etl svg{filter:none}
 .etoile .etl svg:not(.on) path{fill:rgba(120,80,30,.12)}
-.etoile .t{flex:1;min-width:0;font-size:15px;line-height:1.35;color:var(--encre2)}
+.etoile .t{flex:1;min-width:0;font-size:16px;line-height:1.35;color:var(--encre2)}
 .etoile .t b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;color:var(--encre)}
 .etoile .cr{display:flex;justify-content:space-between;gap:8px}
 .etoile .cr.fait{color:var(--sauge2);font-weight:700}
@@ -480,22 +549,23 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .arc.or b{display:block;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.15}
 .duel{flex:none;display:flex;gap:10px;align-items:center;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid #b5652a;background:linear-gradient(180deg,rgba(104,48,18,.92),rgba(48,22,10,.92))}
 .duel img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #e08a3a;flex:none}
-.duel .t{flex:1;min-width:0;font-size:14.5px;line-height:1.3;color:var(--parchemin)}
+.duel .t{flex:1;min-width:0;font-size:15px;line-height:1.3;color:var(--parchemin)}
 .duel b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
 .duel em{display:block;color:#ffc48a}
 .arc.renard{background:linear-gradient(180deg,#e59a52,#b5602a);border-color:#6d3312}
 .btn.jour{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 14px}
-.btn.jour small{font-family:var(--body);font-size:13.5px;opacity:.85}
+.btn.jour small{font-family:var(--body);font-size:14px;opacity:.85}
 .medaille{display:block;height:148px;margin:2px auto 8px;filter:drop-shadow(0 3px 4px rgba(40,20,8,.35))}
 .medaille.vide{filter:grayscale(1);opacity:.4}
+.mseuils{display:flex;justify-content:space-around} .mseuils span{display:flex;align-items:center;gap:8px} .mseuils img{height:52px;filter:drop-shadow(0 2px 3px #000)} .mseuils b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--parchemin)}
 .jscore{text-align:center;font-family:var(--display);font-size:46px;line-height:1;color:var(--encre)}
 .jnom{text-align:center;font-size:16px;color:var(--encre2);margin-bottom:8px}
 .seg.six{display:grid;grid-template-columns:repeat(3,1fr)}
 .seg.six button:nth-child(n+4){border-top:1px solid var(--laiton3)}
 .seg.six button:nth-child(4){border-left:none}
-.pickhint{margin:-4px 0 0;font-size:14px;font-style:italic;color:var(--txt2)}
+.pickhint{margin:-4px 0 0;font-size:15px;font-style:italic;color:var(--txt2)}
 /* bilan : arc d'un habitué terminé */
-.arc{margin:8px 0 4px;padding:9px 12px;border-radius:6px;text-align:center;font-weight:700;font-size:15px;line-height:1.3;color:#2b1b12;
+.arc{margin:8px 0 4px;padding:9px 12px;border-radius:6px;text-align:center;font-weight:700;font-size:16px;line-height:1.3;color:#2b1b12;
   background:linear-gradient(180deg,#f3c76b,#d39436);border:1px solid #8a5a1a;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 /* passation et fin */
 .passation .gbig{display:flex;justify-content:center;margin-top:auto}
@@ -515,7 +585,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:44px;padding:6px 1
 .finale .dots{display:flex;gap:8px}
 .finale .dots i{width:7px;height:7px;border-radius:50%;background:rgba(242,227,194,.3)}
 .finale .dots i.on{background:var(--laiton)}
-.finale .tap{font-size:13px;font-style:italic;color:var(--txt3);animation:fadein .6s 2s both}
+.finale .tap{font-size:14px;font-style:italic;color:var(--txt3);animation:fadein .6s 2s both}
 @keyframes finin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 .credits .cr{font-size:18px;color:var(--txt2)}
@@ -562,6 +632,7 @@ if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG +
 </script>
 <script src="ks-studio.js"></script>
 <script src="boutique.js"></script>
+<script src="mesure.js"></script>
 <script src="ks-back.js"></script>
 <script>
 'use strict';
@@ -586,8 +657,8 @@ document.documentElement.lang = LANG;
 /** Texte selon la langue : T(français, anglais) ; les autres langues partent de l'anglais (tr). */
 const T = (fr, en) => EN ? tr(en) : fr;
 const OR = T('or', 'gold');
-/** Somme en abrégé pour les cases étroites : « 3 or », « 3g ». */
-const ORC = v => v + (LANG === 'en' ? 'g' : ' ' + OR);
+/** Somme en abrégé pour les cases étroites : le nombre et la pièce, dans toutes les langues. */
+const ORI = v => `${v}<img class="po" src="img/jauge_caisse.webp" alt=" ${OR}">`;
 const STAT_EN = { FOR: 'STR', AGI: 'AGI', ESP: 'INT', END: 'END' };
 /** Nom affiché d'une stat (les clés internes restent FOR, AGI, ESP, END). */
 const SN = s => EN ? tr(STAT_EN[s]) : s;
@@ -606,7 +677,8 @@ const P = {
   rep: { start: 20, nobleRefuse: -10, isoldeRefuse: -15, pip: 3, salie: -5, recherche: -10, garde: -10, questFail: -3, barde: 2, max: 100 },
   placesStart: 6,
   patience: { start: 100, grace: 3, drain: 2, fouille: 15, low: 30, feteMult: 1.5 },
-  longPress: 600, longPressTol: 10, swipeFrac: 0.3, nextDelay: 400,
+  ecran: { min: 780, max: 900 }, // hauteur du jeu pour 390 de large, selon le téléphone
+  longPress: 600, longPressTol: 10, swipeFrac: 0.3, nextDelay: 560, reaction: 170,
   incident: { chance: 0.6, first: 2, every: 3 },
   vol: { pct: 0.25, max: 0.5, barrePct: 0.12, barreMax: 0.25 },
   quest: { base: 70, perPoint: 10, cap: 95 },
@@ -813,6 +885,35 @@ const TUTO_QUEUE = [
 ];
 
 const TEXTES = {
+  borinHeros: 'Sobre depuis trois semaines. Je t’ai apporté un cadeau.',
+  histoires: {
+    borin: { intro: 'Un vieux guerrier, ivre avant le coucher du soleil. Gustave le renvoie chaque soir. Personne ne lui a jamais demandé pourquoi il boit.',
+      attend: 'Il ne demande qu’une porte ouverte, même quand la règle dit non.', oui: 'Borin te serre la main. Longtemps.', non: 'Borin hoche la tête. Il a l’habitude.',
+      fin: 'Borin est arrivé sobre et rasé, une bouteille sous le bras. « Je n’en ai plus besoin. Toi, tu sauras la vendre. »' },
+    isolde: { intro: 'Une dame seule, une capuche trop bien coupée pour ce quartier. Elle parle bas et regarde souvent derrière elle.',
+      attend: 'Elle cache quelque chose. Fouille-la avant de décider.', oui: 'Elle te remercie d’un signe. À peine un signe.', non: 'Elle disparaît au coin de la rue. Une voiture l’attendait.',
+      fin: 'Un carrosse aux armes ducales s’est arrêté devant la porte. Dame Isolde n’avait plus de capuche, et toute la rue s’est inclinée.' },
+    pip: { intro: 'Un luth rafistolé, pas une pièce en poche, et une chanson qui n’a pas encore de fin.',
+      attend: 'Il ne paiera pas. Mais il chantera.', oui: '« Tu seras dans le refrain ! »', non: 'Il s’éloigne en sifflant un air triste. Tu l’as déjà dans la tête.',
+      fin: 'Pip est monté sur une table et a accordé son luth. La salle s’est tue. Même les dés ont cessé de rouler.' },
+    maelle: { intro: 'Des bottes pleines de boue, des tonneaux sans étiquette et un sourire qui en dit long. Maëlle livre la nuit, jamais par la grande route.',
+      attend: 'En quatre visites, elle saura si elle a un ami ici.', oui: '« Tu n’as rien vu ? Parfait. Moi non plus. »', non: '« Dommage. Elles étaient bonnes, ces bouteilles. »',
+      fin: { oui: 'Maëlle a garé sa charrette dans ta cour, sans baisser la voix. « Ici, je n’ai plus besoin de passer par le sud. »', non: 'Un matin, au marché, une voix connue criait le prix des choux. Maëlle t’a fait un clin d’œil. Les choux, eux, sont déclarés.' } },
+    anselme: { intro: 'Un moine essoufflé, une capuche bien basse et un gros livre sous la bure. Il sent la sauge, et un peu la fuite.',
+      attend: 'En quatre visites, il devra savoir si tu le caches ou si tu le rends.', oui: 'Il te bénit. Toi, la porte et le tonneau.', non: 'Il soupire et remonte sa capuche. La nuit est fraîche pour un moine.',
+      fin: { oui: 'Les hommes de l’abbé ont fouillé la cave, le grenier et la soupe. Frère Anselme leur a servi une tisane. Ils ne l’ont pas reconnu.', non: 'Frère Anselme est reparti entre deux moines, la tête haute. À la porte, il s’est retourné pour te bénir. Ou l’inverse.' } },
+    nour: { intro: 'Des bottes trop grandes, une épée en bois et aucun doute. Nour veut devenir une héroïne, et elle a choisi ta porte pour commencer.',
+      attend: 'Ouvre-lui, envoie-la sur des contrats : elle progresse à chaque réussite.', oui: '« Tu ne le regretteras pas ! » Elle est déjà à l’intérieur.', non: 'Elle serre son épée en bois. « Je reviendrai. »',
+      fin: { oui: 'Nour est rentrée de son contrat avec une cicatrice et un sourire. Les anciens lui ont fait une place à leur table.', non: 'Une armure s’est arrêtée devant ta porte et a relevé sa visière. C’était Nour. Elle n’avait pas attendu ta permission.' } },
+  },
+  refusDe: {
+    arme: ['Mon épée s’en souviendra.', 'Et si je la laissais au vestiaire ?'], ivre: ['L’autre taverne tangue moins !', 'M’en fiche. J’ai… oublié de quoi.'],
+    capuche: ['Tu ne sais pas qui tu refuses.', 'Tu ne m’as jamais vu.'], boue: ['Tout ça pour trois kilos de boue !', 'La forêt, elle, m’accepte comme je suis.'],
+    bete: ['Viens, mon grand. On nous méprise.', 'Il ne t’aimait pas non plus.'], magie: ['Je te changerais bien en tabouret.', 'Ta porte aura mal aux gonds demain.'],
+    bourseVide: ['J’allais payer. Un jour.', 'On ne prête qu’aux riches, hein ?'], recherche: ['Baisse la voix !', 'On ne s’est jamais croisés.'],
+    noble: ['Le bourgmestre en entendra parler.', 'Savez-vous seulement qui je suis ?'], juste: ['Mais… je n’ai rien fait !', 'Je suis en règle, moi !', 'Ah. Bon. Tant pis.'],
+  },
+  ruse: ['Hé hé. Merci, l’ami.', 'Tu ne le regretteras pas. Enfin, je crois.', 'Pas un mot au patron.'],
   briefing: {
     1: ['C’est toi, le nouveau ? Bien. Ce soir, pas d’armes dans ma salle.', 'Et regarde le tableau : des contrats à remplir, des gaillards à trouver.'],
     2: ['Pas d’ivrognes ce soir. Oui, ça vise quelqu’un. Tu verras bien qui.', 'Et toujours pas d’armes. Une règle ne s’use pas parce qu’on s’en sert.'],
@@ -936,32 +1037,18 @@ const TEXTES = {
   refus: ['Vous le regretterez !', 'Votre taverne sent le chou, de toute façon.', 'Je reviendrai. Avec des amis.', 'Charmant accueil.', 'Même pas mal.', 'Ma mère tient une meilleure taverne.'],
   merci: ['Merci, l\u2019ami !', 'Enfin !', 'À la vôtre !', 'Je savais que vous aviez bon goût.', 'Où sont les chopes ?'],
   tuto: {
-    briefing: [
-      { t: 'Alors c’est toi, le nouveau videur ? Moi, c’est Gustave. Le Sanglier Borgne, c’est ma taverne.' },
-      { at: '#g-conf', t: 'Ça, c’est ma confiance en toi. Chaque client mal filtré la fait baisser. À zéro, tu rends ton tablier.' },
-      { at: '#brs .chips', t: 'Les règles du soir. Ce soir, une seule : pas d’armes. Un client armé reste dehors.' },
-      { at: '#brs .notes', t: 'Les contrats du tableau. Chacun cherche des aventuriers assez forts dans une stat : FOR, AGI, ESP ou END. Fais entrer ceux qui les ont.' },
-      { at: '.epbar', t: 'Chaque soir, je te laisse un cinquième du bénéfice. Mets-le de côté : à 1 000 or, je te vends la taverne.' },
-      { at: '#open', t: 'Quand tu es prêt, ouvre la porte.' },
-    ],
-    briefingApres: ['Allez, au travail. Et souris : ça rassure les clients.'],
-    porte: [
-      { at: '#card', t: 'Ton premier client. Son métier, ses stats et ce qu’il traîne avec lui sont sur sa carte.' },
-      { at: '#card .cstats', t: 'Les stats en doré sont celles que cherchent les contrats du soir. Ceux-là, je les veux en salle.' },
-      { at: '.acts', t: 'Glisse la carte à droite, ou touche le bouton vert, pour le faire entrer. À gauche, il repart.' },
-      { at: '.qinfo', t: 'Ne traîne pas : la file s’impatiente. Quand elle n’en peut plus, elle s’en va et la porte ferme.' },
-    ],
-    arme: [{ at: '#card .chip.bad', t: 'Une épée, badge rouge : elle enfreint une règle du soir. Ce soir, c’est non.' }],
+    porte: [{ at: '.acts', t: 'Moi, c’est Gustave. Une seule règle ce soir : pas d’armes. Ce client est en règle : bouton vert, ou glisse sa carte à droite.' }],
+    arme: [{ at: '#card .chip.bad', t: 'Une épée : c’est interdit ce soir. Bouton rouge, ou glisse à gauche.' }],
+    stats: [{ at: '#card .cstats', t: 'En doré, ce que cherchent les contrats du soir. Ceux-là, je les veux en salle.' }],
+    confiance: [{ at: '#g-conf', t: 'Ma confiance en toi. Chaque erreur la fait baisser. À zéro, tu rends ton tablier.' }],
+    file: [{ at: '.qinfo', t: 'Ne traîne pas trop : la file s’impatiente, et elle finit par s’en aller.' }],
     salle: [
-      { at: '#grid', t: 'Ceux que tu as fait entrer. Sous chacun : sa bourse et ses verres. Trois verres au plus.' },
-      { at: '.drinks', t: 'Glisse une boisson sur un client : il paie, et sa stat monte. Sers-lui ce qu’il demande, il laisse un pourboire.' },
-      { at: '.drinks', t: 'Gare à l’alcool : deux verres et il est ivre. −2 AGI, et il peut chercher la bagarre.' },
+      { at: '.drinks', t: 'Glisse une boisson sur un client : il paie, et sa stat monte. S’il demande quelque chose, sers-le : il laisse un pourboire.' },
+      { at: '#grid', t: 'Trois verres au plus. Et deux verres d’alcool, c’est un client ivre : il peut chercher la bagarre.' },
     ],
-    quete: [
-      { at: '#grid', t: 'Maintenant, glisse un client vers le bas : les contrats s’affichent. Lâche-le sur celui qui lui va.' },
-      { at: '#t-q', t: 'Atteins le seuil d’un contrat : 70 % de réussite. Chaque point en plus ajoute 10 %.' },
-    ],
-    fermer: [{ at: '#close', t: 'Quand tu as fini, ferme la taverne. Les aventuriers partent en quête, et on fait les comptes.' }],
+    quete: [{ at: '#t-q', t: 'Maintenant, glisse un client vers le bas, sur un contrat. Atteins le chiffre demandé : 70 % de réussite, et plus si tu dépasses.' }],
+    fermer: [{ at: '#close', t: 'Quand tu as fini, ferme la taverne. Les aventuriers partent, et on fait les comptes.' }],
+    rachat: 'Chaque soir, un cinquième du bénéfice est pour toi. Mets-le de côté : à 1 000 or, je te vends la taverne.',
   },
   hab: {
     borin: ['Juste une petite, promis.', 'Ch’suis pas saoul, ch’suis… enthousiaste.', 'La dernière fois, j’ai assommé un troll. Ou un mur.', 'Allez, l’ami. Pour le vieux Borin.'],
@@ -978,6 +1065,35 @@ const TEXTES = {
 
 
 const TEXTES_EN = {
+  borinHeros: 'Sober for three weeks. I brought you a present.',
+  histoires: {
+    borin: { intro: 'An old warrior, drunk before sundown. Gustave turns him away every night. Nobody ever asked him why he drinks.',
+      attend: 'All he wants is an open door, even when the rules say no.', oui: 'Borin shakes your hand. For a long time.', non: 'Borin nods. He’s used to it.',
+      fin: 'Borin came in sober and shaven, a bottle under his arm. “I don’t need it anymore. You’ll know how to sell it.”' },
+    isolde: { intro: 'A lady on her own, in a hood cut too well for this part of town. She speaks softly and keeps looking over her shoulder.',
+      attend: 'She’s hiding something. Search her before you decide.', oui: 'She thanks you with a nod. Barely a nod.', non: 'She vanishes around the corner. A carriage was waiting.',
+      fin: 'A carriage bearing the ducal arms stopped at the door. Lady Isolde had no hood this time, and the whole street bowed.' },
+    pip: { intro: 'A patched-up lute, not a coin to his name, and a song that has no ending yet.',
+      attend: 'He won’t pay. But he will sing.', oui: '“You’ll be in the chorus!”', non: 'He walks off whistling a sad tune. It’s already stuck in your head.',
+      fin: 'Pip climbed onto a table and tuned his lute. The room went quiet. Even the dice stopped rolling.' },
+    maelle: { intro: 'Boots caked in mud, barrels with no label and a smile that says plenty. Maëlle delivers at night, never by the main road.',
+      attend: 'After four visits, she’ll know whether she has a friend here.', oui: '“You saw nothing? Perfect. Neither did I.”', non: '“Shame. They were good bottles.”',
+      fin: { oui: 'Maëlle parked her cart in your yard without lowering her voice. “I don’t need to come through the south anymore.”', non: 'One morning at the market, a familiar voice was shouting the price of cabbages. Maëlle winked at you. The cabbages, at least, are declared.' } },
+    anselme: { intro: 'A monk out of breath, his hood pulled low and a big book under his robe. He smells of sage, and a little of escape.',
+      attend: 'After four visits, he’ll need to know: do you hide him or hand him over?', oui: 'He blesses you. You, the door and the barrel.', non: 'He sighs and pulls up his hood. It’s a cold night for a monk.',
+      fin: { oui: 'The abbot’s men searched the cellar, the attic and the soup. Brother Anselme poured them a herbal tea. They didn’t recognise him.', non: 'Brother Anselme left between two monks, his head held high. At the door, he turned back to bless you. Or the opposite.' } },
+    nour: { intro: 'Boots too big, a wooden sword and not a single doubt. Nour wants to become a hero, and she chose your door to start.',
+      attend: 'Let her in and send her on contracts: she grows with every success.', oui: '“You won’t regret it!” She’s already inside.', non: 'She grips her wooden sword. “I’ll be back.”',
+      fin: { oui: 'Nour came back from her contract with a scar and a smile. The veterans made room for her at their table.', non: 'A suit of armour stopped at your door and raised its visor. It was Nour. She hadn’t waited for your permission.' } },
+  },
+  refusDe: {
+    arme: ['My sword will remember this.', 'What if I left it at the door?'], ivre: ['The other tavern sways less!', 'Don’t care. I… forgot about what.'],
+    capuche: ['You don’t know who you’re turning away.', 'You never saw me.'], boue: ['All this over a bit of mud!', 'The forest takes me as I am.'],
+    bete: ['Come, big fella. They look down on us.', 'He didn’t like you either.'], magie: ['You’d make a lovely stool.', 'Your door’s hinges will ache tomorrow.'],
+    bourseVide: ['I was going to pay. One day.', 'Credit’s only for the rich, eh?'], recherche: ['Keep your voice down!', 'We never met.'],
+    noble: ['The mayor will hear about this.', 'Do you even know who I am?'], juste: ['But… I did nothing wrong!', 'I follow the rules!', 'Oh. Well. Never mind.'],
+  },
+  ruse: ['Heh heh. Thanks, friend.', 'You won’t regret it. Well, I think.', 'Not a word to the boss.'],
   briefing: {
     1: ['You the new one? Good. Tonight, no weapons in my tavern.', 'And look at the board: contracts to fill, sturdy folk to find.'],
     2: ['No drunks tonight. Yes, that’s aimed at someone. You’ll see who.', 'And still no weapons. A rule doesn’t wear out from use.'],
@@ -1101,32 +1217,18 @@ const TEXTES_EN = {
   refus: ['You’ll regret this!', 'Your tavern smells of cabbage anyway.', 'I’ll be back. With friends.', 'Charming welcome.', 'Didn’t hurt.', 'My mother runs a better tavern.'],
   merci: ['Thanks, friend!', 'Finally!', 'Cheers!', 'I knew you had good taste.', 'Where are the mugs?'],
   tuto: {
-    briefing: [
-      { t: 'So you’re the new bouncer? I’m Gustave. The One-Eyed Boar is my tavern.' },
-      { at: '#g-conf', t: 'That’s how much I trust you. Every badly filtered customer brings it down. At zero, you hand in your apron.' },
-      { at: '#brs .chips', t: 'Tonight’s rules. Just one tonight: no weapons. Anyone armed stays outside.' },
-      { at: '#brs .notes', t: 'The contracts on the board. Each one needs adventurers strong enough in a stat: STR, AGI, INT or END. Let in the ones who have it.' },
-      { at: '.epbar', t: 'Every night, I give you a fifth of the profit. Put it aside: at 1,000 gold, I’ll sell you the tavern.' },
-      { at: '#open', t: 'When you’re ready, open the door.' },
-    ],
-    briefingApres: ['Off to work. And smile: it reassures the customers.'],
-    porte: [
-      { at: '#card', t: 'Your first customer. Their trade, their stats and what they’re carrying are on their card.' },
-      { at: '#card .cstats', t: 'Stats in gold are the ones tonight’s contracts are looking for. I want those folk inside.' },
-      { at: '.acts', t: 'Swipe the card right, or tap the green button, to let them in. Left, and they leave.' },
-      { at: '.qinfo', t: 'Don’t dawdle: the line gets impatient. When it’s had enough, it leaves and the door closes.' },
-    ],
-    arme: [{ at: '#card .chip.bad', t: 'A sword, red badge: it breaks one of tonight’s rules. Tonight, that’s a no.' }],
+    porte: [{ at: '.acts', t: 'I’m Gustave. Just one rule tonight: no weapons. This guest is fine: green button, or swipe the card right.' }],
+    arme: [{ at: '#card .chip.bad', t: 'A sword: that’s banned tonight. Red button, or swipe left.' }],
+    stats: [{ at: '#card .cstats', t: 'In gold, what tonight’s contracts are looking for. Those are the ones I want inside.' }],
+    confiance: [{ at: '#g-conf', t: 'My trust in you. Every mistake lowers it. At zero, you hand in your apron.' }],
+    file: [{ at: '.qinfo', t: 'Don’t take too long: the line gets impatient, and in the end it leaves.' }],
     salle: [
-      { at: '#grid', t: 'The people you let in. Under each one: their purse and their drinks. Three drinks at most.' },
-      { at: '.drinks', t: 'Drag a drink onto a customer: they pay, and their stat goes up. Serve what they ask for and they leave a tip.' },
-      { at: '.drinks', t: 'Careful with alcohol: two drinks and they’re drunk. −2 AGI, and they may start a fight.' },
+      { at: '.drinks', t: 'Drag a drink onto a guest: they pay, and their stat goes up. If they ask for something, serve it: they’ll leave a tip.' },
+      { at: '#grid', t: 'Three drinks at most. And two alcoholic drinks make a drunk guest, who may start a brawl.' },
     ],
-    quete: [
-      { at: '#grid', t: 'Now drag a customer down: the contracts appear. Drop them on the one that suits them.' },
-      { at: '#t-q', t: 'Reach a contract’s threshold: 70% chance of success. Every extra point adds 10%.' },
-    ],
-    fermer: [{ at: '#close', t: 'When you’re done, close the tavern. The adventurers set off, and we count the takings.' }],
+    quete: [{ at: '#t-q', t: 'Now drag a guest down onto a contract. Reach the number it asks for: 70% chance of success, and more if you go over.' }],
+    fermer: [{ at: '#close', t: 'When you’re done, close the tavern. The adventurers set off, and we count the money.' }],
+    rachat: 'Every night, a fifth of the profit is yours. Put it aside: at 1,000 gold, I’ll sell you the tavern.',
   },
   hab: {
     borin: ['Just a small one, I promise.', 'I’m not drunk, I’m… enthusiastic.', 'Last time I knocked out a troll. Or a wall.', 'Come on, friend. For old Borin.'],
@@ -1330,7 +1432,7 @@ function makeHabitue(rng, who, visit, meta) {
     const hero = meta.arcs.borin >= 3;
     const c = blankClient({ nom: 'Borin', arch: 'guerrier', shownArch: 'guerrier', habitue: 'borin',
       base: { FOR: 9, AGI: 3, ESP: 2, END: 6 }, bourse: 12, alwaysVisible: true,
-      line: hero ? T('Sobre depuis trois semaines. Je t’ai apporté un cadeau.', 'Sober for three weeks. I brought you a present.') : TEXTES.hab.borin[Math.min(visit, 3)] });
+      line: hero ? TEXTES.borinHeros : TEXTES.hab.borin[Math.min(visit, 3)] });
     if (!hero) { c.traits.push('ivre'); finishTraits(c); }
     return c;
   }
@@ -1572,6 +1674,28 @@ function genQueue(rng, meta, night) {
 
 /* --- soirée --- */
 const ARC_FIN = { borin: 4, isolde: 2, pip: 3 };
+/* Les histoires des habitués. « meta.hist » garde chaque passage : soirée, réplique, décision. */
+const HISTOIRES = ['borin', 'isolde', 'pip', 'maelle', 'anselme', 'nour'];
+const HIST_NOM = { borin: 'Borin', isolde: T('Dame Isolde', 'Lady Isolde'), pip: 'Pip', maelle: 'Maëlle', anselme: T('Frère Anselme', 'Brother Anselme'), nour: 'Nour' };
+/** Où en est son histoire : chapitres faits, chapitres en tout, fin ('oui', 'non' ou null). */
+function histoire(meta, who) {
+  if (SUIVIS.includes(who)) { const v = meta.suivis && meta.suivis[who]; return { fait: v ? Math.min(v.vues, P.habitues.visites) : 0, total: P.habitues.visites, fin: v && v.fin || null }; }
+  const fait = Math.min(meta.arcs[who] || 0, ARC_FIN[who]);
+  return { fait, total: ARC_FIN[who], fin: fait >= ARC_FIN[who] && meta[who + 'Bonus'] ? 'oui' : null };
+}
+/** Un habitué dont l'histoire se joue encore. Jamais dans la soirée du jour, qui est hors de la partie. */
+function enHistoire(meta, c) { if (meta.jour || !c.habitue) return false; const h = histoire(meta, c.habitue); return !h.fin && h.fait < h.total; }
+/** Les passages notés ; pour une partie d'avant la 1.4.0, les visites acceptées se relisent dans les compteurs. */
+function passages(meta, who) {
+  const l = meta.hist && meta.hist[who] || [], h = histoire(meta, who), v = meta.suivis && meta.suivis[who];
+  const total = v ? v.vues : SUIVIS.includes(who) ? 0 : Math.max(meta.visits[who] || 0, h.fait), avant = Math.max(0, total - l.length);
+  return Array.from({ length: avant }, (_, i) => ({ v: i, ok: v ? null : i >= avant - Math.max(0, h.fait - l.filter(x => x.ok).length) })).concat(l);
+}
+const dejaVu = (meta, who) => !!(meta.vus && meta.vus[who]) || passages(meta, who).length > 0;
+function noterPassage(meta, c, soiree, ok) {
+  const v = SUIVIS.includes(c.habitue) ? suivi(meta, c.habitue).vues : meta.visits[c.habitue] || 0;
+  meta.hist = meta.hist || {}; (meta.hist[c.habitue] = meta.hist[c.habitue] || []).push({ s: soiree, v, ok });
+}
 function arcDone(meta, who) { return (meta.arcs[who] || 0) >= ARC_FIN[who]; }
 /** Plan d'une soirée : calendrier fixe de 1 à 10, puis soirées libres tirées de la graine de la partie. */
 const byOrder = (a, b) => CONSIGNE_ORDER.indexOf(a) - CONSIGNE_ORDER.indexOf(b);
@@ -1634,9 +1758,9 @@ const RISQUE = EN ? trTout({ bagarre: ['Brawl', '2 drinks lost'], vol: ['Theft',
 /** Ce qu'on risque en levant une règle : incident, fréquence des fautifs, faute cachée ou non. */
 function risqueRegle(k) {
   const C = CONSIGNES[k], [incident, effet] = RISQUE[C.inc];
-  if (k === 'C7') return { incident, effet, freq: T('dès le 3e mercenaire', 'from the 3rd mercenary'), cache: false };
+  if (k === 'C7') return { incident, effet, freq: T('dès le 3e', 'from the 3rd'), cache: false };
   const f = traitFrequence(C.trait);
-  return { incident, effet: k === 'C5' ? T('vol, −10 ★', 'theft, −10 ★') : effet, freq: T(`1 client sur ${Math.max(2, Math.round(1 / f))}`, `1 customer in ${Math.max(2, Math.round(1 / f))}`), cache: !TRAITS[C.trait].visible };
+  return { incident, effet: k === 'C5' ? T('vol, −10 ★', 'theft, −10 ★') : effet, freq: T(`1 sur ${Math.max(2, Math.round(1 / f))}`, `1 in ${Math.max(2, Math.round(1 / f))}`), cache: !TRAITS[C.trait].visible };
 }
 /** Mode patron : file plus longue quand on interdit peu de choses. */
 function patronFile(meta, k) { return meta.places + 4 + Math.max(0, P.patron.max - k); }
@@ -1742,6 +1866,7 @@ function decide(n, meta, c, enter) {
   res.streak = n.streak;
   res.tip = bon ? serieTip(n.streak) : 0;
   if (res.tip) { meta[meta.fini ? 'caisse' : 'epargne'] += res.tip; n.tips += res.tip; }
+  if (enHistoire(meta, c)) { noterPassage(meta, c, n.soiree, enter); res.histoire = true; }
   if (SUIVIS.includes(c.habitue)) noterVisite(meta, c.habitue, enter);
   else if (c.habitue) meta.visits[c.habitue] = (meta.visits[c.habitue] || 0) + 1;
   if (enter) {
@@ -1949,13 +2074,13 @@ function computeBilan(rng, n, meta) {
   meta.rep = clamp(meta.rep + repQ + barde + trophees + scene, 0, P.rep.max);
   meta.caisse += net - sav;
   meta.epargne += sav;
-  const arcs = [];
-  if (arcDone(meta, 'isolde') && !meta.isoldeBonus) { meta.isoldeBonus = true; meta.rep = clamp(meta.rep + 10, 0, P.rep.max); arcs.push(TEXTES.arcs.isolde); }
-  if (arcDone(meta, 'pip') && !meta.pipBonus) { meta.pipBonus = true; meta.rep = clamp(meta.rep + 10, 0, P.rep.max); arcs.push(TEXTES.arcs.pip); }
+  const arcs = [], fins = [], finit = (who, txt) => { arcs.push(txt); fins.push({ who, txt }); };
+  if (arcDone(meta, 'isolde') && !meta.isoldeBonus) { meta.isoldeBonus = true; meta.rep = clamp(meta.rep + 10, 0, P.rep.max); finit('isolde', TEXTES.arcs.isolde); }
+  if (arcDone(meta, 'pip') && !meta.pipBonus) { meta.pipBonus = true; meta.rep = clamp(meta.rep + 10, 0, P.rep.max); finit('pip', TEXTES.arcs.pip); }
   if (arcDone(meta, 'borin') && !meta.borinBonus) {
     meta.borinBonus = true;
-    if (meta.owned.includes('rhum')) { meta.caisse += 100; arcs.push(TEXTES.arcs.borinRembourse); }
-    else { meta.owned.push('rhum'); arcs.push(TEXTES.arcs.borin); }
+    if (meta.owned.includes('rhum')) { meta.caisse += 100; finit('borin', TEXTES.arcs.borinRembourse); }
+    else { meta.owned.push('rhum'); finit('borin', TEXTES.arcs.borin); }
   }
   meta.best = Math.max(meilleureRep(meta), repAvant);
   const suites = noterQuetes(meta, results);
@@ -1966,7 +2091,7 @@ function computeBilan(rng, n, meta) {
     v.fin = v.oui >= P.habitues.ouvert ? 'oui' : 'non';
     if (w === 'anselme' && v.fin === 'non') meta.caisse += P.habitues.or;
     if (w === 'nour' && v.fin === 'non') meta.rep = clamp(meta.rep + P.habitues.rep, 0, P.rep.max);
-    arcs.push(TEXTES.arcs[w][v.fin]);
+    finit(w, TEXTES.arcs[w][v.fin]);
   }
   let humeur = null, etoiles = [], duel = null;
   if (meta.fini) {
@@ -1990,7 +2115,7 @@ function computeBilan(rng, n, meta) {
   meta.retours = retours;
   const succ = results.filter(r => r.ok).length;
   const cat = (n.incidentsCount === 0 && succ > 0) ? 'belle' : (n.incidentsCount >= 3 || succ === 0) ? 'mauvaise' : 'correcte';
-  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, moitie, frais, humeur, cave, chambres, scene, suites, etoiles, tisanes, duel,
+  const b = { soiree: n.soiree, recettes, com, vol, net, sav, results, barde, trophees, tips: n.tips, bestStreak: n.bestStreak, repAvant, repApres: meta.rep, cat, arcs, fins, moitie, frais, humeur, cave, chambres, scene, suites, etoiles, tisanes, duel,
     rachat: canRachat(meta, n.soiree), attente: !meta.fini && meta.epargne >= P.rachat && n.soiree < P.rachatDes };
   meta.history.push({ soiree: n.soiree, net, rep: meta.rep, epargne: meta.epargne, incidents: n.incidentsCount });
   return b;
@@ -2017,12 +2142,15 @@ function fit() {
   // zone sûre (encoche, barre d'accueil de l'iPhone) : le jeu se réduit et se décale pour ne pas passer dessous
   const cs = getComputedStyle(document.documentElement), inset = k => parseFloat(cs.getPropertyValue(k)) || 0;
   const t = inset('--sa-t'), r = inset('--sa-r'), b = inset('--sa-b'), l = inset('--sa-l');
-  const s = Math.min((innerWidth - l - r) / 390, (innerHeight - t - b) / 844);
-  G.scale = s;
+  // sur un téléphone, la hauteur du jeu suit celle de l'écran (dans des limites) : il remplit toute la largeur, et rien ne rapetisse
+  const lw = innerWidth - l - r, lh = innerHeight - t - b, H = lh > lw * 1.6 ? clamp(Math.round(lh / lw * 390), P.ecran.min, P.ecran.max) : 844;
+  const s = Math.min(lw / 390, lh / H);
+  G.scale = s; G.h = H;
+  document.documentElement.style.setProperty('--h', H + 'px');
   app.style.transform = `translate(${(l - r) / 2}px, ${(t - b) / 2}px) scale(${s})`;
   // la suite du décor sur les côtés : même hauteur que le jeu, largeur d'origine des décors (768 × 1376)
-  document.documentElement.style.setProperty('--apph', (844 * s) + 'px');
-  document.documentElement.style.setProperty('--iw', (844 * s * 768 / 1376) + 'px');
+  document.documentElement.style.setProperty('--apph', (H * s) + 'px');
+  document.documentElement.style.setProperty('--iw', (H * s * 768 / 1376) + 'px');
 }
 addEventListener('resize', fit);
 fit();
@@ -2165,6 +2293,15 @@ const WHY_EN = { parti: 'gone', 'verrouillée': 'locked', indisponible: 'unavail
 /** Raison d'un refus (boisson, quête) dans la langue du joueur. */
 const whyTxt = w => EN ? tr(WHY_EN[w] || w) : w === 'bourse' ? 'bourse insuffisante' : w;
 function nextNight() { G.meta.soiree++; G.ui.retry = 0; startNight(); }
+/** Humeurs des clients à la porte. */
+const visageSVG = (f, traits) => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${f}" stroke="#2b1b12" stroke-width="3"/><g fill="none" stroke="#2b1b12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${traits}</g></svg>`;
+const HUMEURS = {
+  joie: visageSVG('#f6c453', '<path d="M14 21q3-4 6 0M28 21q3-4 6 0M14 29q10 10 20 0"/>'),
+  colere: visageSVG('#e0604d', '<path d="M13 16l7 4M35 16l-7 4M17 24v1M31 24v1M16 35q8-8 16 0"/>'),
+  triste: visageSVG('#9db4c9', '<path d="M13 20l6-3M35 20l-6-3M17 25v1M31 25v1M17 35q7-6 14 0"/>'),
+  fuite: visageSVG('#b7c98a', '<path d="M17 20v2M31 20v2M15 33l4-3 4 3 4-3 4 3 3-2"/><path d="M38 8q5 7 0 9q-5-2 0-9" fill="#cfe6f5" stroke-width="2"/>'),
+  ruse: visageSVG('#f0a94e', '<path d="M13 17l7 2M17 23v1M28 22h7M15 31q9 8 18-2"/>'),
+};
 const ICON = {
   coin: '<img class="ico" src="img/jauge_caisse.webp" alt="">',
   star: '<img class="ico" src="img/jauge_reputation.webp" alt="">',
@@ -2207,37 +2344,47 @@ function hud() {
     <button class="mute" id="opts" aria-label="Options">${ICON.gear}</button>
   </div>`;
 }
-function showOptions() {
+/** Options : les réglages d'abord ; le reste (partie, sauvegarde, notes, aide) tient sur une deuxième page. */
+function showOptions(page = 1) {
   const o = document.createElement('div'); o.className = 'ov';
-  const titre = !G.cur || G.cur === 'titre';
-  const row = (id, label, on) => `<div class="row"><span>${label}</span><button class="tg ${on ? 'on' : ''}" id="${id}" aria-pressed="${on}" aria-label="${label}"></button></div>`;
+  const titre = !G.cur || G.cur === 'titre', suite = page === 2;
+  const row = (id, label, on) => `<label class="row" for="${id}"><span>${label}</span><button class="tg ${on ? 'on' : ''}" id="${id}" aria-pressed="${on}" aria-label="${label}"></button></label>`;
   const vol = (id, label, v) => `<div class="row"><span>${label}</span><input type="range" id="${id}" min="0" max="100" step="5" value="${Math.round(v * 100)}" aria-label="${label}"></div>`;
-  const b = (id, label) => `<button class="btn" id="${id}" style="width:100%;margin-top:8px">${label}</button>`;
-  o.innerHTML = `<div class="box parch fade-in opts"><div class="nm" style="margin-bottom:6px">${T('Options', 'Options')}</div>
-    ${vol('o-mus', T('Musique', 'Music'), VOL.m)}${vol('o-sfx', T('Bruitages', 'Sound effects'), VOL.s)}${row('o-vib', T('Vibrations', 'Vibration'), OPTS.vib)}
+  const b = (id, label) => `<button class="btn" id="${id}">${label}</button>`;
+  const reglages = () => `${vol('o-mus', T('Musique', 'Music'), VOL.m)}${vol('o-sfx', T('Bruitages', 'Sound effects'), VOL.s)}${row('o-vib', T('Vibrations', 'Vibration'), OPTS.vib)}
     ${titre ? `<div class="row"><span>${T('Langue', 'Language')}</span><select class="btn" id="o-lang" aria-label="${T('Langue', 'Language')}">${Object.entries(LANGUES).map(([k, n]) => `<option value="${k}" lang="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
-    ${titre && load() ? b('o-new', T('Nouvelle partie', 'New game')) : ''}${b('o-save', T('Sauvegarde (exporter / importer)', 'Save (export / import)'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}
-    ${BOUTIQUE.options(b)}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
-    <div style="display:flex;gap:10px;margin-top:16px">${titre ? '' : `<button class="btn" id="o-titre" style="flex:1">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok" style="flex:1">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
-    <div class="over">v${PN[0].v} · Keismey Studio</div></div>`;
+    <div class="blist">${BOUTIQUE.options(b)}${b('o-plus', T('Partie et aide', 'Game and help'))}</div>`;
+  const aide = () => `<div class="blist">${load() ? b('o-hist', T('Carnet des histoires', 'Story notebook')) : ''}${b('o-save', T('Sauvegarde', 'Save data'))}${b('o-pn', T('Notes de mise à jour', 'Patch notes'))}${b('o-bug', T('Signaler un bug', 'Report a bug'))}${BOUTIQUE.optionsAide(b)}${MESURE.actif() ? `<label class="row" for="o-mes"><span>${T('Statistiques anonymes', 'Anonymous statistics')}</span><button class="tg ${MESURE.permis() ? 'on' : ''}" id="o-mes" aria-pressed="${MESURE.permis()}" aria-label="${T('Statistiques anonymes', 'Anonymous statistics')}"></button></label>` : ''}${APPLI ? '' : b('o-sup', T('Soutenir le studio', 'Support the studio')) + b('o-hub', T('Retour au hub', 'Back to the hub'))}
+    ${titre && load() ? `<button class="btn danger" id="o-new">${T('Nouvelle partie', 'New game')}</button>` : ''}</div>`;
+  o.innerHTML = `<div class="box parch fade-in opts"><div class="nm">${suite ? T('Partie et aide', 'Game and help') : T('Options', 'Options')}</div>
+    ${suite ? aide() : reglages()}
+    <div class="foot">${suite ? `<button class="btn" id="o-ret">${T('Retour', 'Back')}</button>` : titre ? '' : `<button class="btn" id="o-titre">${T('Écran titre', 'Title screen')}</button>`}<button class="btn primary" id="o-ok">${titre ? T('Fermer', 'Close') : T('Reprendre', 'Resume')}</button></div>
+    ${suite ? `<div class="over">v${PN[0].v} · Keismey Studio</div>` : ''}</div>`;
   app.appendChild(o); G.ui.paused = true;
   const close = () => { o.remove(); G.ui.paused = false; };
+  const on = (id, f) => { const e = $('#' + id, o); if (e) e.onclick = f; };
   const setVol = (k, v) => { VOL[k] = v; volApply(); try { localStorage.setItem('pas-ce-soir-vol', JSON.stringify(VOL)); } catch (err) { /* stockage indisponible */ } };
-  $('#o-mus', o).oninput = e => setVol('m', e.target.value / 100);
-  $('#o-sfx', o).oninput = e => setVol('s', e.target.value / 100);
-  $('#o-sfx', o).onchange = () => sfx('bouton');
-  $('#o-vib', o).onclick = e => { OPTS.vib = !OPTS.vib; try { localStorage.setItem('pas-ce-soir-vib', OPTS.vib ? '1' : '0'); } catch (err) { /* stockage indisponible */ }
-    e.currentTarget.classList.toggle('on', OPTS.vib); buzz(20); };
   const lg = $('#o-lang', o); if (lg) lg.onchange = () => { const u = new URL(location.href); u.searchParams.set('lang', lg.value); location.replace(u.toString()); };
-  const nv = $('#o-new', o); if (nv) nv.onclick = () => confirmBox(T('Tout recommencer ? Ta partie en cours sera effacée.', 'Start over? Your current game will be erased.'), T('Recommencer', 'Start over'), () => { close(); nouvellePartie(); });
-  $('#o-pn', o).onclick = () => pnShow();
-  $('#o-save', o).onclick = () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY, JOUR_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); };
-  $('#o-bug', o).onclick = () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); };
-  if (!APPLI) $('#o-sup', o).onclick = () => { if (window.KS) KS.support(); };
-  if (!APPLI) $('#o-hub', o).onclick = () => { save(); if (window.KSBack) KSBack.toHub(); };
+  if (!suite) {
+    $('#o-mus', o).oninput = e => setVol('m', e.target.value / 100);
+    $('#o-sfx', o).oninput = e => setVol('s', e.target.value / 100);
+    $('#o-sfx', o).onchange = () => sfx('bouton');
+  }
+  on('o-vib', e => { OPTS.vib = !OPTS.vib; try { localStorage.setItem('pas-ce-soir-vib', OPTS.vib ? '1' : '0'); } catch (err) { /* stockage indisponible */ }
+    e.currentTarget.classList.toggle('on', OPTS.vib); buzz(20); });
+  on('o-mes', e => e.currentTarget.classList.toggle('on', MESURE.basculer()));
+  on('o-plus', () => { close(); showOptions(2); });
+  on('o-ret', () => { close(); showOptions(); });
+  on('o-new', () => confirmBox(T('Tout recommencer ? Ta partie en cours sera effacée.', 'Start over? Your current game will be erased.'), T('Recommencer', 'Start over'), () => { close(); nouvellePartie(); }));
+  on('o-hist', () => carnetHistoires());
+  on('o-pn', () => pnShow());
+  on('o-save', () => { if (window.KS) KS.saveDialog({ keys: [SAVE_KEY, JOUR_KEY], lang: EN ? 'en' : 'fr', textes: window.PCS_SAUVEGARDE, accent: '#c8a45a' }); });
+  on('o-bug', () => { if (window.KS) KS.bug('Pas ce soir', EN ? 'en' : 'fr'); });
+  on('o-sup', () => { if (window.KS) KS.support(); });
+  on('o-hub', () => { save(); if (window.KSBack) KSBack.toHub(); });
   BOUTIQUE.brancherOptions(o);
-  $('#o-ok', o).onclick = close;
-  const ti = $('#o-titre', o); if (ti) ti.onclick = () => { close(); $$('.ov,.coach').forEach(x => x.remove()); saveNight(); screenTitle(); };
+  on('o-ok', close);
+  on('o-titre', () => { close(); $$('.ov,.coach').forEach(x => x.remove()); saveNight(); screenTitle(); });
 }
 function popDelta(id, v) {
   if (!v) return;
@@ -2280,9 +2427,9 @@ function showTuto(key, after) {
     if (!tgt) { o.classList.remove('lit', 'top'); return; }
     const a = app.getBoundingClientRect(), r = tgt.getBoundingClientRect(), k = G.scale || 1;
     const x = Math.max(4, (r.left - a.left) / k - 6), y = Math.max(4, (r.top - a.top) / k - 6);
-    const w = Math.min(382 - x, r.width / k + 12), h = Math.min(836 - y, r.height / k + 12);
+    const w = Math.min(382 - x, r.width / k + 12), h = Math.min(G.h - 8 - y, r.height / k + 12);
     Object.assign(spot.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
-    o.classList.add('lit'); o.classList.toggle('top', y + h / 2 > 470);
+    o.classList.add('lit'); o.classList.toggle('top', y + h / 2 > G.h * .56);
   };
   const show = () => {
     const st = steps[i], tgt = st.at && $(st.at), box = $('.cbox', o);
@@ -2432,6 +2579,8 @@ function noise({ type = 'bandpass', f0, f1 = f0, q = 1, at = 0, a = 0.005, d = 0
 const SFX = {
   entre() { tone({ type: 'sawtooth', f0: 180, f1: 260, a: 0.03, d: 0.4, v: 0.22, filt: { type: 'bandpass', f: 900, q: 6 }, vib: { rate: 9, depth: 14 } }); },
   refuse() { noise({ type: 'lowpass', f0: 800, d: 0.12, v: 0.7 }); tone({ f0: 70, f1: 45, d: 0.25, v: 0.8 }); },
+  histoire() { [523, 659, 784].forEach((f, i) => tone({ f0: f, at: i * 0.09, d: 0.5, v: 0.16 })); },
+  rencontre() { [392, 523, 659, 784].forEach((f, i) => tone({ f0: f, at: i * 0.16, d: 0.9, v: 0.18 })); },
   carte() { noise({ f0: 2000, f1: 1000, a: 0.04, d: 0.11, v: 0.22 }); },
   fouille() { for (let i = 0; i < 4; i++) noise({ f0: 3000, q: 2, at: i * 0.07 + Math.random() * 0.03, d: 0.04, v: 0.3 }); },
   piece() { [0, 0.06, 0.13].forEach(t => { const p = 1 + (Math.random() - 0.5) * 0.1; tone({ f0: 2600 * p, at: t, d: 0.15, v: 0.16 }); tone({ f0: 3900 * p, at: t, d: 0.12, v: 0.09 }); }); },
@@ -2466,9 +2615,9 @@ document.addEventListener('click', e => {
   if (t.closest('.btn')) sfx('bouton');
 });
 const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
-function say(text, bad) {
+function say(text, bad, cote = '') {
   $$('.say').forEach(e => e.remove());
-  const el = document.createElement('div'); el.className = 'say' + (bad ? ' bad' : ''); el.textContent = nbsp(text);
+  const el = document.createElement('div'); el.className = 'say ' + cote + (bad ? ' bad' : ''); el.textContent = nbsp(text);
   app.appendChild(el); setTimeout(() => el.remove(), 1300);
 }
 function floatAt(rect, text, color, dy = 0) {
@@ -2503,7 +2652,7 @@ function montrerEtoiles(m, intro, titre) {
     ${intro ? `<div style="font-size:16px;line-height:1.35;margin-bottom:10px">${esc(TEXTES.etoilesIntro)}</div>` : ''}
     ${ETOILES.map((e, i) => `<div class="etoile ${i > k ? 'loin' : ''}"><span class="etl">${etoileSVG(i < k)}</span><div class="t"><b>${esc(e.nom)}</b>
       ${i < k ? '' : e.crit(m).map(([l, a, b]) => `<div class="cr ${a >= b ? 'fait' : ''}"><span>${esc(l)}</span><span>${Math.min(a, b)} / ${b}</span></div>`).join('')}<span class="gain">${esc(e.gain)}</span></div></div>`).join('')}
-    <div style="font-size:14px;color:var(--encre2);border-top:1px dotted rgba(90,60,30,.4);padding:8px 0 12px">${T('Soirée calme : un incident au plus.', 'Quiet night: one incident at most.')}${k === 4 && manque.length && manque.length <= 8 ? `<br>${T('Contrats à réussir', 'Contracts left')}${T(' : ', ': ')}${manque.map(q => esc(q.nom)).join(', ')}.` : ''}</div>
+    <div style="font-size:15px;color:var(--encre2);border-top:1px dotted rgba(90,60,30,.4);padding:8px 0 12px">${T('Soirée calme : un incident au plus.', 'Quiet night: one incident at most.')}${k === 4 && manque.length && manque.length <= 8 ? `<br>${T('Contrats à réussir', 'Contracts left')}${T(' : ', ': ')}${manque.map(q => esc(q.nom)).join(', ')}.` : ''}</div>
     ${titre ? `<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn small" id="refin" style="flex:1">${T('Revoir la fin', 'Watch the ending')}</button>${nbEtoiles(m) >= 5 ? `<button class="btn small" id="releg" style="flex:1">${T('Revoir Gustave', 'Watch Gustave’s visit')}</button>` : ''}${m.patron.duel && m.patron.duel.etat === 'gagne' ? `<button class="btn small" id="reros" style="flex:1">Rosemonde</button>` : ''}</div>` : ''}
     <button class="btn primary" id="pnok" style="width:100%">${T('Fermer', 'Close')}</button></div>`;
   app.appendChild(o);
@@ -2523,6 +2672,9 @@ function confirmBox(text, yes, fn) {
 /** Date d'une version, dans la langue du joueur. */
 const quand = p => LANG === 'fr' ? p.d[0] : LANG === 'en' ? p.d[1] : new Date(p.d[1] + ' UTC').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PN = [
+  { v: '1.4.0', d: ['24 décembre 2026', '24 December 2026'],
+    fr: ['Les histoires des habitués se voient enfin : une vraie rencontre, une carte dorée, un carnet et une scène de fin pour chacun.', 'Les clients réagissent à la porte. En salle, le prochain à faire des siennes s’agite.', 'Textes et boutons plus grands, écrans plus légers, jeu en pleine largeur sur téléphone.', 'La première soirée commence tout de suite, à la porte.'],
+    en: ['The regulars’ stories finally stand out: a proper first meeting, a golden card, a notebook and an ending scene for each of them.', 'Guests react at the door. Inside, the next troublemaker gets restless.', 'Larger text and buttons, lighter screens, and a game that fills your phone’s width.', 'The first night starts right away, at the door.'] },
   { v: '1.3.0', d: ['23 décembre 2026', '23 December 2026'],
     fr: ['La soirée du jour : la même taverne pour tout le monde, une médaille à décrocher, un score à partager. Elle s’ouvre après la cinquième soirée.', 'Trois nouveaux habitués chez le patron : une contrebandière, un moine en fuite et une apprentie. À toi de décider comment finit leur histoire.', 'Une taverne rivale ouvre en face à ta troisième étoile. Le premier à gagner cinq soirées remporte le duel.'],
     en: ['Daily challenge: the same tavern for everyone, a medal to earn, a score to share. It opens after the fifth night.', 'Three new regulars for the owner: a smuggler, a monk on the run and an apprentice. How their stories end is up to you.', 'A rival tavern opens across the street at your third star. The first to win five nights takes the duel.'] },
@@ -2554,9 +2706,11 @@ const PN = [
 const PN_KEY = 'pas-ce-soir-pn';
 function pnShow() {
   const o = document.createElement('div'); o.className = 'ov';
-  o.innerHTML = `<div class="box parch fade-in"><h2 style="margin:0 0 10px;text-align:center">${T('Notes de mise à jour', 'Patch notes')}</h2>
-    ${PN.filter(p => !DICO || p.en.every(l => DICO[l])).map((p, i) => `<details${i ? '' : ' open'} style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:bold">${T('Version', 'Version')} ${p.v} · ${quand(p)}</summary><ul style="margin:6px 0 0;padding-left:20px">${(EN ? p.en.map(tr) : p.fr).map(l => `<li style="margin-bottom:4px">${esc(l)}</li>`).join('')}</ul></details>`).join('')}
-    <button class="btn" id="pnok" style="width:100%;margin-top:6px">${T('Fermer', 'Close')}</button></div>`;
+  const [der, ...avant] = PN.filter(p => !DICO || p.en.every(l => DICO[l]));
+  const titre = p => `${T('Version', 'Version')} ${p.v} · ${quand(p)}`, liste = p => `<ul>${(EN ? p.en.map(tr) : p.fr).map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  o.innerHTML = `<div class="box parch fade-in pn"><div class="nm">${T('Notes de mise à jour', 'Patch notes')}</div><b>${titre(der)}</b>${liste(der)}
+    ${avant.length ? `<details><summary>${T('Versions précédentes', 'Earlier versions')}</summary>${avant.map(p => `<b>${titre(p)}</b>${liste(p)}`).join('')}</details>` : ''}
+    <button class="btn" id="pnok">${T('Fermer', 'Close')}</button></div>`;
   app.appendChild(o);
   $('#pnok', o).onclick = () => o.remove();
   try { localStorage.setItem(PN_KEY, PN[0].v); } catch (e) { /* stockage indisponible */ }
@@ -2616,11 +2770,16 @@ function startNight(keepNight) {
   G.rng = makeRng((G.meta.seed + G.meta.soiree * 7919 + (G.ui.retry || 0) * 104729) >>> 0);
   if (!keepNight) G.n = newNight(G.meta, G.rng);
   G.metaSnapshot = clone(G.meta);
-  G.ui = { tutoDone: G.ui.retry ? { briefing: true, porte: true, arme: true, salle: true, quete: true, fermer: true } : {}, tab: 'comptoir', bubble: 0, retry: G.ui.retry || 0 };
+  if (!keepNight && !horsPartie()) MESURE.soiree(G.meta);
+  if (!keepNight && horsPartie()) MESURE.noter('jour');
+  G.ui = { tutoDone: G.ui.retry ? { porte: true, arme: true, stats: true, confiance: true, file: true, salle: true, quete: true, fermer: true } : {}, tab: 'comptoir', bubble: 0, retry: G.ui.retry || 0 };
+  if (!keepNight && G.n.plan?.tuto && !G.ui.retry) { ouvrir(); return; } // première soirée : droit à la porte, Gustave explique au fur et à mesure
   const d = duelDuSoir(G.meta);
   if (d && !d.vu) { d.vu = true; save(); screenRecit('renard', TEXTES.renard[d.fois > 1 ? 'revanche' : 'intro'], () => IMG.renard, screenBriefing); return; }
   screenBriefing();
 }
+/** Fait venir la file et passe à la porte. */
+function ouvrir() { G.n.queue = genQueue(G.rng, G.meta, G.n); G.n.idx = 0; screenPorte(); }
 const titreSoiree = n => horsPartie() ? T('Soirée du jour', 'Daily challenge') : `${T('Soirée', 'Night')} ${n.soiree}`;
 function briefLines(n) {
   if (!n.libre && n.plan && TEXTES.briefing[n.plan.chap]) return TEXTES.briefing[n.plan.chap];
@@ -2635,11 +2794,13 @@ function etiquetteQuete(q) {
   if (q.suite && !faite(G.meta, q.suite)) return `<span class="bonus suite">${T('1re partie', 'Part 1')}</span>`;
   return G.meta.fini && !faite(G.meta, q.id) ? `<span class="bonus neuf">${T('Nouveau', 'New')}</span>` : '';
 }
-function questCardHTML(q) {
-  return `<div class="note parch"><i class="pin"></i>${etiquetteQuete(q)}<h3>${esc(q.nom)}</h3>
+function questCardHTML(q, pli = false) {
+  return `<div class="note parch${pli ? ' pli' : ''}"${pli ? ' role="button" tabindex="0"' : ''}><i class="pin"></i>${etiquetteQuete(q)}<h3>${esc(q.nom)}</h3>
     <div class="meta"><b>${thrLbl(q)}</b><span>${q.n === 1 ? T('seul', 'solo') : T(`équipe de ${q.n}`, `team of ${q.n}`)} · ${q.com} ${OR} · +${q.rep} ★</span></div>
     <p>${T(`«\u00a0${esc(q.ligne)}\u00a0»`, `“${esc(q.ligne)}”`)}</p></div>`;
 }
+/** Un contrat replié s'ouvre au toucher, pour lire l'annonce. */
+const deplier = () => $$('.note.pli', scr).forEach(e => e.onclick = () => { e.classList.toggle('ouvert'); sfx('bouton'); wireScroll(); });
 function screenBriefingPatron() {
   const n = G.n, m = G.meta, min = patronMin(n), max = P.patron.max;
   setBg('bg_briefing', 'haut'); swapIn('briefing');
@@ -2649,14 +2810,14 @@ function screenBriefingPatron() {
   const prev = $('#brs') ? $('#brs').scrollTop : 0;
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${titreSoiree(n)}</h1><span class="sub">${sub}</span></div>
-    ${sbox(`${bandeauEtoiles(m)}${bandeauDuel(m)}<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2><p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>
+    ${sbox(`${bandeauEtoiles(m)}${bandeauDuel(m)}${rumeurHTML(n)}<h2>${T('Tes règles du soir', 'Your rules tonight')}</h2>${n.inspection || (m.patron.soirees || 0) < 3 ? `<p class="pickhint">${n.inspection ? TEXTES.patron.inspection : TEXTES.patron.aide}</p>` : ''}
       <div class="regles">${CONSIGNE_ORDER.map(c => { const on = n.consignes.includes(c), r = risqueRegle(c);
-        return `<button class="rg ${on ? 'on' : ''}" data-rg="${c}" aria-pressed="${on}"><img src="${consigneIcon(c)}" alt=""><b>${esc(CONSIGNES[c].court)}</b>
-          <span class="rk">${on ? T('Interdit', 'Banned') : `${esc(r.incident)}, ${esc(r.freq)}${r.cache ? T(', caché', ', hidden') : ''}`}</span></button>`; }).join('')}</div>
+        return `<button class="rg ${on ? 'on' : ''}" data-rg="${c}" aria-pressed="${on}"><img src="${consigneIcon(c)}" alt=""><b>${esc(CONSIGNES[c].court)}</b>${r.cache ? `<img class="cache" src="${im('ico_fouille')}" alt="${T('caché, à fouiller', 'hidden, needs a search')}">` : ''}
+          <span class="rk">${on ? T('Interdit', 'Banned') : `${esc(r.incident)}<br>${esc(r.freq)}`}</span></button>`; }).join('')}</div>
       <div class="rgcount ${ok ? '' : 'ko'}">${T(`<b>${k}</b> règle${k > 1 ? 's' : ''} (${min === max ? max + ' exigées' : `de ${min} à ${max}`}), file de <b>${file}</b> clients`, min === max ? `Rules: <b>${k}</b> (${max} required), line of <b>${file}</b> customers` : `Rules: <b>${k}</b> (${min} to ${max}), line of <b>${file}</b> customers`)}</div>
-      <h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(questCardHTML).join('')}</div>`, 'brs')}
+      <h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(q => questCardHTML(q, n.soiree > 2)).join('')}</div>`, 'brs')}
     <div class="foot"><button class="btn primary" id="open" ${ok ? '' : 'disabled'}>${ok ? T('Ouvrir la porte', 'Open the door') : k < min ? min - k > 1 ? T(`Encore ${min - k} règles`, `${min - k} more rules`) : T('Encore 1 règle', '1 more rule') : T('Trop de règles', 'Too many rules')}</button></div></div>`;
-  $('#brs').scrollTop = prev; wireScroll();
+  $('#brs').scrollTop = prev; wireScroll(); deplier();
   $('#etb').onclick = () => montrerEtoiles(m);
   if (!m.patron.vuEtoiles) { m.patron.vuEtoiles = true; montrerEtoiles(m, true); }
   $$('[data-rg]').forEach(b => b.onclick = () => {
@@ -2667,7 +2828,7 @@ function screenBriefingPatron() {
     sfx('epingle'); screenBriefingPatron();
   });
   if (!ok) return;
-  $('#open').onclick = () => { m.patron.last = n.consignes.slice(); G.n.queue = genQueue(G.rng, G.meta, G.n); G.n.idx = 0; screenPorte(); };
+  $('#open').onclick = () => { m.patron.last = n.consignes.slice(); ouvrir(); };
 }
 function screenFermee() {
   clearTimers(); playMusic('renvoye');
@@ -2686,30 +2847,28 @@ function screenFermee() {
 function screenBriefing() {
   musEntre();
   if (G.n.patron) { screenBriefingPatron(); return; }
-  const n = G.n, tutoAvant = !!(n.plan?.tuto && !G.ui.tutoDone?.briefing && !n.choix && !n.bonusChoix);
-  const lines = n.plan?.tuto && G.ui.tutoDone?.briefing && !G.ui.retry ? TEXTES.tuto.briefingApres : briefLines(n);
-  const showAll = true, more = G.ui.bubble < lines.length - 1;
+  const n = G.n, lines = briefLines(n), more = G.ui.bubble < lines.length - 1;
   setBg('bg_briefing', 'haut'); swapIn('briefing');
   const pending = !!(n.choix || n.bonusChoix);
   const choixHTML = n.choix ? `<h2>${T('À toi de choisir la règle', 'Your pick: one rule')}</h2><div class="choix">${n.choix.map(k => `<button class="opt" data-k="${k}"><span class="chip wax"><img src="${consigneIcon(k)}" alt="">${esc(CONSIGNES[k].txt)}</span>${esc(TEXTES.choix[k] || '')}</button>`).join('')}</div>` : '';
   const bonusHTML = n.bonusChoix ? `<h2>${T('Le contrat bonus', 'The bonus contract')}</h2><p class="pickhint">${T('Un seul des deux. Commission majorée de moitié.', 'Only one of the two. Commission raised by half.')}</p><div class="notes">${n.bonusChoix.map(q => `<button class="pick" data-q="${q.id}">${questCardHTML(Object.assign(clone(q), { com: Math.round(q.com * P.bonusMult), bonus: true }))}</button>`).join('')}</div>` : '';
-  const body = `${choixHTML}<h2>${T('Interdit ce soir', 'Banned tonight')}</h2><div class="chips">${n.consignes.map(k => `<span class="chip wax"><img src="${consigneIcon(k)}" alt="">${esc(CONSIGNES[k].txt)}</span>`).join('')}</div>
-    ${bonusHTML}<h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(questCardHTML).join('')}</div>`;
+  const body = `${rumeurHTML(n)}${choixHTML}<h2>${T('Interdit ce soir', 'Banned tonight')}</h2><div class="chips">${n.consignes.map(k => `<span class="chip wax"><img src="${consigneIcon(k)}" alt="">${esc(CONSIGNES[k].txt)}</span>`).join('')}</div>
+    ${bonusHTML}<h2>${T('Les contrats du tableau', 'Contracts on the board')}</h2><div class="notes">${n.quests.map(q => questCardHTML(q, n.soiree > 2)).join('')}</div>`;
   const sub = horsPartie() ? jourTexte(G.meta.jour) : n.fete ? T('Fête des moissons', 'Harvest Fair') : n.inspection ? T('Inspection de la garde', 'Guard inspection') : n.libre && !n.plan.intermede ? T('Soirée libre', 'Free night') : '';
   scr.innerHTML = hud() + `<div class="stage">
     <div class="head"><h1>${titreSoiree(n)}</h1>${sub ? `<span class="sub">${sub}</span>` : ''}</div>
-    ${horsPartie() ? `<p class="pickhint" style="margin:0">${T('Bénéfice et pourboires, +10 par contrat réussi, −15 par incident.', 'Profit and tips, +10 per completed contract, −15 per incident.')}<br>${T(`Bronze ${P.jour.medailles[0]}, argent ${P.jour.medailles[1]}, or ${P.jour.medailles[2]} points.`, `Bronze ${P.jour.medailles[0]}, silver ${P.jour.medailles[1]}, gold ${P.jour.medailles[2]} points.`)}</p>` : epargneHTML(G.meta)}
-    <div class="gustave" ${tutoAvant ? 'style="visibility:hidden"' : ''}>${gus('width:76px;height:76px')}
+    ${horsPartie() ? `<div class="mseuils">${['bronze', 'argent', 'or'].map((k, i) => `<span><img src="${im('medaille_' + k)}" alt="${nomMedaille(i + 1)}"><b>${P.jour.medailles[i]}</b></span>`).join('')}</div>
+      <p class="pickhint" style="margin:0;text-align:center">${T('Bénéfice et pourboires, +10 par contrat réussi, −15 par incident.', 'Profit and tips, +10 per completed contract, −15 per incident.')}</p>` : epargneHTML(G.meta)}
+    <div class="gustave">${gus('width:76px;height:76px')}
       <div class="bubble" id="bub">${esc(lines[Math.min(G.ui.bubble, lines.length - 1)])}${more ? `<span class="tap">${T('Touche la bulle pour la suite', 'Tap the bubble for more')}</span>` : ''}</div></div>
-    ${showAll ? sbox(body, 'brs') + `<div class="foot"><button class="btn primary" id="open" ${pending ? 'disabled' : ''}>${pending ? T('Choisis d’abord', 'Choose first') : T('Ouvrir la porte', 'Open the door')}</button></div>` : '<div style="flex:1"></div>'}
+    ${sbox(body, 'brs')}<div class="foot"><button class="btn primary" id="open" ${pending ? 'disabled' : ''}>${pending ? T('Choisis d’abord', 'Choose first') : T('Ouvrir la porte', 'Open the door')}</button></div>
   </div>`;
   $('#bub').onclick = () => { if (G.ui.bubble < lines.length - 1) { G.ui.bubble++; const b = $('#bub'); b.innerHTML = esc(lines[G.ui.bubble]) + (G.ui.bubble < lines.length - 1 ? `<span class="tap">${T('Touche la bulle pour la suite', 'Tap the bubble for more')}</span>` : ''); b.classList.remove('fade-in'); void b.offsetWidth; b.classList.add('fade-in'); } };
-  wireScroll();
+  wireScroll(); deplier();
   $$('[data-k]').forEach(b => b.onclick = () => { if (chooseConsigne(G.n, b.dataset.k)) { sfx('epingle'); screenBriefing(); } });
   $$('[data-q]').forEach(b => b.onclick = () => { if (chooseBonus(G.n, b.dataset.q)) { sfx('epingle'); screenBriefing(); } });
   if (pending) return;
-  if (tutoAvant) showTuto('briefing', () => { G.ui.bubble = 0; screenBriefing(); });
-  $('#open').onclick = () => { G.n.queue = genQueue(G.rng, G.meta, G.n); G.n.idx = 0; screenPorte(); };
+  $('#open').onclick = ouvrir;
 }
 /* ----- Porte ----- */
 function cardHTML(c, n) {
@@ -2725,10 +2884,11 @@ function cardHTML(c, n) {
   if (c.blesse) chips.push(`<span class="chip bad"><img class="ci" src="${IMG.badges.blesse}" alt="">${T('Blessé', 'Injured')}</span>`);
   if (c.searched && !c.traits.some(t => !TRAITS[t].visible && !c.alwaysVisible)) chips.push(`<span class="chip">${T('Rien à signaler', 'Nothing to report')}</span>`);
   if (G.ui.showHidden) c.traits.filter(t => !traitShown(c, t)).forEach(t => chips.push(`<span class="chip" style="border-style:dashed">${T('caché', 'hidden')} : ${esc(TRAITS[t].label)}</span>`));
-  return `<div class="stamp in">${T('Entre', 'Come in')}</div><div class="stamp out">${T('Pas ce soir', 'Not tonight')}</div>
+  const hi = enHistoire(G.meta, c) ? histoire(G.meta, c.habitue) : null;
+  return `${hi ? `<div class="ruban">${T('Histoire', 'Story')} <b>${hi.fait + 1} / ${hi.total}</b></div>` : ''}<div class="stamp in">${T('Entre', 'Come in')}</div><div class="stamp out">${T('Pas ce soir', 'Not tonight')}</div>
     <div class="portrait">${pic(c)}</div>
     <div class="name">${esc(c.nom)}</div>
-    <div class="arch">${esc(metierDe(c))}${c.habitue && !c.metier ? T(', habitué', ', regular') : ''}${c.visite ? ` · ${T('Visite', 'Visit')} ${c.visite}` : ''}</div>
+    <div class="arch">${esc(metierDe(c))}</div>
     <div class="cstats">${STATS.map(st => `<span class="s ${n.quests.some(q => q.thr[st]) ? 'need' : ''}"><img src="${IMG.stats[st]}" alt="${st}"><b>${stat(c, st)}</b></span>`).join('')}</div>
     <div class="chips" style="justify-content:center">${chips.join('') || `<span class="none">${T('Aucun badge', 'No badges')}</span>`}</div>
     ${c.habitue === 'isolde' && c.revealed.includes('sceau') ? `<div class="line note2">${esc(TEXTES.hab.isoldeFouille)}</div>` : c.habitue === 'anselme' && c.revealed.includes('recherche') ? `<div class="line note2">${esc(TEXTES.hab.anselmeFouille)}</div>` : c.line ? `<div class="line">${esc(c.line)}</div>` : ''}
@@ -2747,7 +2907,7 @@ function screenPorte() {
     <div class="qinfo"><span class="file">${T('File\u00a0:', 'Line:')} ${n.queue.length - n.idx}</span>${n.streak >= 2 ? `<span class="streak">${T('Série', 'Streak')} ×${n.streak}</span>` : ''}<div class="bar ${n.patience < P.patience.low ? 'low' : ''}" id="pat"><i style="width:${n.patience}%"></i></div><span class="lab">${T('patience', 'patience')}</span></div>
     <div class="cardzone" id="zone"><span class="edge l" id="edl">${T('Pas ce soir', 'Not tonight')}</span><span class="edge r" id="edr">${T('Entre', 'Come in')}</span>
       ${reste > 2 ? '<div class="pile p2"></div>' : ''}${reste > 1 ? '<div class="pile p1"></div>' : ''}
-      ${c ? `<div class="card enter" id="card">${cardHTML(c, n)}</div>` : ''}</div>
+      ${c ? `<div class="card enter${enHistoire(G.meta, c) ? ' hist' : ''}" id="card">${cardHTML(c, n)}</div>` : ''}</div>
     <div class="acts"><button class="act no" id="a-no" aria-label="${T('Pas ce soir', 'Not tonight')}">${ICON.no}</button>
       <button class="act fou" id="a-fou" aria-label="${T('Fouiller', 'Search')}" ${fouille && c && !c.searched ? '' : 'disabled'}><img src="${im('ico_fouille')}" alt="">−${P.patience.fouille}</button>
       <button class="act yes" id="a-yes" aria-label="${T('Faire entrer', 'Let in')}">${ICON.yes}</button></div>
@@ -2760,8 +2920,10 @@ function screenPorte() {
   $('#a-no').onclick = () => flyCard(c, false);
   $('#a-yes').onclick = () => flyCard(c, true);
   $('#a-fou').onclick = () => { if (!G.ui.paused && !c.searched) { doFouille(c); $('#a-fou').disabled = true; } };
-  const tutoArme = () => { if (c.traits.includes('arme') && n.consignes.includes('C1')) showTuto('arme'); };
-  if (n.idx === 0) showTuto('porte', tutoArme); else tutoArme();
+  if (enHistoire(G.meta, c)) { if (!dejaVu(G.meta, c.habitue)) rencontre(c); else sfx('histoire'); }
+  // première soirée : une seule phrase à la fois, au moment où elle sert
+  if (n.idx === 0) showTuto('porte'); else if (c.traits.includes('arme') && n.consignes.includes('C1') && n.plan?.tuto && !G.ui.tutoDone?.arme) showTuto('arme');
+  else { const etape = { 2: 'stats', 3: 'confiance', 5: 'file' }[n.idx]; if (etape) showTuto(etape); }
   G.tick = setInterval(() => {
     // jeu en arrière-plan (autre appli, onglet caché, écran verrouillé) : la file attend aussi
     if (G.ui.paused || document.hidden) return;
@@ -2780,16 +2942,34 @@ function updatePatience() {
   const n = G.n;
   if (n.patience < P.patience.low && !n.presse && !n.fete && !n.inspection && n.patience > 0) { n.presse = true; musSoiree('porte'); }
 }
-/** Décision par bouton : même effet qu'un glissement complet. */
+/** Décision par bouton : le tampon tombe, le client réagit, puis la carte part. */
 function flyCard(c, enter) {
   const card = $('#card');
   if (!card || G.ui.paused || G.ui.deciding) return;
   G.ui.deciding = true;
-  $(`.stamp.${enter ? 'in' : 'out'}`, card).style.opacity = 1;
+  $(`.stamp.${enter ? 'in' : 'out'}`, card).classList.add('tombe');
+  later(() => partir(card, enter), P.reaction);
+  onDecision(c, enter);
+}
+function partir(card, enter) {
   card.classList.add('fly');
   card.style.transform = `translate(${enter ? 480 : -480}px, 40px) rotate(${enter ? 24 : -24}deg)`;
   card.style.opacity = 0;
-  onDecision(c, enter);
+}
+/** Comment le client prend la décision : une humeur (pastille) et une réplique qui parle de lui. */
+function reaction(c, enter, res) {
+  const R = TEXTES.refusDe, faute = visibleFaults(c, G.n.consignes, 0)[0], t = faute && CONSIGNES[faute].trait;
+  if (enter) return res.kind === 'badIn' ? { humeur: 'ruse', texte: rnd(TEXTES.ruse) } : { humeur: 'joie', texte: rnd(TEXTES.merci) };
+  if (t && R[t]) return { humeur: ['capuche', 'recherche', 'bourseVide'].includes(t) ? 'fuite' : 'colere', texte: rnd(R[t]) };
+  if (c.arch === 'noble') return { humeur: 'colere', texte: rnd(R.noble) };
+  return res.kind === 'okOut' ? { humeur: 'triste', texte: rnd(R.juste) } : { humeur: 'colere', texte: rnd(TEXTES.refus) };
+}
+function pastille(humeur, enter) {
+  $$('.humeur').forEach(e => e.remove());
+  const z = $('#zone'); if (!z) return;
+  const e = document.createElement('div'); e.className = `humeur ${humeur} ${enter ? 'd' : 'g'}`; e.innerHTML = HUMEURS[humeur];
+  const a = app.getBoundingClientRect(), b = z.getBoundingClientRect(); e.style.top = ((b.top - a.top) / G.scale + 26) + 'px';
+  app.appendChild(e); setTimeout(() => e.remove(), 1300);
 }
 function bindCard(card, c, fouille) {
   let sx = 0, sy = 0, dx = 0, active = false, lp = null, moved = false, w = 1;
@@ -2825,9 +3005,7 @@ function bindCard(card, c, fouille) {
     $('#g-conf')?.classList.remove('blink');
     if (moved && Math.abs(dx) > w * P.swipeFrac && !G.ui.deciding) {
       const enter = dx > 0; G.ui.deciding = true;
-      card.classList.add('fly');
-      card.style.transform = `translate(${enter ? 480 : -480}px, 40px) rotate(${enter ? 24 : -24}deg)`;
-      card.style.opacity = 0;
+      partir(card, enter);
       onDecision(c, enter);
     } else if (moved) reset();
   };
@@ -2844,7 +3022,7 @@ function doFouille(c) {
   sfx('fouille');
   card.classList.add('reveal');
   later(() => {
-    const nc = document.createElement('div'); nc.className = 'card'; nc.id = 'card';
+    const nc = document.createElement('div'); nc.className = 'card' + (enHistoire(G.meta, c) ? ' hist' : ''); nc.id = 'card';
     nc.innerHTML = cardHTML(c, G.n);
     card.replaceWith(nc); bindCard(nc, c, false); updatePatience();
   }, 250);
@@ -2853,11 +3031,13 @@ function onDecision(c, enter) {
   const n = G.n, m = G.meta, conf0 = n.confiance, rep0 = m.rep;
   const res = decide(n, m, c, enter);
   G.ui.cardT = 0; buzz(res.conf < 0 ? [20, 60, 20] : 15);
-  say(rnd(enter ? TEXTES.merci : TEXTES.refus), !enter);
+  const re = reaction(c, enter, res);
+  pastille(re.humeur, enter);
+  if (res.histoire) souvenir(c, enter); else say(re.texte, !enter, enter ? 'd' : 'g');
   sfx(enter ? 'entre' : 'refuse');
   scr.classList.remove('shake'); void scr.offsetWidth; scr.classList.add('shake');
   if (res.conf < 0) { toast(rnd(TEXTES.reac[res.kind])); sfx('patron_non'); }
-  else if (res.kind === 'badOut' && Math.random() < 0.5) { toast(rnd(TEXTES.reac.badOut)); sfx('patron_ok'); }
+  else if (res.kind === 'badOut' && Math.random() < 0.5) sfx('patron_ok'); // le client répond déjà : une seule bulle à la fois
   if (res.tip) { banner(T(`Série de ${res.streak} ! Gustave te glisse ${res.tip} or.`, `Streak of ${res.streak}! Gustave slips you ${res.tip} gold.`)); setTimeout(() => sfx('serie'), 200); }
   later(() => {
     const full = n.salle.length >= m.places;
@@ -2866,7 +3046,7 @@ function onDecision(c, enter) {
     screenPorte();
     popDelta('g-conf', n.confiance - conf0); popDelta('g-rep', m.rep - rep0);
     if (n.confiance < 20 && conf0 >= 20) toast(TEXTES.reac.low[0]);
-  }, P.nextDelay);
+  }, res.histoire ? P.nextDelay * 3 : P.nextDelay);
 }
 function endDoor() {
   clearTimers();
@@ -2877,18 +3057,23 @@ function endDoor() {
 }
 
 /* ----- Salle ----- */
+/** Le prochain à faire des siennes : il s'agite juste avant (jamais pour une faute cachée, qui doit rester une surprise). */
+const louche = c => { const p = G.n.pending[0]; return !!p && p.cid === c.id && !p.hidden && incidentDue(G.n.actions + 1); };
+/** Habitué dont l'histoire a avancé ce soir : son cadre reste doré en salle. */
+const passeCeSoir = c => !!c.habitue && !horsPartie() && passages(G.meta, c.habitue).some(x => x.s === G.n.soiree);
 function tileHTML(c, i) {
   if (!c) return `<div class="tile empty" data-seat="${i}">${T('Place libre', 'Free seat')}</div>`;
   const q = questOf(G.n, c);
   const tags = [];
-  if (q) tags.push(`<span class="tag q">${T('Quête', 'Quest')}</span>`);
-  const etat = c.ivre ? T('ivre', 'drunk') : c.blesse ? T('blessé', 'injured') : c.explose ? T('sonné', 'dazed') : '';
-  if (c.envie) tags.push(`<span class="want">${esc(DRINKS.find(d => d.id === c.envie).court)}${EN ? '' : ' '}?</span>`);
+  if (q) tags.push(`<span class="tag q">${T('Engagé', 'Hired')}</span>`);
+  const etat = c.ivre ? [T('ivre', 'drunk'), 'ivre'] : c.blesse ? [T('blessé', 'injured'), 'blesse'] : c.explose ? [T('sonné', 'dazed'), 'magie'] : null;
+  if (louche(c)) tags.push('<span class="tag alerte">!</span>');
+  if (c.envie) tags.push(`<span class="want"><img src="${IMG.boissons[c.envie]}" alt="${esc(DRINKS.find(d => d.id === c.envie).court)}"></span>`);
   const dots = '●'.repeat(c.verres) + '○'.repeat(P.maxVerres - c.verres);
-  return `<div class="tile ${q ? 'onq' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
-    <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat">${etat}</span>` : ''}
-      <div class="id"><div class="nm">${esc(prenom(c))}</div><div class="inf">${ORC(bourseRestante(c))} ${dots}</div></div></div>
-    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' up' : ''}"><i>${SN(s)}</i><b>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
+  return `<div class="tile ${q ? 'onq' : ''}${passeCeSoir(c) ? ' hist' : ''}${louche(c) ? ' louche' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
+    <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat"><img src="${IMG.badges[etat[1]]}" alt="${etat[0]}"></span>` : ''}
+      <div class="id"><div class="nm${prenom(c).length > 8 ? ' long' : ''}">${esc(prenom(c))}</div><div class="inf">${ORI(bourseRestante(c))}<span>${dots}</span></div></div></div>
+    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' up' : ''}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
 }
 function questHTML(q) {
   const team = teamOf(G.n, q.id);
@@ -2897,7 +3082,7 @@ function questHTML(q) {
     const c = team[i];
     slots.push(c ? `<div class="slot full" data-unassign="${c.id}" title="${T('Toucher pour retirer', 'Tap to remove')}">${slotPic(c)}</div>` : '<div class="slot">+</div>');
   }
-  const sums = Object.entries(q.thr).map(([s, v]) => { const t = teamSum(team, s); return `<span class="${t >= v && team.length === q.n ? 'ok' : 'ko'}">${SN(s)} ${t}/${v}</span>`; }).join(' ');
+  const sums = Object.entries(q.thr).map(([s, v]) => { const t = teamSum(team, s); return `<span class="${t >= v && team.length === q.n ? 'ok' : 'ko'}"><img src="${IMG.stats[s]}" alt="${SN(s)}">${t}/${v}</span>`; }).join('');
   const ch = chance(team, q);
   const chc = ch >= 85 ? 'hi' : ch ? 'mid' : '';
   return `<div class="quest parch" data-drop="quest" data-qid="${q.id}">
@@ -2908,9 +3093,9 @@ function drinkHTML(d) {
   const m = G.meta, n = G.n;
   const owned = d.base || m.owned.includes(d.id);
   const broken = n.unavailable.includes(d.id);
-  if (!owned) return `<div class="drink off"><div class="ic">${ICON.lock}</div><b>${esc(d.court)}</b><span>${T('Atelier', 'Workshop')}, ${ORC(d.cout)}</span></div>`;
+  if (!owned) return `<div class="drink off" data-off="${d.id}"><div class="ic">${ICON.lock}</div><b>${esc(d.court)}</b><span>${ORI(d.cout)}</span></div>`;
   return `<div class="drink ${broken ? 'broken' : ''}" ${broken ? '' : `data-drag="drink" data-did="${d.id}"`}>${d.alc ? `<i class="alc-tag">${T('alcool', 'alcohol')}</i>` : ''}
-    ${IMG.boissons[d.id] ? `<div class="ic img"><img src="${IMG.boissons[d.id]}" alt=""></div>` : `<div class="ic ${d.alc ? 'alc' : ''}">${SN(d.stat)}</div>`}<b>${esc(d.court)}</b><span>${ORC(d.prix)} · +${d.bonus} ${SN(d.stat)}</span></div>`;
+    ${IMG.boissons[d.id] ? `<div class="ic img"><img src="${IMG.boissons[d.id]}" alt=""></div>` : `<div class="ic ${d.alc ? 'alc' : ''}">${SN(d.stat)}</div>`}<b>${esc(d.court)}</b><span>${ORI(d.prix)}&nbsp; +${d.bonus}<img src="${IMG.stats[d.stat]}" alt="${SN(d.stat)}"></span></div>`;
 }
 function screenSalle() {
   clearTimers(); musSoiree('salle');
@@ -2923,11 +3108,12 @@ function screenSalle() {
   scr.innerHTML = hud() + `
     <div class="shead"><b>${titreSoiree(n)}</b><span class="warn">${n.pending.length ? T('Ça sent les ennuis…', 'Trouble is brewing…') : ''}</span></div>
     <div class="grid ${m.places > 9 ? 'dense' : ''} ${tab === 'quetes' ? needClasses(n) : ''}" id="grid">${seats.map(tileHTML).join('')}</div>
-    <div class="tabs"><button id="t-c" class="${tab === 'comptoir' ? 'on' : ''}">${T('Comptoir', 'Bar')}</button><button id="t-q" class="${tab === 'quetes' ? 'on' : ''}">${T('Quêtes', 'Quests')} (${n.quests.length})</button></div>
+    <div class="tabs"><button id="t-c" class="${tab === 'comptoir' ? 'on' : ''}">${T('Comptoir', 'Bar')}</button><button id="t-q" class="${tab === 'quetes' ? 'on' : ''}">${T('Contrats', 'Contracts')} (${n.quests.length})</button></div>
     <div class="panel">${tab === 'comptoir' ? `<div class="drinks">${DRINKS.map(drinkHTML).join('')}</div>` : `<div class="quests">${n.quests.map(questHTML).join('')}</div>`}</div>
     <div class="foot"><button class="btn danger" id="close">${T('Fermer la taverne', 'Close the tavern')}</button></div>`;
   $('#t-c').onclick = () => { G.ui.tab = 'comptoir'; screenSalle(); };
   $('#t-q').onclick = () => { G.ui.tab = 'quetes'; screenSalle(); };
+  $$('[data-off]').forEach(e => e.onclick = () => banner(T('À acheter à l’Atelier, après la fermeture.', 'Buy it at the Workshop, after closing.')));
   $('#close').onclick = askClose;
   $$('[data-unassign]').forEach(el => el.addEventListener('pointerup', () => {
     const c = n.salle.find(x => x.id === el.dataset.unassign); unassign(n, c); afterAction();
@@ -2979,7 +3165,7 @@ function startDrag(e, el) {
   const up = ev => {
     el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
     G.ui.dragging = false;
-    if (!started) { if (client) showFiche(client); return; }
+    if (!started) { if (client) showFiche(client); else banner(T('Glisse la boisson sur un client.', 'Drag the drink onto a guest.')); return; }
     ghost.remove();
     if (over) over.classList.remove('over');
     if (drink && over) {
@@ -3045,12 +3231,13 @@ function showFiche(c) {
   o.innerHTML = `<div class="box parch fade-in"><div style="display:flex;gap:12px;align-items:center"><div class="portrait" style="width:68px;height:68px;font-size:28px">${pic(c)}</div>
     <div><div class="nm">${esc(c.nom)}</div><div style="font-style:italic;color:var(--encre2)">${esc(metierDe(c))}${c.retour ? T(', retour de quête', ', back from a quest') : ''}${c.blesse ? T(', blessé', ', injured') : ''}</div></div></div>
     <div class="stats">${STATS.map(s => `<div>${SN(s)}<b>${stat(c, s)}</b>${c.bonus[s] ? '+' + c.bonus[s] + T(' ce soir', ' tonight') : '&nbsp;'}</div>`).join('')}</div>
+    ${passeCeSoir(c) ? `<div class="row"><span>${T('Son histoire', 'Story')}</span><i class="lead"></i><b class="v">${histoire(G.meta, c.habitue).fait} / ${histoire(G.meta, c.habitue).total}</b></div>` : ''}
     <div class="row"><span>${T('Bourse restante', 'Purse left')}</span><i class="lead"></i><b class="v">${bourseRestante(c)} ${OR}</b></div>
     <div class="row"><span>${T('Verres', 'Drinks')}</span><i class="lead"></i><b class="v">${c.verres} / ${P.maxVerres}${c.ivre ? T(', ivre (−2 AGI)', ', drunk (−2 AGI)') : ''}</b></div>
     <div class="row"><span>${T('Envie', 'Wants')}</span><i class="lead"></i><b class="v">${c.envie ? esc(DRINKS.find(d => d.id === c.envie).nom) : '—'}</b></div>
-    <div class="row"><span>${T('Quête', 'Quest')}</span><i class="lead"></i><b class="v">${q ? esc(G.n.quests.find(x => x.id === q).nom) : '—'}</b></div>
+    <div class="row"><span>${T('Contrat', 'Contract')}</span><i class="lead"></i><b class="v">${q ? esc(G.n.quests.find(x => x.id === q).nom) : '—'}</b></div>
     <div class="chips" style="margin-top:10px">${shownTraits(c).map(t => `<span class="chip">${esc(TRAITS[t].label)}</span>`).join('')}</div>
-    <div style="margin-top:14px;text-align:center;font-size:13px;font-style:italic;color:var(--encre2)">${T('Touche pour fermer', 'Tap to close')}</div></div>`;
+    <div style="margin-top:14px;text-align:center;font-size:14px;font-style:italic;color:var(--encre2)">${T('Touche pour fermer', 'Tap to close')}</div></div>`;
   o.addEventListener('pointerup', () => o.remove());
   app.appendChild(o);
 }
@@ -3075,7 +3262,7 @@ function doClose() {
   if (!late.length) { screenBilan(); return; }
   setBg(salleBg(), 'sombre'); swapIn('service');
   scr.innerHTML = hud() + `<div class="stage"><div class="head"><h1>${T('Pendant le service…', 'During service…')}</h1></div>
-    ${sbox(late.map(r => `<div class="ledger parch fade-in"><b style="font-family:var(--display);font-weight:400;font-size:22px;color:var(--rouge)">${esc(r.titre)}</b><div style="margin-top:4px;font-size:15px">${esc(r.texte)}</div></div>`).join(''), 'svc')}
+    ${sbox(late.map(r => `<div class="ledger parch fade-in"><b style="font-family:var(--display);font-weight:400;font-size:22px;color:var(--rouge)">${esc(r.titre)}</b><div style="margin-top:4px;font-size:16px">${esc(r.texte)}</div></div>`).join(''), 'svc')}
     <div class="foot"><button class="btn primary" id="go">${T('Voir le bilan', 'See the results')}</button></div></div>`;
   wireScroll();
   $('#go').onclick = screenBilan;
@@ -3095,26 +3282,32 @@ function screenBilan() {
   const row = (l, v, cls) => { blocks.push(`<div class="row fade-in" style="animation-delay:${t.toFixed(2)}s"><span>${esc(l)}</span><i class="lead"></i><span class="v ${cls || ''}">${esc(v)}</span></div>`); t += 0.35; };
   row(T('Recettes des boissons', 'Drink sales'), `${b.recettes} ${OR}`);
   for (const r of b.results) {
-    if (!r.parti) { row(r.q.nom, T('pas d’équipe', 'no team'), 'mu-c'); continue; }
-    blocks.push(`<div class="reveal-q fade-in" style="animation-delay:${t.toFixed(2)}s"><b>${esc(r.q.nom)}</b> <span style="font-size:13px;font-style:italic;color:var(--encre2)">${T(`${r.ch} % de chances`, `${r.ch}% chance`)}</span>
+    if (!r.parti) continue;
+    blocks.push(`<div class="reveal-q fade-in" style="animation-delay:${t.toFixed(2)}s"><b>${esc(r.q.nom)}</b> <span style="font-size:14px;font-style:italic;color:var(--encre2)">${T(`${r.ch} % de chances`, `${r.ch}% chance`)}</span>
       <div class="gauge"><div class="zone" style="width:${r.ch}%"></div><div class="mark" style="--to:${r.roll.toFixed(1)}%;animation-delay:${(t + 0.3).toFixed(2)}s"></div></div>
       <div class="fade-in" style="animation-delay:${(t + 1.45).toFixed(2)}s"><span class="res ${r.ok ? 'ok-c' : 'ko-c'}">${r.ok ? T(`Réussie : +${r.q.com} or, +${r.q.rep} ★`, `Success: +${r.q.com} gold, +${r.q.rep} ★`) : T('Échouée : −3 ★', 'Failed: −3 ★')}</span><div class="rec">${esc(r.recit)}</div></div></div>`);
     sounds.push([t + 1.4, r.ok ? 'reussite' : 'echec']);
     t += 2;
   }
+  const seuls = b.results.filter(r => !r.parti).length;
+  if (seuls) row(T('Contrats sans équipe', 'Contracts without a team'), `${seuls}`, 'mu-c');
   if (b.suites.length) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${T('Demain au tableau', 'On the board tomorrow')}${T(' : ', ': ')}${b.suites.map(id => esc(QUESTS.find(q => q.id === id).nom)).join(', ')}</div>`); t += 0.35; }
-  if (b.cave) row(T('Cave voûtée', 'Vaulted cellar'), `+${b.cave} ${OR}`);
-  if (b.tisanes) row(T('Tisanes de Frère Anselme', 'Brother Anselme’s teas'), `+${b.tisanes} ${OR}`);
-  if (b.chambres) row(T('Chambres', 'Guest rooms'), `+${b.chambres} ${OR}`);
+  // plusieurs petites rentrées : une ligne pour le total, le détail en dessous
+  const groupe = (titre, unite, l) => { l = l.filter(x => x[1]); if (l.length < 2) { l.forEach(([n, v]) => row(n, `+${v} ${unite}`)); return; }
+    row(titre, `+${l.reduce((a, x) => a + x[1], 0)} ${unite}`); blocks.push(`<div class="fdet fade-in" style="animation-delay:${(t - 0.2).toFixed(2)}s">${l.map(([n, v]) => `${esc(n)} ${v}`).join(', ')}</div>`); };
+  groupe(T('La maison', 'The house'), OR, [[T('Cave voûtée', 'Vaulted cellar'), b.cave], [T('Tisanes de Frère Anselme', 'Brother Anselme’s teas'), b.tisanes], [T('Chambres', 'Guest rooms'), b.chambres]]);
   if (b.vol) row(T('Vols', 'Thefts'), `−${b.vol} ${OR}`, 'ko-c');
   const doubler = b.tips > 0 && BOUTIQUE.possible(b.soiree);
   if (b.tips) row(b.frais ? T('Pourboires', 'Tips') : T('Pourboires, dans ta poche', 'Tips, in your pocket'), `+${b.tips} ${OR}`, 'ok-c');
   if (doubler) blocks.push(`<div class="fade-in dbl" id="dbl" style="animation-delay:${(t - 0.1).toFixed(2)}s">${BOUTIQUE.pack() ? '' : `<button class="btn small" id="b-dbl">${BOUTIQUE.etiquette(T(`Doubler les pourboires : +${b.tips} or`, `Double the tips: +${b.tips} gold`))}</button>`}</div>`);
   if (b.frais) { row(T('Frais du soir', 'Running costs'), `−${b.frais.total} ${OR}`, 'ko-c'); blocks.push(`<div class="fdet fade-in" style="animation-delay:${(t - 0.2).toFixed(2)}s">${T(`loyer ${b.frais.loyer}, gages ${b.frais.gages}, taxe ${b.frais.taxe}`, `rent ${b.frais.loyer}, wages ${b.frais.gages}, tax ${b.frais.taxe}`)}</div>`); }
-  if (b.barde) row(T('Un barde a chanté', 'A bard sang'), `+${b.barde} ★`);
-  if (b.trophees) row(T('Les trophées impressionnent', 'The trophies impress'), `+${b.trophees} ★`);
-  if (b.scene) row(T('La scène des bardes', 'The bards’ stage'), `+${b.scene} ★`);
-  for (const a of b.arcs) { blocks.push(`<div class="arc fade-in" style="animation-delay:${t.toFixed(2)}s">${esc(a)}</div>`); sounds.push([t, 'reussite']); t += 0.6; }
+  groupe(T('L’ambiance', 'The atmosphere'), '★', [[T('Un barde a chanté', 'A bard sang'), b.barde], [T('Les trophées impressionnent', 'The trophies impress'), b.trophees], [T('La scène des bardes', 'The bards’ stage'), b.scene]]);
+  // les histoires qui ont avancé ce soir : une ligne par personnage, à toucher pour ouvrir le carnet
+  for (const who of HISTOIRES.filter(w => passages(G.meta, w).some(x => x.s === b.soiree))) {
+    const f = b.fins.find(x => x.who === who), h = histoire(G.meta, who), ok = passages(G.meta, who).slice(-1)[0].ok;
+    blocks.push(`<button class="hbil fade-in ${f ? 'fini' : ''}" data-hist="${who}" style="animation-delay:${t.toFixed(2)}s"><img src="${histPortrait(G.meta, who)}" alt=""><span><b>${esc(HIST_NOM[who])}</b>${f ? T('Son histoire s’achève ce soir', 'The story ends tonight') : ok ? T('La porte s’est ouverte', 'You opened the door') : T('La porte est restée fermée', 'You kept the door shut')}</span>${pointsHist(h)}</button>`);
+    sounds.push([t, f ? 'reussite' : 'histoire']); t += 0.5;
+  }
   blocks.push(`<div class="row tot fade-in" style="animation-delay:${t.toFixed(2)}s"><span>${T('Bénéfice net', 'Net profit')}</span><i class="lead"></i><span class="v">${b.net} ${OR}</span></div>`); t += 0.35;
   if (b.duel) {
     const d = b.duel, R = TEXTES.renard;
@@ -3128,11 +3321,11 @@ function screenBilan() {
       ${b.humeur.record ? `<div class="arc" style="margin-top:8px">${T('Record de la taverne pour une soirée !', 'Best night ever for the tavern!')}</div>` : ''}
       ${b.humeur.fermee ? `<div class="arc" style="margin-top:8px;background:linear-gradient(180deg,#c24b40,#8e2820);color:#fbe9d0;border-color:#4f1511">${esc(TEXTES.patron.bourg.fermee)}</div>` : ''}</div>`); t += 0.4;
   } else blocks.push(`<div class="fade-in" style="animation-delay:${t.toFixed(2)}s"><div class="row"><span>${T('Réputation', 'Reputation')}</span><i class="lead"></i><b class="v">${b.repAvant} → ${b.repApres} ★</b></div>
-    <div class="ebar"><div style="font-size:14px;color:var(--encre2);margin-bottom:4px">${T('Ton épargne', 'Your savings')}${T(' : ', ': ')}<b style="color:var(--encre)">${G.meta.epargne} / ${P.rachat} ${OR}</b>, +<span id="cesoir">${b.sav + b.tips}</span> ${T('ce soir', 'tonight')}${b.bestStreak >= 3 ? T(`. Meilleure série : ${b.bestStreak}`, `. Best streak: ${b.bestStreak}`) : ''}</div>
+    <div class="ebar"><div style="font-size:15px;color:var(--encre2);margin-bottom:4px">${T('Ton épargne', 'Your savings')}${T(' : ', ': ')}<b style="color:var(--encre)">${G.meta.epargne} / ${P.rachat} ${OR}</b>, +<span id="cesoir">${b.sav + b.tips}</span> ${T('ce soir', 'tonight')}${b.bestStreak >= 3 ? T(`. Meilleure série : ${b.bestStreak}`, `. Best streak: ${b.bestStreak}`) : ''}</div>
     <div class="bar"><i style="width:${Math.min(100, G.meta.epargne / P.rachat * 100)}%"></i></div></div></div>`);
   t += 0.4;
   const gust = b.humeur ? `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px"><div class="portrait" style="width:52px;height:52px"><img src="${im('bourgmestre')}" alt="${T('Le bourgmestre', 'The mayor')}"></div><div class="bubble">${esc(b.humeur.fermee ? TEXTES.patron.bourg.fermee : rnd(TEXTES.patron.bourg[G.n.incidentsCount === 0 ? 'belle' : G.n.incidentsCount >= 3 ? 'mauvaise' : 'correcte']))}</div></div>`
-    : `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px">${gus('width:52px;height:52px')}<div class="bubble">${esc(b.rachat ? TEXTES.passation[0] : b.attente ? TEXTES.attente : b.moitie ? TEXTES.bilan.moitie : rnd(TEXTES.bilan[b.cat]))}</div></div>`;
+    : `<div class="gustave fade-in" style="animation-delay:${t.toFixed(2)}s;margin-top:4px">${gus('width:52px;height:52px')}<div class="bubble">${esc(b.soiree === 1 ? TEXTES.tuto.rachat : b.rachat ? TEXTES.passation[0] : b.attente ? TEXTES.attente : b.moitie ? TEXTES.bilan.moitie : rnd(TEXTES.bilan[b.cat]))}</div></div>`;
   const pied = () => b.rachat ? `<button class="btn primary" id="next">${T('Parler à Gustave', 'Talk to Gustave')}</button>`
     : achatsPossibles(G.meta) ? `<button class="btn small" id="skip">${T('Soirée suivante', 'Next night')}</button><button class="btn primary" id="next">${achatsPossibles(G.meta) > 1 ? T(`Atelier, ${achatsPossibles(G.meta)} achats`, `Workshop, ${achatsPossibles(G.meta)} purchases`) : T('Atelier, 1 achat', 'Workshop, 1 purchase')}</button>`
     : `<button class="btn small" id="next">${T('Atelier', 'Workshop')}</button><button class="btn primary" id="skip">${T('Soirée suivante', 'Next night')}</button>`;
@@ -3141,15 +3334,21 @@ function screenBilan() {
     ${sbox(`<div class="ledger parch">${blocks.join('')}</div>${gust}`, 'bil')}
     <div class="foot">${pied()}</div></div>`;
   wireScroll();
+  $$('[data-hist]', scr).forEach(e => e.onclick = () => montrerHistoire(e.dataset.hist));
   sounds.forEach(([at, name]) => later(() => sfx(name), at * 1000));
   $('#bil').addEventListener('pointerdown', () => { $('#bil').classList.add('skip'); clearTimers(); setTimeout(() => wireScroll(), 50); }, { once: true });
+  for (const k of b.etoiles) MESURE.noter('etoile_' + k);
+  if (b.fins.length) MESURE.noter('histoire');
+  // l'avis Google se demande après une belle soirée, jamais après un renvoi, une perte ou une pub
+  const contente = b.cat === 'belle' && !G.n.renvoi && !G.n.sursis && !(b.duel && !b.duel.gagnee);
+  const quitter = async suite => { if (contente && await MESURE.avis(b.soiree)) { suite(); return; } BOUTIQUE.entreSoirees(b.soiree, suite); };
   const brancher = () => {
     // la pub imposée se place juste après le bilan (pause naturelle admise par Google Play), jamais au début d'une soirée ni au rachat
     // scènes à voir avant la suite : victoire sur le Renard, puis visite de Gustave
-    const scenes = [b.duel && b.duel.fin === 'victoire' ? screenVictoire : null, b.etoiles.includes(5) ? screenLegende : null].filter(Boolean);
-    if (scenes.length) { $$('.foot button', scr).forEach(x => x.onclick = () => scenes.reduceRight((suite, sc) => () => sc(suite), x.id === 'skip' ? nextNight : screenAtelier)()); return; }
-    $('#next').onclick = () => { if (b.rachat) screenPassation(); else BOUTIQUE.entreSoirees(b.soiree, screenAtelier); };
-    const sk = $('#skip'); if (sk) sk.onclick = () => BOUTIQUE.entreSoirees(b.soiree, nextNight);
+    const scenes = [...b.fins.map(f => suite => screenFinHistoire(f, suite)), b.duel && b.duel.fin === 'victoire' ? screenVictoire : null, b.etoiles.includes(5) ? screenLegende : null].filter(Boolean);
+    if (scenes.length) { $$('.foot button', scr).forEach(x => x.onclick = () => scenes.reduceRight((suite, sc) => () => sc(suite), x.id === 'skip' ? nextNight : b.rachat ? screenPassation : screenAtelier)()); return; }
+    $('#next').onclick = () => { if (b.rachat) screenPassation(); else quitter(screenAtelier); };
+    const sk = $('#skip'); if (sk) sk.onclick = () => quitter(nextNight);
   };
   brancher();
   /** Pourboires doublés : l'or va au même endroit que les pourboires, et l'écran suit (épargne, bouton du rachat). */
@@ -3199,15 +3398,87 @@ function screenAtelier() {
       screenAtelier(); banner(`${u.nom}${T(' : ', ': ')}${u.effet}.`); }
     else banner(r.why);
   });
+  $$('[data-hist]', scr).forEach(e => e.onclick = () => montrerHistoire(e.dataset.hist));
   $('#next').onclick = nextNight;
 }
 function registreHTML(m) {
   const vs = (m.veterans || []).slice().sort((a, b) => b.exploits - a.exploits);
-  if (!vs.length) return `<div class="empty-note">${T('Personne encore. Un aventurier qui réussit une quête entre au registre, et revient de temps en temps avec ce qu’il a gagné.', 'Nobody yet. An adventurer who succeeds at a quest goes into the register, and comes back now and then with what they gained.')}</div>`;
-  return `<div class="ups">${vs.map(v => { const c = { nom: v.nom, arch: v.arch }; const src = portraitOf(c);
+  const carnet = `<h2>${T('Les histoires', 'The stories')}</h2>${histoiresHTML(m)}<h2>${T('Les vétérans', 'The veterans')}</h2>`;
+  if (!vs.length) return carnet + `<div class="empty-note">${T('Personne encore. Un aventurier qui réussit une quête entre au registre, et revient de temps en temps avec ce qu’il a gagné.', 'Nobody yet. An adventurer who succeeds at a quest goes into the register, and comes back now and then with what they gained.')}</div>`;
+  return carnet + `<div class="ups">${vs.map(v => { const c = { nom: v.nom, arch: v.arch }; const src = portraitOf(c);
     return `<div class="vet parch"><div class="portrait">${src ? `<img src="${src}" alt="">` : esc(ARCH[v.arch === 'garde' ? 'mercenaire' : v.arch].nom[0])}</div>
       <div class="t"><b>${esc(v.nom)}</b><span>${ARCH[v.arch].nom}, <span class="stars">${'★'.repeat(Math.min(v.exploits, P.veteran.cap))}</span> ${v.exploits > 1 ? T(`${v.exploits} exploits`, `${v.exploits} feats`) : T('1 exploit', '1 feat')}</span>
       <div class="vs">${STATS.map(st => `<span>${SN(st)} <b>${v.base[st]}</b></span>`).join('')}</div></div></div>`; }).join('')}</div>`;
+}
+/* ----- Histoires des habitués ----- */
+const histPortrait = (m, who) => im(who === 'borin' ? (m.arcs.borin >= 4 ? 'borin_heros' : 'borin_ivre') : who);
+const pointsHist = h => `<i class="hpts">${Array.from({ length: h.total }, (_, i) => `<i class="${i < h.fait ? 'on' : ''}"></i>`).join('')}</i>`;
+/** Le texte de fin de son histoire, selon la fin obtenue. */
+const texteFin = (who, fin) => { const f = TEXTES.histoires[who].fin; return typeof f === 'string' ? f : f[fin]; };
+/** Première fois qu'un habitué se présente : on le découvre en grand avant de décider. */
+function rencontre(c) {
+  const who = c.habitue, H = TEXTES.histoires[who], m = G.meta;
+  G.ui.paused = true; sfx('rencontre');
+  const o = document.createElement('div'); o.className = 'ov renc';
+  o.innerHTML = `<div class="rcadre"><img src="${histPortrait(m, who)}" alt=""></div><span class="sur">${T('Une histoire commence', 'A story begins')}</span><b class="qui">${esc(HIST_NOM[who])}</b>
+    <p>${esc(H.intro)}</p><p class="att">${esc(H.attend)}</p><button class="btn primary" id="rok">${T('Retour à la porte', 'Back to the door')}</button>`;
+  app.appendChild(o);
+  $('#rok', o).onclick = () => { o.remove(); m.vus = m.vus || {}; m.vus[who] = true; saveNight(); G.ui.paused = false; G.ui.cardT = 0; };
+}
+/** Après la décision : ce que l'habitué en retient, et où en est son histoire. */
+function souvenir(c, enter) {
+  const who = c.habitue, h = histoire(G.meta, who), H = TEXTES.histoires[who];
+  $$('.memo').forEach(e => e.remove());
+  const e = document.createElement('div'); e.className = 'memo parch';
+  e.innerHTML = `<img src="${portraitOf(c)}" alt=""><div><p>${esc(enter ? H.oui : H.non)}</p><span>${T(`${esc(prenom({ nom: HIST_NOM[who] }))} s’en souviendra`, `${esc(HIST_NOM[who])} will remember this`)}${pointsHist(h)}</span></div>`;
+  app.appendChild(e); sfx('histoire'); setTimeout(() => e.remove(), 3000);
+}
+/** Les six histoires, avec ce qui en est connu. */
+function histoiresHTML(m) {
+  const loin = HISTOIRES.filter(w => SUIVIS.includes(w) && !m.fini && !dejaVu(m, w)); // ceux du patron, annoncés en une ligne
+  return `<div class="hlist">${HISTOIRES.filter(w => !loin.includes(w)).map(who => {
+    const h = histoire(m, who), vu = dejaVu(m, who);
+    const etat = h.fin ? T('Histoire terminée', 'Story complete') : vu ? T('À suivre…', 'To be continued…') : T('Pas encore à ta porte', 'Not at your door yet');
+    return `<button class="hl parch ${vu ? '' : 'inconnu'}" ${vu ? `data-hist="${who}"` : 'disabled'}>${vu ? `<img src="${histPortrait(m, who)}" alt="">` : '<i class="hq">?</i>'}<span><b>${vu ? esc(HIST_NOM[who]) : '? ? ?'}</b>${etat}</span>${pointsHist(h)}</button>`; }).join('')}${loin.length ? `<div class="hl parch inconnu"><i class="hq">+${loin.length}</i><span>${T('D’autres viendront quand la taverne sera à toi', 'More will come once the tavern is yours')}</span></div>` : ''}</div>`;
+}
+const partieEnCours = () => horsPartie() || !G.meta ? load() : G.meta;
+function carnetHistoires() {
+  const m = partieEnCours(); if (!m) return;
+  const o = document.createElement('div'); o.className = 'ov';
+  o.innerHTML = `<div class="box parch fade-in"><div class="nm">${T('Carnet des histoires', 'Story notebook')}</div><p class="hint2">${T('Six personnages passent à ta porte. Tes décisions écrivent leur histoire.', 'Six characters come to your door. Your decisions write their stories.')}</p>${histoiresHTML(m)}<button class="btn" id="hfer">${T('Fermer', 'Close')}</button></div>`;
+  app.appendChild(o);
+  $('#hfer', o).onclick = () => o.remove();
+  $$('[data-hist]', o).forEach(e => e.onclick = () => montrerHistoire(e.dataset.hist));
+}
+/** Une histoire, chapitre par chapitre : ce que le personnage a dit, ce que tu as décidé. */
+function montrerHistoire(who) {
+  const m = partieEnCours(); if (!m) return;
+  const h = histoire(m, who), H = TEXTES.histoires[who], L = TEXTES.hab[who];
+  const recompense = who === 'borin' ? TEXTES.arcs.borin : SUIVIS.includes(who) ? TEXTES.arcs[who][h.fin] : TEXTES.arcs[who];
+  const o = document.createElement('div'); o.className = 'ov';
+  o.innerHTML = `<div class="box parch fade-in hist1"><div class="htete"><img src="${histPortrait(m, who)}" alt=""><div><div class="nm">${esc(HIST_NOM[who])}</div>${pointsHist(h)}</div></div>
+    <p>${esc(H.intro)}</p>
+    ${passages(m, who).map(x => `<div class="pas ${x.ok === null ? '' : x.ok ? 'ok' : 'ko'}"><q>${esc(who === 'borin' && x.ok && x.v >= 3 && h.fait >= 4 ? TEXTES.borinHeros : L[Math.min(x.v, L.length - 1)])}</q><span>${x.s ? T(`Soirée ${x.s}`, `Night ${x.s}`) + (x.ok === null ? '' : T(' : ', ': ')) : ''}${x.ok === null ? '' : x.ok ? T('tu as ouvert la porte', 'you opened the door') : T('tu as laissé la porte fermée', 'you kept the door shut')}</span></div>`).join('')}
+    ${h.fin ? `<div class="hfin"><b>${T('Fin', 'The end')}</b><p>${esc(texteFin(who, h.fin))}</p><p>${esc(recompense)}</p></div>` : `<p class="att">${T('À suivre.', 'To be continued.')} ${esc(H.attend)}</p>`}
+    <button class="btn" id="hfer">${T('Fermer', 'Close')}</button></div>`;
+  app.appendChild(o); $('#hfer', o).onclick = () => o.remove();
+}
+/** La fin d'une histoire, en plein écran, avant de passer à la suite. */
+function screenFinHistoire({ who, txt }, suite) {
+  clearTimers(); playMusic(who === 'pip' ? 'ballade' : 'fin'); sfx('rachat');
+  const m = G.meta;
+  setBg(null); swapIn('fin-' + who);
+  scr.innerHTML = `<div class="finh"><img class="flou" src="${histPortrait(m, who)}" alt=""><div class="rcadre"><img src="${histPortrait(m, who)}" alt=""></div>
+    <span class="sur">${T('Fin de l’histoire', 'End of the story')}</span><b class="qui">${esc(HIST_NOM[who])}</b><p>${esc(texteFin(who, histoire(m, who).fin))}</p><div class="arc or">${esc(txt)}</div>
+    <button class="btn primary" id="hsuite">${T('Continuer', 'Continue')}</button></div>`;
+  $('#hsuite').onclick = suite;
+}
+/** Au briefing : quelqu'un d'attendu ce soir. */
+function rumeurHTML(n) {
+  const m = G.meta, l = horsPartie() ? [] : (n.plan && n.plan.hab || []).filter(w => enHistoire(m, { habitue: w }));
+  if (!l.length) return '';
+  const vus = l.filter(w => dejaVu(m, w)), noms = vus.map(w => HIST_NOM[w]).join(', ');
+  return `<div class="rumeur">${l.map(w => dejaVu(m, w) ? `<img src="${histPortrait(m, w)}" alt="">` : '<i class="hq">?</i>').join('')}<span>${vus.length ? T(`Attendu ce soir : ${esc(noms)}`, `Expected tonight: ${esc(noms)}`) : l.length > 1 ? T('On parle de nouveaux visages, ce soir…', 'Word is there will be new faces tonight…') : T('On parle d’un visage nouveau, ce soir…', 'Word is someone new is coming tonight…')}</span></div>`;
 }
 /* ----- Soirée du jour ----- */
 const jourOuvert = m => !!m && (m.fini || m.soiree > P.jour.des);
@@ -3264,6 +3535,7 @@ function screenRenvoye(de = G.cur) {
   clearTimers(); clearNight(); playMusic('renvoye'); sfx('jauge');
   $$('.ov,.coach').forEach(e => e.remove());
   setBg('bg_renvoye', 'renvoi'); swapIn('renvoi');
+  if (!horsPartie()) { MESURE.noter('renvoi'); G.n.renvoi = true; }
   const sursis = !horsPartie() && BOUTIQUE.possible(G.n.soiree) && !G.n.sursis;
   scr.innerHTML = `<div class="titre" style="justify-content:flex-end;padding-bottom:50px">
     <div class="renvoi">${T('Renvoyé', 'Fired')}</div>
@@ -3300,7 +3572,7 @@ function screenPassation(step = 0) {
   if (!last) { $('#bub').onclick = () => screenPassation(step + 1); return; }
   $('#key').onclick = () => {
     const jouee = G.n ? G.n.soiree : m.soiree;
-    m.epargne -= P.rachat; m.fini = true; m.soiree = jouee + 1; startPatron(m); save();
+    m.epargne -= P.rachat; m.fini = true; m.soiree = jouee + 1; startPatron(m); save(); MESURE.noter('rachat');
     sfx('rachat');
     const o = document.createElement('div'); o.className = 'ov key';
     o.innerHTML = `${ICON.key}<b>${T('Le Sanglier est à toi', 'The Boar is yours')}</b>`;
@@ -3579,6 +3851,15 @@ function runTests() {
   noterVisite(ms, 'maelle', true); t('Après une visite, c’est le tour du suivant', prochainSuivi(ms) === 'anselme');
   ms.suivis = { maelle: { vues: 4, oui: 2 }, anselme: { vues: 4, oui: 1 }, nour: { vues: 4, oui: 4, niv: 2 } };
   const ns = newNight(ms, makeRng(81)); ns.salle.push(mk({ nom: 'Kessa', arch: 'guerrier' })); const cs = ms.caisse, bs = computeBilan(makeRng(82), ns, ms);
+  // Histoires : chaque passage est noté, la fin aussi, et une partie d'avant la 1.4.0 garde ses visites
+  const mk4 = newMeta(5); mk4.soiree = 2; const nk4 = newNight(mk4, makeRng(5)), bo = makeHabitue(makeRng(5), 'borin', 0, mk4);
+  const rk4 = decide(nk4, mk4, bo, false), rk5 = decide(nk4, mk4, makeHabitue(makeRng(5), 'borin', 1, mk4), true);
+  t('Histoire : refus et entrée sont notés, seule l’entrée fait avancer Borin', rk4.histoire && rk5.histoire && mk4.hist.borin.length === 2 && !mk4.hist.borin[0].ok && mk4.hist.borin[1].v === 1 && histoire(mk4, 'borin').fait === 1);
+  const anc = newMeta(6); anc.arcs.borin = 2; anc.visits.borin = 3;
+  t('Histoire : une ancienne partie retrouve ses visites', passages(anc, 'borin').length === 3 && passages(anc, 'borin').filter(x => x.ok).length === 2 && dejaVu(anc, 'borin') && !dejaVu(anc, 'pip'));
+  const mj4 = metaJour('2026-12-24');
+  t('Histoire : jamais dans la soirée du jour', !enHistoire(mj4, { habitue: 'borin' }) && enHistoire(anc, { habitue: 'borin' }) && !enHistoire(anc, {}));
+  t('Histoires : tous les textes sont là', HISTOIRES.every(w => { const H = TEXTES.histoires[w]; return H.intro && H.attend && H.oui && H.non && texteFin(w, 'oui') && (!SUIVIS.includes(w) || texteFin(w, 'non')); }));
   t('Fins des habitués selon les portes ouvertes', finDe(ms, 'maelle') === 'oui' && finDe(ms, 'anselme') === 'non' && finDe(ms, 'nour') === 'oui' && bs.arcs.length === 3 && ms.caisse === cs + bs.net + P.habitues.or);
   t('Maëlle : loyer allégé', fraisDuSoir(ms, 0).loyer === P.patron.loyer + P.patron.parPlace * ms.places - P.habitues.loyer);
   const md = newMeta(83); md.fini = true; md.soiree = 40; startPatron(md); md.patron.etoiles = 2; t('Pas de duel avant la troisième étoile', preparerDuel(md) === null);
@@ -3632,7 +3913,7 @@ function runTests() {
   for (let i = 0; i < 300; i++) { np6.salle = [0, 1, 2].map(j => { const c = mk({ nom: 'M' + j, arch: 'mercenaire', shownArch: 'mercenaire' }); c.faults = []; return c; });
     m3 += rollIncidents(makeRng(2000 + i), np6).filter(x => x.consigne === 'C7').length; }
   t(`Patron sans règle des mercenaires : le 3e peut lancer une bagarre (~30 %, ici ${Math.round(m3 / 3)} %)`, m3 > 60 && m3 < 120);
-  t('Risque affiché : épée, bagarre, 1 client sur 4', risqueRegle('C1').incident === 'Bagarre' && risqueRegle('C1').freq === '1 client sur 4' && risqueRegle('C4').cache);
+  t('Risque affiché : épée, bagarre, 1 sur 4', risqueRegle('C1').incident === 'Bagarre' && risqueRegle('C1').freq === '1 sur 4' && risqueRegle('C4').cache);
   const fr = fraisDuSoir(mp, 100);
   t('Patron : frais = 10 + 2 par place, 15 de gages, 10 % des recettes', fr.loyer === 26 && fr.gages === 15 && fr.taxe === 10 && fr.total === 51);
   const np4 = newNight(mp, makeRng(84)); np4.recettes = 100; const ep0 = mp.epargne, ca0 = mp.caisse;
@@ -3668,7 +3949,7 @@ function onBack() {
   if ($('#maj')) { KSBack.toHub(); return; }
   const ovs = $$('.ov'), top = ovs[ovs.length - 1];
   if (top) {
-    for (const id of ['cno', 'no', 'pnok', 'o-ok']) { const b = $('#' + id, top); if (b) { b.click(); return; } }
+    for (const id of ['cno', 'no', 'pnok', 'hfer', 'rok', 'o-ret', 'o-ok']) { const b = $('#' + id, top); if (b) { b.click(); return; } }
     if (!top.querySelector('button')) top.remove();   // fiche d'un client : se ferme d'un toucher
     return;
   }
@@ -3722,7 +4003,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pafdcb09efe';
+const BUILD_ID = 'pbdc424e025';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
