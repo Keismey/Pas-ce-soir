@@ -26,7 +26,9 @@ KAUF DIE SCHENKE
 
 STAMMGÄSTE
 • Achtundvierzig Gäste mit eigenen Sprüchen, Talenten und schlechten Angewohnheiten.
-• Borin, Isolde und Pip haben jeweils ihre Geschichte. Sie hängt davon ab, was du an der Tür entscheidest.
+• Sechs Stammgäste haben jeweils ihre Geschichte, erzählt über mehrere Besuche. Sie hängt davon ab, was du an der Tür entscheidest.
+• Als Wirt behauptest du dich gegen die Schenke gegenüber.
+• Die Tages-Challenge: dieselbe Schlange für alle und eine Medaille zu gewinnen.
 
 IN DEINEM TEMPO
 • Ein Abend dauert ein paar Minuten, und ein unterbrochener Abend geht dort weiter, wo du aufgehört hast.
@@ -37,7 +39,7 @@ IN DEINEM TEMPO
 
 „Pas ce soir“ heißt auf Französisch „heute Abend nicht“. Ein Spiel von Keismey Studio, einem unabhängigen Ein-Personen-Studio.
 
-## Notes de version (1.2.0)
+## Notes de version (1.4.0)
 Erste Version bei Google Play!
 • Entscheide, wer in den Einäugigen Keiler darf
 • Schenk aus und schick Gruppen auf Aufträge

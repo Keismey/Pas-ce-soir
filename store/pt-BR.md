@@ -26,7 +26,9 @@ COMPRE A TAVERNA
 
 CLIENTES DE SEMPRE
 • Quarenta e oito clientes, com suas falas, talentos e maus hábitos.
-• Borin, Isolde e Pip têm cada um a sua história. Ela depende do que você decide na porta.
+• Seis clientes de sempre têm cada um a sua história, contada em várias visitas. Ela depende do que você decide na porta.
+• Como dono, defenda seu lugar contra a taverna rival.
+• O desafio do dia: a mesma fila para todos e uma medalha para ganhar.
 
 NO SEU RITMO
 • Uma noite dura poucos minutos, e uma noite interrompida continua de onde parou.
@@ -37,7 +39,7 @@ NO SEU RITMO
 
 “Pas ce soir” quer dizer “hoje à noite, não” em francês. Um jogo do Keismey Studio, um estúdio independente de uma pessoa só.
 
-## Notes de version (1.2.0)
+## Notes de version (1.4.0)
 Primeira versão no Google Play!
 • Decida quem entra no Javali Caolho
 • Sirva o salão e envie equipes em missões

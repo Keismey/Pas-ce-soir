@@ -482,7 +482,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:50px;padding:6px 1
 .qui{font-family:var(--display);font-weight:400;font-size:42px;line-height:1;color:var(--parchemin);text-shadow:0 2px 0 #000}
 .rcadre{position:relative;width:230px;height:230px;flex:none;border-radius:14px;overflow:hidden;border:4px solid #e3a94a;outline:2px solid #5a3610;box-shadow:0 0 60px rgba(240,180,80,.5),0 16px 30px rgba(0,0,0,.6)}
 .rcadre img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 5s ease-out both}
-.ov.renc{flex-direction:column;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 34%,rgba(92,54,18,.95),rgba(10,5,3,.97) 72%);animation:fadein .35s both}
+.ov.renc{flex-direction:column;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 34%,#5a3512,#0b0604 72%);animation:fadein .35s both}
 .ov.renc p,.finh p{margin:4px 6px 0;font-size:19px;line-height:1.38;color:var(--parchemin)}
 .ov.renc p.att{font-size:17px;font-style:italic;color:#ffd58a} .ov.renc .btn{margin-top:16px;min-width:250px}
 .memo{position:absolute;left:12px;right:12px;top:64px;z-index:44;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:2px solid #c78a34;pointer-events:none;animation:toast 3s forwards}
@@ -4000,7 +4000,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pe92ae14a8c';
+const BUILD_ID = 'p26683c7744';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {

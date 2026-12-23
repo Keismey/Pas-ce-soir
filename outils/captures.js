@@ -13,17 +13,24 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 't
 const ECRANS = [
   ['1-porte', () => { soiree(7); porte(c => c.traits.includes('arme') && visibleFaults(c, G.n.consignes, 0).length > 0); }],
   ['2-regle', () => { soiree(9); porte(c => c.traits.includes('capuche') && visibleFaults(c, G.n.consignes, 0).length > 0); }],
-  ['3-salle', () => { soiree(12); remplir(); screenSalle(); }],
-  ['4-consignes', () => { soiree(5); }],
-  ['5-bilan', () => {
+  // un client refusé qui le prend mal : son sceau et sa réplique, figés en plein mouvement
+  ['3-humeur', async () => {
+    soiree(10); G.n.consignes = ['C1', 'C3', 'C8']; 
+    const c = makeClient(G.rng, 'guerrier', new Set()); c.traits = ['bete']; c.line = TEXTES.excuse.bete[0]; G.n.queue[0] = c; screenPorte();
+    await new Promise(ok => setTimeout(ok, 700)); document.querySelector('#a-no').click();
+    // image figée : la carte, le sceau et la réplique au même instant, quelle que soit la vitesse de la machine
+    clearTimers(); document.getAnimations().forEach(a => { a.pause(); if (a.effect.getTiming().iterations === 1) a.currentTime = a.effect.target.closest('.humeur,.say') ? 400 : Math.min(150, a.effect.getComputedTiming().endTime); });
+  }, 60],
+  ['4-histoire', () => { soiree(6); G.n.queue.unshift(makeHabitue(G.rng, 'isolde', 0, G.meta)); screenPorte(); }],
+  ['5-salle', () => { soiree(12); remplir(); screenSalle(); }],
+  ['6-bilan', () => {
     soiree(8); remplir();
     G.n.quests.forEach((q, i) => { const s = c => Object.keys(q.thr).reduce((t, k) => t + stat(c, k), 0);
       G.n.salle.filter(c => !questOf(G.n, c)).sort((a, b) => s(b) - s(a)).slice(0, q.n).forEach(c => { if (i < 2) assign(G.n, c, q.id); }); });
     G.n.recettes = 46; G.n.tips = 0; screenBilan(); document.querySelector('#bil').classList.add('skip');
   }],
-  ['6-atelier', () => { soiree(12); G.meta.epargne = 430; G.ui.atTab = 'Boissons'; screenAtelier(); }],
-  ['7-patron', () => { soiree(23, true); G.n.consignes = ['C1', 'C3', 'C6']; screenBriefingPatron(); }],
-  ['8-titre', () => { document.querySelectorAll('.ov,.coach').forEach(x => x.remove()); screenTitle(); }],
+  ['7-atelier', () => { soiree(12); G.meta.epargne = 430; G.ui.atTab = 'Boissons'; screenAtelier(); }],
+  ['8-patron', () => { soiree(23, true); G.n.consignes = ['C1', 'C3', 'C6']; screenBriefingPatron(); document.querySelectorAll('.ov').forEach(x => x.remove()); }],
 ];
 function outilsDansLaPage() {
   window.soiree = (s, patron) => {
@@ -58,8 +65,9 @@ function outilsDansLaPage() {
     await p.goto(`http://localhost:${serveur.address().port}/?lang=${l}`); await p.waitForTimeout(3300);
     await p.evaluate(outilsDansLaPage);
     await p.addStyleTag({ content: '.coach{display:none!important}' });
-    for (const [nom, f] of ECRANS) {
-      await p.evaluate(f); await p.waitForTimeout(1500);
+    for (const [nom, f, attente = 1500] of ECRANS) {
+      await p.evaluate(() => { document.getAnimations().forEach(a => a.play()); document.querySelectorAll('.humeur,.say,.toast').forEach(x => x.remove()); });
+      await p.evaluate(f); await p.waitForTimeout(attente);
       await p.screenshot({ path: path.join(dossier, nom + '.jpg'), type: 'jpeg', quality: 88 });
     }
     await p.close(); console.log(l, 'ok');

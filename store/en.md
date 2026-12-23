@@ -26,7 +26,9 @@ BUY THE TAVERN
 
 REGULARS TO FOLLOW
 • Forty-eight guests, with their own lines, talents and bad habits.
-• Borin, Isolde and Pip each have a story. It depends on what you decide at the door.
+• Six regulars each have a story, told over several visits. It depends on what you decide at the door.
+• As the owner, hold your ground against the rival tavern across the street.
+• The daily challenge: the same line for everyone, and a medal to win.
 
 AT YOUR OWN PACE
 • A night takes a few minutes, and an interrupted night picks up where you left it.
@@ -37,7 +39,7 @@ AT YOUR OWN PACE
 
 “Pas ce soir” is French for “not tonight”. A game by Keismey Studio, a one-person independent studio.
 
-## Notes de version (1.2.0)
+## Notes de version (1.4.0)
 First release on Google Play!
 • Pick who gets into the One-Eyed Boar
 • Serve the room and send teams on quests
