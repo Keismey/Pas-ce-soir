@@ -1,5 +1,6 @@
 /* Pas ce soir · version appli Android.
    Usage : node outils/appli.js DOSSIER   (le workflow « Appli Android » utilise app/www)
+   Option --sans-pub : version pour le test fermé, sans pub ni Pack Patron. La version de production se fabrique sans cette option.
    Copie le jeu dans DOSSIER, prêt pour Capacitor, avec ces différences :
    - pas de service worker (les fichiers sont déjà dans l'appli) ni de mesure Cloudflare ;
    - window.PCS_APPLI = true : pas de hub, pas de lien de soutien, mais les pubs et le Pack Patron (boutique.js) ;
@@ -26,6 +27,7 @@ fs.rmSync(path.join(OUT, 'img/cover.webp'), { force: true }); // couverture du h
 // identifiants Google (pubs, achat) et adresse des compteurs anonymes : android-app/ids.json
 const { admob_recompense: recompense, admob_imposee: imposee, pack_patron: pack, compteurs } = JSON.parse(lire('android-app/ids.json'));
 const ids = { recompense, imposee, pack, compteurs };
+if (process.argv.includes('--sans-pub')) ids.sans_pub = true;
 
 // page
 let page = lire('index.html').replace(/\.js\?v=\w+/g, '.js');

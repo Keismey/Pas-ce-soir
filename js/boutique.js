@@ -27,9 +27,11 @@ const BOUTIQUE = (() => {
   let etat = { pack: false, decor: true, propose: false, soirees: 0 };
   try { etat = Object.assign(etat, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) { /* stockage indisponible */ }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible */ } };
-  const plugin = nom => { const C = window.Capacitor; return (APPLI && C && C.Plugins && C.Plugins[nom]) || null; };
+  // version pour les testeurs (outils/appli.js --sans-pub) : ni pub, ni consentement, ni pack
+  const SANS_PUB = !!IDS.sans_pub;
+  const plugin = nom => { const C = window.Capacitor; return (APPLI && !SANS_PUB && C && C.Plugins && C.Plugins[nom]) || null; };
   const simule = () => !APPLI && DEBUG;
-  const active = () => APPLI || DEBUG;
+  const active = () => (APPLI && !SANS_PUB) || DEBUG;
   const pack = () => active() && etat.pack;
 
   /* ---------------- PUBS (AdMob) ---------------- */
