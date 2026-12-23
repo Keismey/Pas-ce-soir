@@ -29,21 +29,19 @@ Pendant les tests, ne clique jamais sur une vraie pub de ton appli. AdMob › **
 
 ## Étape 4 · Fabriquer la version (seulement quand tu as dit « go »)
 
-Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au jeu. Je fabrique alors deux versions :
+Il faut les étapes 1 et 2 terminées et les identifiants AdMob intégrés au jeu. Je fabrique d'abord la version **sans pub** (« sans-pub » dans le nom du fichier) : ni pub, ni Pack Patron. La version **avec pubs** se fabrique plus tard, à l'étape 6.
 
-- **sans pub** : pour les testeurs du test fermé. Ni pub, ni Pack Patron ;
-- **avec pubs** : pour toi seul en test interne, puis pour la production.
+## Étape 5 · Test fermé, sans pub
 
-## Étape 5 · Test interne, puis le Pack Patron
-
-1. **Tester et publier** › **Tests** › **Test interne** › crée une version avec l'AAB **avec pubs** et ajoute seulement ton adresse aux testeurs.
-2. **Monétiser avec Play** › **Produits** › **Produits ponctuels** › crée `pack_patron` avec les textes et le prix de `console.md`, puis **Activer**. La console ne le permet qu'après l'envoi d'une première version qui contient la facturation.
-3. **Paramètres** (du compte) › **Test de licence** : ajoute ton adresse Google. Tes achats de test ne seront pas débités.
-4. Installe depuis le lien du test interne et vérifie : une pub choisie, la pub entre deux soirées, l'achat, puis « Restaurer l'achat » après une réinstallation.
-
-## Étape 6 · Test fermé, puis production
-
-1. **Test fermé** : l'AAB **sans pub** (« sans-pub » dans le nom du fichier), avec ta liste de testeurs. N'ajoute pas ces testeurs au test interne.
+1. **Tester et publier** › **Tests** › **Test fermé** › crée une version avec l'AAB **sans pub** et ajoute ta liste de testeurs, avec ton adresse.
 2. Si ton compte développeur est un compte personnel créé après le 13 novembre 2023, Google demande **au moins 12 testeurs inscrits pendant 14 jours d'affilée** avant la production (https://support.google.com/googleplay/android-developer/answer/14151465).
-3. Ensuite : **Tableau de bord** › **Demander l'accès à la production**, puis une version **avec pubs**, fabriquée à ce moment-là, en **Production**. Ne promeus pas la version du test fermé : elle n'a ni pub ni pack.
+3. Pendant ce temps : **Monétiser avec Play** › **Produits** › **Produits ponctuels** › crée `pack_patron` avec les textes et le prix de `console.md`, puis **Activer**. La console ne le permet qu'après l'envoi d'une première version qui contient la facturation (la version sans pub la contient, sans la montrer).
+4. **Paramètres** (du compte) › **Test de licence** : ajoute ton adresse Google. Tes achats de test ne seront pas débités.
+5. Après les 14 jours : **Tableau de bord** › **Demander l'accès à la production**. Garde les testeurs inscrits jusqu'à la réponse de Google.
+
+## Étape 6 · Les pubs, puis la production
+
+1. Accès à la production accordé : je fabrique la version **avec pubs**. Envoie-la dans le **même test fermé**. Les testeurs encore inscrits la recevront aussi.
+2. Installe la mise à jour et vérifie : une pub choisie, la pub entre deux soirées, l'achat, puis « Restaurer l'achat » après une réinstallation.
+3. Tout est bon : passe **cette version avec pubs** en **Production**. Jamais la version sans pub.
 4. Une fois le jeu en ligne : AdMob › l'application › associe-la à sa fiche Play Store. Le fichier `app-ads.txt` du studio est déjà en place.
