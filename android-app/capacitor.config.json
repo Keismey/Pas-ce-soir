@@ -1,0 +1,11 @@
+{
+  "appId": "com.keismey.pascesoir",
+  "appName": "Pas ce soir",
+  "webDir": "www",
+  "backgroundColor": "#140b07",
+  "plugins": {
+    "SystemBars": {
+      "hidden": true
+    }
+  }
+}
