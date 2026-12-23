@@ -72,6 +72,9 @@ jobs:
           sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB\" />\n    </application>#" android/app/src/main/AndroidManifest.xml
           grep -q "$ADMOB" android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="com.google.android.gms.permission.AD_ID" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          # Vibrations du jeu (navigator.vibrate reste muet sans cette autorisation)
+          sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          grep -q 'permission.VIBRATE' android/app/src/main/AndroidManifest.xml
           pip install --quiet pillow
           python ../android-app/icones.py
 
