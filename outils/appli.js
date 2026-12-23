@@ -23,9 +23,9 @@ fs.mkdirSync(OUT, { recursive: true });
 for (const d of ['audio', 'lang', 'fonts', 'icons', 'img']) fs.cpSync(path.join(RACINE, d), path.join(OUT, d), { recursive: true });
 fs.rmSync(path.join(OUT, 'img/cover.webp'), { force: true }); // couverture du hub, inutile dans l'appli
 
-// identifiants Google (pubs, achat) : android-app/ids.json
-const { admob_recompense: recompense, admob_imposee: imposee, pack_patron: pack } = JSON.parse(lire('android-app/ids.json'));
-const ids = { recompense, imposee, pack };
+// identifiants Google (pubs, achat) et adresse des compteurs anonymes : android-app/ids.json
+const { admob_recompense: recompense, admob_imposee: imposee, pack_patron: pack, compteurs } = JSON.parse(lire('android-app/ids.json'));
+const ids = { recompense, imposee, pack, compteurs };
 
 // page
 let page = lire('index.html');
@@ -36,7 +36,7 @@ page = remplacer(page, '<script src="ks-studio.js"></script>',
   '<script>window.PCS_APPLI = true; window.PCS_IDS = ' + JSON.stringify(ids) + ';</script>\n<style>#ks-file{display:none}</style>\n<script src="ks-studio.js"></script>', 'index.html');
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 
-fs.copyFileSync(path.join(RACINE, 'boutique.js'), path.join(OUT, 'boutique.js'));
+for (const f of ['boutique.js', 'mesure.js']) fs.copyFileSync(path.join(RACINE, f), path.join(OUT, f));
 
 // fichiers communs du studio
 fs.copyFileSync(path.join(RACINE, 'android-app/ks-back.js'), path.join(OUT, 'ks-back.js'));

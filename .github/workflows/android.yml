@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
   pull_request:
-    paths: ["index.html", "boutique.js", "lang/**", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
+    paths: ["index.html", "boutique.js", "mesure.js", "lang/**", "ks-studio.js", "android-app/**", "outils/appli.js", ".github/workflows/android.yml"]
 
 permissions:
   contents: read
@@ -51,7 +51,7 @@ jobs:
         run: |
           npm init -y > /dev/null
           npm install --no-audit --no-fund @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/app@^8 @capacitor/share@^8 @capawesome/capacitor-app-update@^8 \
-            @capacitor-community/admob@^8 @capgo/native-purchases@^8
+            @capacitor-community/admob@^8 @capgo/native-purchases@^8 @capacitor-community/in-app-review@^8
           cp ../android-app/capacitor.config.json .
           npx cap add android
           npx cap sync android

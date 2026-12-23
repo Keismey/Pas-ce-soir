@@ -202,12 +202,14 @@ const BOUTIQUE = (() => {
   const possible = soiree => active() && (pack() || soiree >= R.recompenseDes);
   const etiquette = texte => pack() ? esc(texte) : `<span class="pub">${T('Pub', 'Ad')}</span> ${esc(texte)}`;
   const raison = r => r === 'erreur' ? T('Pas de pub disponible pour l’instant.', 'No ad available right now.') : T('Pub fermée avant la fin : pas de bonus.', 'Ad closed early: no bonus.');
-  const options = b => active() ? b('o-pack', T('Pack Patron', 'Owner Pack')) + (choixPub ? b('o-cons', T('Choix des pubs', 'Ad choices')) : '') + b('o-conf', T('Confidentialité', 'Privacy')) : '';
+  const options = b => active() ? b('o-pack', T('Pack Patron', 'Owner Pack')) : '';
+  /** Deuxième page des options : ce qu'on ne cherche qu'une fois. */
+  const optionsAide = b => active() ? (choixPub ? b('o-cons', T('Choix des pubs', 'Ad choices')) : '') + b('o-conf', T('Confidentialité', 'Privacy')) : '';
   function brancherOptions(o) {
     const on = (id, f) => { const e = $('#' + id, o); if (e) e.onclick = f; };
     on('o-pack', () => fenetrePack());
     on('o-conf', () => window.open(CONFIDENTIALITE, '_blank', 'noopener'));
     on('o-cons', async () => { const A = plugin('AdMob'); if (!A) return; try { await A.showPrivacyOptionsForm(); } catch (e) { /* fermé */ } pret = null; imposeeChargee = false; demarrer(); });
   }
-  return { R, active, pack, decor: () => pack() && etat.decor, possible, etiquette, raison, recompense, entreSoirees, preparer, lancer, proposer, fenetrePack, options, brancherOptions };
+  return { R, active, pack, decor: () => pack() && etat.decor, possible, etiquette, raison, recompense, entreSoirees, preparer, lancer, proposer, fenetrePack, options, optionsAide, brancherOptions };
 })();
