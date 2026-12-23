@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       pubs:
-        description: "Pubs et Pack Patron : « avec » pour la production et le test interne, « sans » pour les testeurs du test fermé"
+        description: "Pubs et Pack Patron : « sans » pendant les 14 jours de test fermé, « avec » ensuite, puis en production"
         type: choice
         options: ["avec", "sans"]
         default: "avec"
