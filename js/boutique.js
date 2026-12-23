@@ -34,16 +34,18 @@ const BOUTIQUE = (() => {
 
   /* ---------------- PUBS (AdMob) ---------------- */
   let pret = null, choixPub = false, enCours = false, derniere = 0, vueCeSoir = false, imposeeChargee = false, chargement = false;
+  /** Un réseau très lent ne doit jamais bloquer les boutons du bilan : au-delà de ce délai, pas de pub. */
+  const limite = p => Promise.race([p, new Promise((_, non) => setTimeout(() => non(new Error('délai')), 12000))]);
   /** Consentement (RGPD) puis démarrage d'AdMob. Une seule fois ; réessayé plus tard si ça échoue (hors connexion). */
   function demarrer() {
     if (pret) return pret;
     const A = plugin('AdMob'); if (!A) return Promise.resolve(false);
     pret = (async () => {
-      let i = await A.requestConsentInfo();
+      let i = await limite(A.requestConsentInfo());
       if (i.isConsentFormAvailable && i.status === 'REQUIRED') i = await A.showConsentForm();
       choixPub = i.privacyOptionsRequirementStatus === 'REQUIRED';
       if (!i.canRequestAds) return false;
-      await A.initialize({ initializeForTesting: !IDS.recompense, maxAdContentRating: 'Teen' });
+      await limite(A.initialize({ initializeForTesting: !IDS.recompense, maxAdContentRating: 'Teen' }));
       return true;
     })().catch(() => false);
     pret.then(ok => { if (!ok) pret = null; else precharger(); });
@@ -80,7 +82,7 @@ const BOUTIQUE = (() => {
       if (simule()) { const r = await fenetreSimulee('Pub simulée', [['Vue jusqu’au bout', 'ok'], ['Fermée avant la fin', 'non'], ['Pas de pub disponible', 'erreur']]); if (r === 'ok') vueCeSoir = true; return r; }
       const A = plugin('AdMob');
       if (!A || !await demarrer()) return 'erreur';
-      await A.prepareRewardVideoAd({ adId: IDS.recompense || DEMO.recompense, isTesting: !IDS.recompense });
+      await limite(A.prepareRewardVideoAd({ adId: IDS.recompense || DEMO.recompense, isTesting: !IDS.recompense }));
       let gagnee = false, retirer = null;
       const r = await new Promise(res => {
         retirer = ecouter(A, {
