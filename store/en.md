@@ -22,6 +22,7 @@ BUY THE TAVERN
 • Put gold aside, night after night, until you can have that talk with Gustave.
 • Expand the room, add drinks, a fireplace, trophies, an iron bar under the counter.
 • Once you are the owner, you set the rules, and the mayor keeps an eye on you.
+• Earn five stars, build four great works and turn the Boar into a legend.
 
 REGULARS TO FOLLOW
 • Forty-eight guests, with their own lines, talents and bad habits.
@@ -36,7 +37,7 @@ AT YOUR OWN PACE
 
 “Pas ce soir” is French for “not tonight”. A game by Keismey Studio, a one-person independent studio.
 
-## Notes de version (1.1.0)
+## Notes de version (1.2.0)
 First release on Google Play!
 • Pick who gets into the One-Eyed Boar
 • Serve the room and send teams on quests

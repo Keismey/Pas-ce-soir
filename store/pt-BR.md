@@ -22,6 +22,7 @@ COMPRE A TAVERNA
 • Junte ouro, noite após noite, até poder falar sério com Gustave.
 • Amplie o salão, acrescente bebidas, uma lareira, troféus, uma tranca de ferro.
 • Quando a casa for sua, você faz as regras, e o prefeito fica de olho.
+• Ganhe cinco estrelas, faça quatro grandes obras e transforme o Javali em lenda.
 
 CLIENTES DE SEMPRE
 • Quarenta e oito clientes, com suas falas, talentos e maus hábitos.
@@ -36,7 +37,7 @@ NO SEU RITMO
 
 “Pas ce soir” quer dizer “hoje à noite, não” em francês. Um jogo do Keismey Studio, um estúdio independente de uma pessoa só.
 
-## Notes de version (1.1.0)
+## Notes de version (1.2.0)
 Primeira versão no Google Play!
 • Decida quem entra no Javali Caolho
 • Sirva o salão e envie equipes em missões

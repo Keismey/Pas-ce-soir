@@ -22,6 +22,7 @@ COMPRA LA TABERNA
 • Ahorra oro, noche tras noche, hasta poder hablar en serio con Gustave.
 • Amplía la sala, añade bebidas, una chimenea, trofeos, una barra de hierro bajo el mostrador.
 • Cuando seas el dueño, tú pones las reglas, y el alcalde te vigila.
+• Gana cinco estrellas, emprende cuatro grandes obras y convierte el Jabalí en leyenda.
 
 CLIENTES HABITUALES
 • Cuarenta y ocho clientes, con sus frases, sus talentos y sus malas costumbres.
@@ -36,7 +37,7 @@ A TU RITMO
 
 «Pas ce soir» significa «esta noche no» en francés. Un juego de Keismey Studio, un estudio independiente de una sola persona.
 
-## Notes de version (1.1.0)
+## Notes de version (1.2.0)
 ¡Primera versión en Google Play!
 • Decide quién entra en el Jabalí Tuerto
 • Sirve la sala y envía equipos a misiones

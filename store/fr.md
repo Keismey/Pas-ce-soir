@@ -22,6 +22,7 @@ RACHÈTE LA TAVERNE
 • Mets de l'or de côté, soirée après soirée, jusqu'à pouvoir parler à Gustave.
 • Agrandis la salle, ajoute des boissons, une cheminée, des trophées, une barre de fer sous le comptoir.
 • Une fois patron, c'est toi qui fixes les règles, et c'est le bourgmestre qui te surveille.
+• Gagne cinq étoiles, lance quatre grands travaux et fais du Sanglier une légende.
 
 DES HABITUÉS À SUIVRE
 • Quarante-huit clients, avec leurs répliques, leurs talents et leurs mauvaises habitudes.
@@ -36,7 +37,7 @@ DES HABITUÉS À SUIVRE
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
 
-## Notes de version (1.1.0)
+## Notes de version (1.2.0)
 Première version sur Google Play !
 • Trie les aventuriers à la porte du Sanglier Borgne
 • Sers la salle, envoie des équipes en quête
