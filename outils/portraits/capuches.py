@@ -13,6 +13,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(ICI, '..', 
 REP = json.load(open(os.path.join(ICI, 'reperes.json')))
 T = 512
 SORTIE = 320
+SANS = ('isolde', 'anselme', 'borin_heros')   # Isolde et Anselme ont déjà leur capuche, Borin n'en porte pas
 # bord intérieur de la capuche d'Isolde, sur son image agrandie à 1024
 OUVERTURE = [(512, 180), (560, 188), (606, 210), (646, 250), (674, 306), (690, 370), (706, 450), (728, 540), (752, 624), (772, 690), (782, 730), (766, 768), (716, 796),
              (650, 822), (606, 842), (582, 872), (590, 910), (618, 965), (650, 1030), (376, 1030), (408, 965), (436, 910), (446, 872), (424, 842), (378, 818), (310, 794), (262, 768),
@@ -112,8 +113,8 @@ def fabriquer(n):
 
 def main():
     with multiprocessing.Pool() as p:
-        p.map(fabriquer, sys.argv[1:] or [x for x in REP if x not in ('isolde', 'borin_heros')])
-    for n in ('isolde', 'borin_heros'):   # Isolde a déjà sa capuche, Borin n'en porte pas
+        p.map(fabriquer, sys.argv[1:] or [x for x in REP if x not in SANS])
+    for n in SANS:
         garder(rougir(portrait(n), n), 'ivre_' + n, 78)
 
 
