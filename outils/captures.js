@@ -27,7 +27,7 @@ const ECRANS = [
     soiree(8); remplir();
     G.n.quests.forEach((q, i) => { const s = c => Object.keys(q.thr).reduce((t, k) => t + stat(c, k), 0);
       G.n.salle.filter(c => !questOf(G.n, c)).sort((a, b) => s(b) - s(a)).slice(0, q.n).forEach(c => { if (i < 2) assign(G.n, c, q.id); }); });
-    G.n.recettes = 46; G.n.tips = 0; screenBilan(); document.querySelector('#bil').classList.add('skip');
+    G.n.recettes = 46; G.n.tips = 0; screenBilan(); document.querySelectorAll('#bil,.plaque').forEach(x => x.classList.add('skip'));
   }],
   ['7-atelier', () => { soiree(12); G.meta.epargne = 430; G.ui.atTab = 'Boissons'; screenAtelier(); }],
   ['8-patron', () => { soiree(23, true); G.n.consignes = ['C1', 'C3', 'C6']; screenBriefingPatron(); document.querySelectorAll('.ov').forEach(x => x.remove()); }],
@@ -35,7 +35,7 @@ const ECRANS = [
 function outilsDansLaPage() {
   window.soiree = (s, patron) => {
     document.querySelectorAll('.ov,.coach').forEach(x => x.remove()); clearTimers();
-    const m = PCS.newMeta(11); m.soiree = s; m.epargne = 60 + s * 38; m.rep = Math.min(90, 14 + 3 * s); m.caisse = 90 + s * 9;
+    const m = PCS.newMeta(11); m.soiree = s; m.vuJour = true; m.epargne = 60 + s * 38; m.rep = Math.min(90, 14 + 3 * s); m.caisse = 90 + s * 9;
     m.owned = s > 14 ? ['bancs', 'tentures', 'rhum', 'cheminee'] : s > 7 ? ['bancs', 'tentures'] : []; m.places = m.owned.length ? 8 : 6;
     if (patron) { m.fini = true; m.caisse = 385; startPatron(m); }
     G.meta = m; G.ui = {}; startNight();

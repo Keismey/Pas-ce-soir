@@ -39,7 +39,7 @@ A TU RITMO
 
 «Pas ce soir» significa «esta noche no» en francés. Un juego de Keismey Studio, un estudio independiente de una sola persona.
 
-## Notes de version (1.4.0)
+## Notes de version (1.5.0)
 ¡Primera versión en Google Play!
 • Decide quién entra en el Jabalí Tuerto
 • Sirve la sala y envía equipos a misiones

@@ -39,7 +39,7 @@ NO SEU RITMO
 
 “Pas ce soir” quer dizer “hoje à noite, não” em francês. Um jogo do Keismey Studio, um estúdio independente de uma pessoa só.
 
-## Notes de version (1.4.0)
+## Notes de version (1.5.0)
 Primeira versão no Google Play!
 • Decida quem entra no Javali Caolho
 • Sirva o salão e envie equipes em missões

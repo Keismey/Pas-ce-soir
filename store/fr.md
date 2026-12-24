@@ -39,7 +39,7 @@ DES HABITUÉS À SUIVRE
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
 
-## Notes de version (1.4.0)
+## Notes de version (1.5.0)
 Première version sur Google Play !
 • Trie les aventuriers à la porte du Sanglier Borgne
 • Sers la salle, envoie des équipes en quête
