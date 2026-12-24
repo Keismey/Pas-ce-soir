@@ -4,9 +4,9 @@ Les libellés peuvent changer légèrement d'une version de la console à l'autr
 
 ## Étape 1 · La clé de signature (une seule fois)
 
-1. GitHub, dépôt **Pas-ce-soir** › **Settings** › **Secrets and variables** › **Actions** › **New repository secret**. Nom : `KEYSTORE_PASSWORD`. Valeur : un mot de passe solide, à garder dans ton gestionnaire. Ne l'envoie jamais dans un message.
+1. GitHub, dépôt **Pas-ce-soir** › **Settings** › **Secrets and variables** › **Actions** › **New repository secret**. Nom : `KEYSTORE_PASSWORD`. Valeur : un mot de passe généré, d'au moins 30 lettres et chiffres, à garder dans ton gestionnaire. Ne l'envoie jamais dans un message.
 2. Onglet **Actions** › **Créer la clé Android (une seule fois)** › **Run workflow**.
-3. Quand c'est vert, ouvre la ligne et télécharge **cle-android** (disponible peu de temps).
+3. Quand c'est vert, ouvre la ligne et télécharge **cle-android**, puis supprime-le tout de suite avec l'icône de corbeille à côté. Le dépôt est public : tant qu'il est là, d'autres personnes peuvent le télécharger. Le mot de passe le protège, d'où sa longueur.
 4. Range `upload.jks` hors de GitHub, en deux exemplaires.
 5. Ouvre `KEYSTORE_BASE64.txt`, copie tout, et crée un second secret nommé `KEYSTORE_BASE64` avec ce texte.
 
