@@ -30,7 +30,7 @@ const ids = { recompense, imposee, pack, compteurs };
 if (process.argv.includes('--sans-pub')) ids.sans_pub = true;
 
 // page
-let page = lire('index.html').replace(/\.js\?v=\w+/g, '.js');
+let page = lire('index.html').replace(/\.(js|css)\?v=\w+/g, '.$1');
 page = page.replace(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n?/, '');
 if (/cloudflareinsights/.test(page)) throw new Error('index.html : mesure Cloudflare encore présente');
 page = page.replace(/<link rel="manifest"[^>]*>\n/, '').replace(/<meta (property|name)="(og|twitter):[^>]*>\n/g, '');

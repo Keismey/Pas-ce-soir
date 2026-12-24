@@ -172,7 +172,7 @@
       location.reload();
     };
     $('ks-close').onclick = close;
-    d.addEventListener('pointerdown', function (e) { if (e.target === d) close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
     d.ksClose = close;
   }
 

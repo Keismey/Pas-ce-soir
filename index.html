@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://keismey.github.io/Pas-ce-soir/og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/fonts.css?v=p49b41b0182">
 <style>
 /* Concept : la taverne la nuit. Bois sombre et laiton pour ce qu'on manipule,
    parchemin à l'encre brune pour ce qu'on lit, cire rouge pour les interdits. */
@@ -248,7 +248,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:50px;padding:6px 1
 .tile .s{display:flex;align-items:center;justify-content:center;gap:1px;border-radius:5px;padding:3px 0;background:rgba(0,0,0,.3);line-height:1;transition:background .15s}
 .tile .s img{width:14px;height:14px;margin-left:-1px}
 .tile .s b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:-.04em;color:var(--parchemin);font-variant-numeric:tabular-nums}
-.tile .s.up b{color:#a7e19a}
+.tile .s.hausse b{color:#a7e19a}
 .grid.need-FOR .s-FOR,.grid.need-AGI .s-AGI,.grid.need-ESP .s-ESP,.grid.need-END .s-END{box-shadow:inset 0 0 0 1px var(--laiton)}
 .grid.hl-FOR .s-FOR,.grid.hl-AGI .s-AGI,.grid.hl-ESP .s-ESP,.grid.hl-END .s-END{background:linear-gradient(180deg,#f3c76b,#d39436)}
 .grid.hl-FOR .s-FOR *,.grid.hl-AGI .s-AGI *,.grid.hl-ESP .s-ESP *,.grid.hl-END .s-END *{color:#2b1b12}
@@ -693,7 +693,7 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 .tile .verres{position:absolute;right:5px;top:6px;display:flex;gap:3px}.tile .verres i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffe2a4;background:rgba(20,8,2,.6);box-shadow:0 1px 2px #000}.tile .verres i.on{background:#f4b63f}
 .tile .sts{position:relative;height:27px;gap:0;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#f7e7c4,#dfc290);border-top:2px solid #8a5a1f}
 .tile .s{background:none;border-radius:0;gap:1px;padding:0}.tile .s+.s{border-left:1px solid rgba(120,75,25,.3)}
-.tile .s b{font-size:19px;color:#3a1f0d;letter-spacing:-.03em}.tile .s img{width:14px;height:14px}.tile .s.up b{color:#2f6a1f}
+.tile .s b{font-size:19px;color:#3a1f0d;letter-spacing:-.03em}.tile .s img{width:14px;height:14px}.tile .s.hausse b{color:#2f6a1f}
 .grid.need-FOR .s-FOR,.grid.need-AGI .s-AGI,.grid.need-ESP .s-ESP,.grid.need-END .s-END{box-shadow:none;background:linear-gradient(180deg,#ffd880,#e0a03a)}
 .tile .want{top:-9px;left:-10px;width:42px;height:42px;border:2px solid #c78a34;background:radial-gradient(circle at 40% 30%,#fff6df,#e8cf9d)}.tile .want img{width:33px;height:33px}
 .tile .etat{left:auto;right:5px;top:22px;width:26px;height:26px}.tile .etat img{width:18px;height:18px}
@@ -790,12 +790,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pf6547a64a9"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p49b41b0182"><\/script>');
 </script>
-<script src="ks-studio.js?v=pf6547a64a9"></script>
-<script src="js/boutique.js?v=pf6547a64a9"></script>
-<script src="js/mesure.js?v=pf6547a64a9"></script>
-<script src="ks-back.js?v=pf6547a64a9"></script>
+<script src="ks-studio.js?v=p49b41b0182"></script>
+<script src="js/boutique.js?v=p49b41b0182"></script>
+<script src="js/mesure.js?v=p49b41b0182"></script>
+<script src="ks-back.js?v=p49b41b0182"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -2440,7 +2440,7 @@ function salleBg() {
 /** Transition douce quand on change vraiment d'écran (pas à chaque rafraîchissement). */
 function swapIn(name) {
   if (G.cur === name) return;
-  G.cur = name;
+  G.cur = name; G.ui.dragging = false;
   scr.classList.remove('swap'); void scr.offsetWidth; scr.classList.add('swap');
 }
 /** Vibration courte, si le téléphone le permet et si le joueur ne l'a pas coupée. */
@@ -2603,7 +2603,8 @@ function showTuto(key, after) {
   };
   show();
   o.addEventListener('pointerdown', () => { armed = true; });
-  o.addEventListener('pointerup', e => {
+  // au toucher complet (click), pas au doigt levé : sinon le même toucher passait au bouton caché derrière la bulle
+  o.addEventListener('click', e => {
     e.stopPropagation(); if (!armed) return; armed = false;
     if (++i < steps.length) { sfx('carte'); show(); return; }
     o.remove(); G.ui.paused = false; after && after();
@@ -3138,12 +3139,12 @@ function pastille(humeur, enter) {
   app.appendChild(e); setTimeout(() => e.remove(), 1300);
 }
 function bindCard(card, c, fouille) {
-  let sx = 0, sy = 0, dx = 0, active = false, lp = null, moved = false, w = 1;
+  let sx = 0, sy = 0, dx = 0, doigt = null, active = false, lp = null, moved = false, w = 1;
   const loupe = $('#loupe', card);
   const reset = () => { card.classList.add('back'); card.style.transform = ''; $$('.stamp', card).forEach(s => s.style.opacity = 0); $('#g-conf')?.classList.remove('blink'); later(() => card.classList.remove('back'), 220); };
   card.addEventListener('pointerdown', e => {
-    if (G.ui.paused) return;
-    active = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; w = card.getBoundingClientRect().width;
+    if (G.ui.paused || G.ui.deciding || active) return; // un seul doigt tient la carte
+    active = true; doigt = e.pointerId; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; w = card.getBoundingClientRect().width;
     card.setPointerCapture(e.pointerId); G.ui.dragging = true;
     if (fouille && !c.searched) {
       const r = card.getBoundingClientRect();
@@ -3153,7 +3154,7 @@ function bindCard(card, c, fouille) {
     }
   });
   card.addEventListener('pointermove', e => {
-    if (!active) return;
+    if (!active || e.pointerId !== doigt) return;
     dx = e.clientX - sx; const dy = e.clientY - sy;
     if (!moved && Math.hypot(dx, dy) > P.longPressTol) { moved = true; if (lp) { clearTimeout(lp); lp = null; loupe.classList.remove('on'); } }
     if (!moved) return;
@@ -3165,11 +3166,11 @@ function bindCard(card, c, fouille) {
     const el = $('#edl'), er = $('#edr'); if (el) { el.style.opacity = dx < 0 ? 0.2 + 0.8 * p : 0.2; er.style.opacity = dx > 0 ? 0.2 + 0.8 * p : 0.2; }
     $('#g-conf')?.classList.toggle('blink', Math.abs(dx) > 20);
   });
-  const up = () => {
-    if (!active) return; active = false; G.ui.dragging = false;
+  const up = e => {
+    if (!active || e.pointerId !== doigt) return; active = false; G.ui.dragging = false;
     if (lp) { clearTimeout(lp); lp = null; loupe.classList.remove('on'); }
     $('#g-conf')?.classList.remove('blink');
-    if (moved && Math.abs(dx) > w * P.swipeFrac && !G.ui.deciding) {
+    if (e.type === 'pointerup' && moved && Math.abs(dx) > w * P.swipeFrac && !G.ui.deciding) { // geste coupé par le téléphone : la carte revient
       const enter = dx > 0; G.ui.deciding = true;
       partir(card, enter);
       onDecision(c, enter);
@@ -3179,7 +3180,7 @@ function bindCard(card, c, fouille) {
   card.addEventListener('pointercancel', up);
 }
 function doFouille(c) {
-  if (c.searched) return;
+  if (c.searched || G.ui.deciding) return;
   c.searched = true;
   G.n.patience = Math.max(0, G.n.patience - P.patience.fouille);
   c.traits.filter(t => !TRAITS[t].visible).forEach(t => c.revealed.push(t));
@@ -3188,9 +3189,8 @@ function doFouille(c) {
   sfx('fouille');
   card.classList.add('reveal');
   later(() => {
-    const nc = document.createElement('div'); nc.className = 'card' + (enHistoire(G.meta, c) ? ' hist' : ''); nc.id = 'card';
-    nc.innerHTML = cardHTML(c, G.n);
-    card.replaceWith(nc); bindCard(nc, c, false); updatePatience();
+    if (G.ui.deciding) return; // déjà jugé pendant la fouille : sa carte ne revient pas
+    card.innerHTML = cardHTML(c, G.n); card.classList.remove('reveal', 'enter'); updatePatience(); // la même carte, pour ne pas la lâcher si un doigt la tient
   }, 250);
 }
 function onDecision(c, enter) {
@@ -3239,7 +3239,7 @@ function tileHTML(c, i) {
   return `<div class="tile ${q ? 'onq' : ''}${passeCeSoir(c) ? ' hist' : ''}${louche(c) ? ' louche' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
     <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat"><img src="${IMG.badges[etat[1]]}" alt="${etat[0]}"></span>` : ''}
       <div class="id"><div class="nm${prenom(c).length > 7 ? ' long' : ''}">${esc(prenom(c))}</div><div class="inf">${ORI(bourseRestante(c))}</div></div></div><div class="verres">${dots}</div>
-    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' up' : ''}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
+    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' hausse' : ''}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
 }
 function questHTML(q) {
   const team = teamOf(G.n, q.id);
@@ -3286,6 +3286,7 @@ function screenSalle() {
   }));
   bindDrag();
   saveNight();
+  if (n.confiance <= 0) later(() => screenRenvoye(), 800); // redessiner la salle ne fait pas oublier le renvoi
 }
 function bindDrag() {
   $$('[data-drag]').forEach(el => {
@@ -3293,15 +3294,16 @@ function bindDrag() {
   });
 }
 function startDrag(e, el) {
-  if (G.ui.paused) return;
-  const kind = el.dataset.drag;
+  if (G.ui.paused || G.ui.dragging) return; // un seul glissement à la fois
+  const kind = el.dataset.drag, doigt = e.pointerId;
+  G.ui.dragging = true;
   const sx = e.clientX, sy = e.clientY;
   let ghost = null, over = null, started = false;
   const drink = kind === 'drink' ? DRINKS.find(d => d.id === el.dataset.did) : null;
   const client = kind === 'client' ? G.n.salle.find(c => c.id === el.dataset.cid) : null;
   el.setPointerCapture(e.pointerId);
   const begin = () => {
-    started = true; G.ui.dragging = true;
+    started = true;
     ghost = document.createElement('div'); ghost.className = 'ghost';
     const sz = 56 * G.scale;
     ghost.style.cssText += `width:${sz}px;height:${sz}px;border-radius:${sz / 2}px;background:#3a2718;border:2px solid #E0A040;display:flex;align-items:center;justify-content:center;font-family:var(--display);color:#F2E3C2;font-size:${18 * G.scale}px;overflow:hidden`;
@@ -3320,6 +3322,7 @@ function startDrag(e, el) {
     if (client) $$('.quest[data-qid]').forEach(qe => { const q = G.n.quests.find(x => x.id === qe.dataset.qid); if (q && Object.entries(q.thr).some(([st, v]) => stat(client, st) >= Math.ceil(v / q.n) - 1)) qe.classList.add('fit'); });
   };
   const move = ev => {
+    if (ev.pointerId !== doigt) return;
     if (!started && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) begin();
     if (!started) return;
     ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
@@ -3329,8 +3332,14 @@ function startDrag(e, el) {
     over = tgt; if (over) over.classList.add('over');
   };
   const up = ev => {
-    el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+    if (ev.pointerId !== doigt) return;
+    ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => removeEventListener(t, i ? up : move, true));
     G.ui.dragging = false;
+    if (G.ui.paused || G.cur !== 'salle' || ev.type === 'pointercancel') { // incident, autre écran ou geste coupé : rien n'est servi
+      if (ghost) ghost.remove();
+      if (started && G.cur === 'salle') screenSalle();
+      return;
+    }
     if (!started) { if (client) showFiche(client); else banner(T('Glisse la boisson sur un client.', 'Drag the drink onto a guest.')); return; }
     ghost.remove();
     if (over) over.classList.remove('over');
@@ -3357,7 +3366,8 @@ function startDrag(e, el) {
     }
     screenSalle();
   };
-  el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  // sur la fenêtre : le geste se termine bien même si la salle a été redessinée entre-temps
+  ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => addEventListener(t, i ? up : move, true));
 }
 function needClasses(n) { return [...new Set(n.quests.flatMap(q => Object.keys(q.thr)))].map(s => 'need-' + s).join(' '); }
 function swapPanel() {
@@ -3404,7 +3414,10 @@ function showFiche(c) {
     <div class="row"><span>${T('Contrat', 'Contract')}</span><i class="lead"></i><b class="v">${q ? esc(G.n.quests.find(x => x.id === q).nom) : '—'}</b></div>
     <div class="chips" style="margin-top:10px">${shownTraits(c).map(t => `<span class="chip">${esc(TRAITS[t].label)}</span>`).join('')}</div>
     <div style="margin-top:14px;text-align:center;font-size:14px;font-style:italic;color:var(--encre2)">${T('Touche pour fermer', 'Tap to close')}</div></div>`;
-  o.addEventListener('pointerup', () => o.remove());
+  // au toucher complet sur la fiche : fermée dès le doigt levé, elle laisserait passer le toucher au bouton qui est dessous
+  let touche = false;
+  o.addEventListener('pointerdown', () => { touche = true; });
+  o.onclick = () => { if (touche) o.remove(); };
   app.appendChild(o);
 }
 function askClose() {
@@ -4183,7 +4196,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pf6547a64a9';
+const BUILD_ID = 'p49b41b0182';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
