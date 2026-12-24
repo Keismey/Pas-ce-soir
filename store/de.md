@@ -39,7 +39,7 @@ IN DEINEM TEMPO
 
 „Pas ce soir“ heißt auf Französisch „heute Abend nicht“. Ein Spiel von Keismey Studio, einem unabhängigen Ein-Personen-Studio.
 
-## Notes de version (1.4.0)
+## Notes de version (1.5.0)
 Erste Version bei Google Play!
 • Entscheide, wer in den Einäugigen Keiler darf
 • Schenk aus und schick Gruppen auf Aufträge

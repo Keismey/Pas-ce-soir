@@ -39,7 +39,7 @@ AT YOUR OWN PACE
 
 “Pas ce soir” is French for “not tonight”. A game by Keismey Studio, a one-person independent studio.
 
-## Notes de version (1.4.0)
+## Notes de version (1.5.0)
 First release on Google Play!
 • Pick who gets into the One-Eyed Boar
 • Serve the room and send teams on quests

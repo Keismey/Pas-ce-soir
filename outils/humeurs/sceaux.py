@@ -1,4 +1,4 @@
-"""Humeurs des clients à la porte : cinq sceaux de cire frappés d'un masque, écrits dans img/humeur_*.webp.
+"""Sceaux de cire : cinq masques d'humeur (img/humeur_*.webp), la croix et la coche des boutons de la porte (img/ui_non.webp, img/ui_oui.webp).
 Usage : python3 outils/humeurs/sceaux.py   (Pillow, numpy, scipy)
 Chaque sceau est un relief (galette irrégulière, bourrelet, creux du cachet, masque en saillie) éclairé d'en haut à gauche."""
 import os
@@ -58,7 +58,11 @@ def masque(humeur):
         trait(d, [(26, 40), (36, 38), (45, 43)], 5.4, 2); trait(d, miroir([(26, 34), (34, 24), (45, 34)]), 5.4, 2)
         trait(d, [(29, 48), (36, 50), (43, 48)], 3.4, 1.4); trait(d, miroir([(29, 46), (36, 38), (43, 47)]), 4, 1.6)
         nez(); trait(d, [(33, 70), (52, 80), (71, 60)], 5.6, 1.8); trait(d, [(69, 57), (73, 60), (73, 65)], 3, 1)
-    k = int(N * .92); g = Image.new('L', (N, N), 0); g.paste(im.resize((k, k), Image.LANCZOS), ((N - k) // 2, (N - k) // 2 - N // 100))  # le masque tient dans le filet
+    if humeur == 'non':
+        deux([(30, 30), (49, 51), (70, 70)], 8.5, 4)
+    if humeur == 'oui':
+        trait(d, [(28, 52), (36, 58), (44, 70)], 7.5, 4.5); trait(d, [(44, 70), (54, 48), (74, 30)], 8.5, 3.5)
+    k = int(N * (1 if humeur in ('non', 'oui') else .92)); g = Image.new('L', (N, N), 0); g.paste(im.resize((k, k), Image.LANCZOS), ((N - k) // 2, (N - k) // 2 - N // 100))  # le masque tient dans le filet
     return np.asarray(g, np.float32) / 255
 
 def sceau(nom, cire, graine):
@@ -83,7 +87,8 @@ def sceau(nom, cire, graine):
     col += np.array([1, .86, .66]) * (spec * .42)[..., None]
     a = lisse(0, .018, bord - R)
     img = np.dstack([np.clip(col, 0, 1), a]) * 255
-    Image.fromarray(img.astype(np.uint8), 'RGBA').resize((256, 256), Image.LANCZOS).save(os.path.join(SORTIE, f'humeur_{nom}.webp'), quality=90)
+    Image.fromarray(img.astype(np.uint8), 'RGBA').resize((256, 256), Image.LANCZOS).save(os.path.join(SORTIE, f"{'ui' if nom in ('non', 'oui') else 'humeur'}_{nom}.webp"), quality=90)
 
 if __name__ == '__main__':
     for i, (nom, cire) in enumerate({'joie': (222, 152, 52), 'colere': (184, 44, 36), 'triste': (88, 106, 126), 'fuite': (112, 122, 70), 'ruse': (134, 66, 92)}.items()): sceau(nom, cire, 7 + i)
+    sceau('non', (186, 40, 32), 21); sceau('oui', (74, 128, 58), 33)
