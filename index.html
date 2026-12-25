@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://keismey.github.io/Pas-ce-soir/og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="fonts/fonts.css?v=p57a17b9263">
+<link rel="stylesheet" href="fonts/fonts.css?v=pef0097c82e">
 <style>
 /* Concept : la taverne la nuit. Bois sombre et laiton pour ce qu'on manipule,
    parchemin à l'encre brune pour ce qu'on lit, cire rouge pour les interdits. */
@@ -765,7 +765,7 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 /* la case d'un nombre à deux chiffres prend un peu de place à ses voisines ; à partir de trois, tout se resserre */
 .tile .sts{display:flex}.tile .s{flex:1 1 auto;min-width:0}.tile .s img{flex:none;margin-left:0}
 .tile .s.d2{gap:0}.tile .s.d2 b{font-size:16px;letter-spacing:-.05em}.tile .s.d2 img{width:12px;height:12px}
-.tile .sts.serre .s{gap:0}.tile .sts.serre .s img{width:11px;height:11px}.tile .sts.serre .s.d2 b{font-size:14.5px}.tile .s.d2,.tile .s.vise{padding-right:1.5px}.tile .s.d2 img{margin-left:-1px}
+.tile .sts.serre .s{gap:0}.tile .sts.serre .s img{width:11px;height:11px}.tile .sts.serre .s.d2 b{font-size:14.5px}.tile .s.d2,.tile .s.vise{padding-right:1px}
 .plaque.skip{animation-delay:0s!important}
 .rules{flex-wrap:wrap}
 .tile .tag{white-space:nowrap}.tile .tag.q{top:-10px;left:auto;right:4px;transform:none}
@@ -800,12 +800,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p57a17b9263"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pef0097c82e"><\/script>');
 </script>
-<script src="ks-studio.js?v=p57a17b9263"></script>
-<script src="js/boutique.js?v=p57a17b9263"></script>
-<script src="js/mesure.js?v=p57a17b9263"></script>
-<script src="ks-back.js?v=p57a17b9263"></script>
+<script src="ks-studio.js?v=pef0097c82e"></script>
+<script src="js/boutique.js?v=pef0097c82e"></script>
+<script src="js/mesure.js?v=pef0097c82e"></script>
+<script src="ks-back.js?v=pef0097c82e"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -4213,7 +4213,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p57a17b9263';
+const BUILD_ID = 'pef0097c82e';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
