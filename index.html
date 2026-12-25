@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://keismey.github.io/Pas-ce-soir/og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="fonts/fonts.css?v=pb8f47e3424">
+<link rel="stylesheet" href="fonts/fonts.css?v=p821ce3d02c">
 <style>
 /* Concept : la taverne la nuit. Bois sombre et laiton pour ce qu'on manipule,
    parchemin à l'encre brune pour ce qu'on lit, cire rouge pour les interdits. */
@@ -758,6 +758,10 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 .grid.dense .tile .portrait img{object-position:50% 14%}
 /* salle pleine : l'état se range à côté de l'envie, sans cacher la bourse ; nombres à deux chiffres un peu plus serrés */
 .grid.dense .want{width:32px;height:32px}.grid.dense .want img{width:25px;height:25px}.grid.dense .tile .tag.q{font-size:13px;padding:1px 6px}.grid.dense .tile .etat{left:24px;right:auto;top:3px;width:22px;height:22px}.grid.dense .tile .etat img{width:15px;height:15px}
+/* client engagé : seules les stats de SON contrat sont colorées, au comptoir comme dans les contrats */
+.grid .tile.onq .s:not(.vise){background:none}
+.grid .tile.onq .s.vise{background:linear-gradient(180deg,#ffd061,#e39a1f);box-shadow:inset 0 0 0 1.5px #8a4b0c}
+.grid .tile.onq .s.vise.atteint{background:linear-gradient(180deg,#b6dc8c,#79ab4c);box-shadow:inset 0 0 0 1.5px #34601c}.grid .tile.onq .s.vise.hausse b{color:#1d4a10}
 .tile .s b.d2{font-size:16.5px;letter-spacing:-.05em}
 .plaque.skip{animation-delay:0s!important}
 .rules{flex-wrap:wrap}
@@ -793,12 +797,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=pb8f47e3424"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p821ce3d02c"><\/script>');
 </script>
-<script src="ks-studio.js?v=pb8f47e3424"></script>
-<script src="js/boutique.js?v=pb8f47e3424"></script>
-<script src="js/mesure.js?v=pb8f47e3424"></script>
-<script src="ks-back.js?v=pb8f47e3424"></script>
+<script src="ks-studio.js?v=p821ce3d02c"></script>
+<script src="js/boutique.js?v=p821ce3d02c"></script>
+<script src="js/mesure.js?v=p821ce3d02c"></script>
+<script src="ks-back.js?v=p821ce3d02c"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -3242,7 +3246,14 @@ function tileHTML(c, i) {
   return `<div class="tile ${q ? 'onq' : ''}${passeCeSoir(c) ? ' hist' : ''}${louche(c) ? ' louche' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
     <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat"><img src="${IMG.badges[etat[1]]}" alt="${etat[0]}"></span>` : ''}
       <div class="id"><div class="nm${prenom(c).length > 7 ? ' long' : ''}">${esc(prenom(c))}</div><div class="inf">${ORI(bourseRestante(c))}</div></div></div><div class="verres">${dots}</div>
-    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' hausse' : ''}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b${stat(c, s) > 9 ? ' class="d2"' : ''}>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
+    <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' hausse' : ''}${viseStat(c, s)}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b${stat(c, s) > 9 ? ' class="d2"' : ''}>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
+}
+/** Stat demandée par le contrat du client engagé : dorée tant qu'il en manque, verte quand l'équipe a ce qu'il faut (même règle que la fiche du contrat). */
+function viseStat(c, s) {
+  const id = questOf(G.n, c), q = id && G.n.quests.find(x => x.id === id);
+  if (!q || !q.thr[s]) return '';
+  const team = teamOf(G.n, id);
+  return team.length === q.n && teamSum(team, s) >= q.thr[s] ? ' vise atteint' : ' vise';
 }
 function questHTML(q) {
   const team = teamOf(G.n, q.id);
@@ -4199,7 +4210,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'pb8f47e3424';
+const BUILD_ID = 'p821ce3d02c';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
