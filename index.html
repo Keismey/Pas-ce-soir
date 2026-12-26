@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://keismey.github.io/Pas-ce-soir/og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="fonts/fonts.css?v=p3637c4816a">
+<link rel="stylesheet" href="fonts/fonts.css?v=p10d85d45bf">
 <style>
 /* Concept : la taverne la nuit. Bois sombre et laiton pour ce qu'on manipule,
    parchemin à l'encre brune pour ce qu'on lit, cire rouge pour les interdits. */
@@ -256,7 +256,7 @@ select.btn{appearance:none;-webkit-appearance:none;min-height:50px;padding:6px 1
 .tile .tag.q{background:linear-gradient(180deg,#f0c062,#cf8f32);color:#2b1b12;border:1px solid #8a5a1a}
 .tile .want{position:absolute;top:-10px;left:-9px;z-index:1;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f6e8cb;border:2px solid #c78a34;box-shadow:0 2px 5px rgba(0,0,0,.5)}
 .tile .want img{width:28px;height:28px;object-fit:contain}
-.tile .nm.long{font-size:13px;letter-spacing:-.035em}
+
 .tile.empty{background:rgba(20,12,8,.35);border:1px dashed rgba(224,160,64,.35);box-shadow:none;color:var(--txt3);font-style:italic;font-size:14px}
 .tile.over{border:2px solid var(--laiton);transform:scale(1.07);box-shadow:0 0 16px rgba(224,160,64,.55)}
 .tile.no{opacity:.35}
@@ -687,7 +687,7 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 .tile .portrait img{object-fit:cover;object-position:50% 22%}
 .tile .portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,2,0) 38%,rgba(20,8,2,.88) 88%)}
 .tile .id{position:absolute;left:7px;right:6px;bottom:3px;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:4px}
-.tile .nm{font-family:var(--body);font-size:16px;font-weight:700!important;text-shadow:0 1px 3px #000;overflow:visible;line-height:1}.tile .nm.long{font-size:14px;letter-spacing:-.03em}
+.tile .nm{font-family:var(--body);font-size:14.5px;letter-spacing:-.02em;font-weight:700!important;text-shadow:0 1px 3px #000;overflow:visible;line-height:1.1}
 .tile .inf{font-size:15px;font-weight:700;color:#ffe2a4;text-shadow:0 1px 3px #000;gap:3px}
 .tile .inf>span{position:fixed;display:none}
 .tile .verres{position:absolute;right:5px;top:6px;display:flex;gap:3px}.tile .verres i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffe2a4;background:rgba(20,8,2,.6);box-shadow:0 1px 2px #000}.tile .verres i.on{background:#f4b63f}
@@ -754,14 +754,17 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 .card .chip:not(.bad):not(.good):not(.amb){background:rgba(120,75,25,.14);border-color:#a37a42;color:#3a2314}
 .pills .lbl{display:inline;align-self:center;font-family:var(--display);font-size:19px;color:#ffd58a;text-shadow:0 1px 3px #000;margin-right:2px}
 .pills .tagq{font-size:17px;padding:4px 8px 4px 6px;gap:3px}.pills .tagq em{font-style:normal;color:#ffd58a;margin-left:3px}.pills img.ci{width:21px;height:21px}
-.tile.onq .verres{top:14px}.tile.onq .etat{top:27px}.tile .tag.q{right:auto;left:50%;transform:translateX(-50%);top:26px}
+.tile .tag.q{right:auto;left:50%;transform:translateX(-50%);top:26px}
 .grid.dense .tile .portrait img{object-position:50% 14%}
-/* salle pleine : l'état se range à côté de l'envie, sans cacher la bourse ; nombres à deux chiffres un peu plus serrés */
-.grid.dense .want{width:32px;height:32px}.grid.dense .want img{width:25px;height:25px}.grid.dense .tile .tag.q{font-size:13px;padding:1px 6px}.grid.dense .tile .etat{left:24px;right:auto;top:3px;width:22px;height:22px}.grid.dense .tile .etat img{width:15px;height:15px}
+
 /* client engagé : seules les stats de SON contrat sont colorées, au comptoir comme dans les contrats */
 .grid .tile.onq .s:not(.vise){background:none}
 .grid .tile.onq .s.vise{background:linear-gradient(180deg,#ffd061,#e39a1f);box-shadow:inset 0 0 0 1.5px #8a4b0c}
 .grid .tile.onq .s.vise.atteint{background:linear-gradient(180deg,#b6dc8c,#79ab4c);box-shadow:inset 0 0 0 1.5px #34601c}.grid .tile.onq .s.vise.hausse b{color:#1d4a10}
+/* un seul modèle de carte, engagé ou non et quel que soit le nombre de places : l'envie en haut à gauche, l'état à côté, l'étiquette puis les verres à droite */
+.tile .want{top:-9px;left:-9px;width:34px;height:34px}.tile .want img{width:27px;height:27px}
+.tile .etat{left:25px;right:auto;top:9px;width:20px;height:20px}.tile .etat img{width:14px;height:14px}
+.tile .tag.q{font-size:13px;padding:1px 6px}.tile .verres{top:13px}.tile .inf{font-size:14.5px}
 /* toutes les stats à la même taille, choisie pour que deux chiffres tiennent ; bandeau fin, la hauteur va au portrait */
 .grid.dense .tile{padding:0}.tile .top{inset:0 0 21px}.tile .sts{height:21px}
 .tile .s{gap:0;padding-right:1px}.tile .s b{font-size:14.5px;letter-spacing:-.04em}.tile .s img{flex:none;width:11px;height:11px;margin-left:0}
@@ -774,7 +777,7 @@ h2{font-size:24px;color:#ffd58a;text-shadow:0 2px 5px #000}.parch h2{text-shadow
 /* petits écrans : dix ou douze clients tiennent sans passer sous les onglets */
 @container (max-height:850px){.grid.dense{gap:8px 9px;padding-top:6px}.grid.dense~.panel{height:218px;padding:8px 11px 6px}.grid.dense~.tabs{height:48px}.grid.dense~.tabs button{height:42px}
 .grid.dense~.panel .ic{width:56px;height:56px}.grid.dense~.panel .ic img{width:58px;height:58px}.grid.dense~.panel .slot{max-height:35px}.grid.dense~.panel .quest{padding:7px 12px 6px}
-.grid.dense .want{width:32px;height:32px}.grid.dense .want img{width:25px;height:25px}.grid.dense~.foot{padding:7px 12px 9px}}
+.grid.dense~.foot{padding:7px 12px 9px}}
 .pills{flex-wrap:wrap}
 .quest .th{column-gap:5px;letter-spacing:-.02em}.quest .sum{gap:5px;font-size:15.5px}.quest .sum img{width:15px;height:15px}.quest .th .po{width:14px;height:14px}
 .quest .slots{flex:1 1 0;min-height:26px;align-items:flex-end}.slot{width:auto;height:100%;max-height:42px;aspect-ratio:1}
@@ -799,12 +802,12 @@ const LANG = (() => {
   if (!LANGUES[l]) l = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGUES[x]) || 'en';
   return l;
 })();
-if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p3637c4816a"><\/script>');
+if (LANG !== 'fr' && LANG !== 'en') document.write('<script src="lang/' + LANG + '.js?v=p10d85d45bf"><\/script>');
 </script>
-<script src="ks-studio.js?v=p3637c4816a"></script>
-<script src="js/boutique.js?v=p3637c4816a"></script>
-<script src="js/mesure.js?v=p3637c4816a"></script>
-<script src="ks-back.js?v=p3637c4816a"></script>
+<script src="ks-studio.js?v=p10d85d45bf"></script>
+<script src="js/boutique.js?v=p10d85d45bf"></script>
+<script src="js/mesure.js?v=p10d85d45bf"></script>
+<script src="ks-back.js?v=p10d85d45bf"></script>
 <script>
 'use strict';
 const EN = LANG !== 'fr'; // toutes les langues sauf le français partent des textes anglais
@@ -3247,7 +3250,7 @@ function tileHTML(c, i) {
   const dots = Array.from({ length: P.maxVerres }, (_, i) => `<i class="${i < c.verres ? 'on' : ''}"></i>`).join('');
   return `<div class="tile ${q ? 'onq' : ''}${passeCeSoir(c) ? ' hist' : ''}${louche(c) ? ' louche' : ''}" data-cid="${c.id}" data-drag="client" data-drop="client">
     <div class="top"><div class="portrait">${pic(c)}</div>${etat ? `<span class="etat"><img src="${IMG.badges[etat[1]]}" alt="${etat[0]}"></span>` : ''}
-      <div class="id"><div class="nm${prenom(c).length > 7 ? ' long' : ''}">${esc(prenom(c))}</div><div class="inf">${ORI(bourseRestante(c))}</div></div></div><div class="verres">${dots}</div>
+      <div class="id"><div class="nm">${esc(prenom(c))}</div><div class="inf">${ORI(bourseRestante(c))}</div></div></div><div class="verres">${dots}</div>
     <div class="sts">${STATS.map(s => `<span class="s s-${s}${c.bonus[s] ? ' hausse' : ''}${viseStat(c, s)}"><img src="${IMG.stats[s]}" alt="${SN(s)}"><b>${stat(c, s)}</b></span>`).join('')}</div>${tags.join('')}</div>`;
 }
 /** Stat demandée par le contrat du client engagé : dorée tant qu'il en manque, verte quand l'équipe a ce qu'il faut (même règle que la fiche du contrat). */
@@ -4212,7 +4215,7 @@ function studioSplash() {
 
 /* ------------------------- INSTALLATION, HORS LIGNE ------------------------ */
 // BUILD_ID est remplacé à chaque publication ; 'dev' sur l'artefact et en local.
-const BUILD_ID = 'p3637c4816a';
+const BUILD_ID = 'p10d85d45bf';
 // Installable par le menu du navigateur, sans invite ni bouton : l'appli à installer, c'est le hub Keismey Studio.
 addEventListener('beforeinstallprompt', e => e.preventDefault());
 try {
